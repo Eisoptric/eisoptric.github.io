@@ -123,6 +123,15 @@ for (const [url, path] of [
   write(path, htmlDocument(html, head, lang))
 }
 
+// _headers, copied from public/ by the client build, gains one rule per Markdown copy: a Link header naming the page
+// as its canonical URL, so search engines index the page and not the copy.
+const headersFile = resolve(dist, '_headers')
+const headers = `${readFileSync(headersFile, 'utf8').trimEnd()}\n\n${server.markdownHeaders()}\n`
+// Cloudflare allows up to 100 rules in _headers.
+const ruleCount = headers.split('\n').filter((line) => line.startsWith('/')).length
+if (ruleCount > 100) throw new Error(`_headers has ${ruleCount} rules, and Cloudflare allows 100`)
+writeFileSync(headersFile, headers)
+
 write('/sitemap.xml', server.sitemapXml())
 write('/llms.txt', server.llmsIndex())
 write('/llms-full.txt', server.llmsFull(documents, built))

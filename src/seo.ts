@@ -32,6 +32,19 @@ export function markdownUrl(page: PageName, lang: Locale): string {
   return new URL(markdownPath(page, lang), SITE_URL).href
 }
 
+/**
+ * The _headers rules that name each page as the canonical URL of its Markdown copy. The copy has no <head> to carry
+ * a canonical link, so without the header a search engine sees it as a duplicate of the page with no canonical chosen.
+ */
+export function markdownHeaders(): string {
+  const rules = PAGE_NAMES.flatMap((page) =>
+    pageLanguages(page).map(
+      (lang) => `${markdownPath(page, lang)}\n  Link: <${canonicalUrl(page, lang)}>; rel="canonical"`,
+    ),
+  )
+  return rules.join('\n\n')
+}
+
 export function prerenderPaths(): string[] {
   return PAGE_NAMES.flatMap((page) => pageLanguages(page).map((lang) => pagePath(page, lang)))
 }

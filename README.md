@@ -81,7 +81,8 @@ npm run dev
    - writes `dist/index.html` for `/`, and `dist/<path>.html` for every other path (`dist/mcp.html`, `dist/zh/trust.html`), so Cloudflare serves `/mcp` as it is instead of redirecting to `/mcp/`, and the canonical URLs need no redirect;
    - converts the page's `<main>` to Markdown with [Turndown](https://github.com/mixmark-io/turndown) and writes it to the page's URL plus `.md` (`/mcp.md`, `/zh/trust.md`), or `index.md` for a home page.
 4. It renders the 404 page in both languages to `dist/404.html` and `dist/zh/404.html`.
-5. It writes `dist/sitemap.xml` from `sitemapXml()`, and `dist/llms.txt` and `dist/llms-full.txt` from `llmsIndex()` and `llmsFull()` in [`src/llms.ts`](src/llms.ts).
+5. It appends one rule per Markdown copy to `dist/_headers`, from `markdownHeaders()` in `src/seo.ts`: a `Link` header with `rel="canonical"` that names the copy's page.
+6. It writes `dist/sitemap.xml` from `sitemapXml()`, and `dist/llms.txt` and `dist/llms-full.txt` from `llmsIndex()` and `llmsFull()` in [`src/llms.ts`](src/llms.ts).
 
 The script stops with an error if the template lacks either marker, if a rendered page has no `<h1>`, or if a page's Markdown has no title, is shorter than 100 characters (fixed pages only; a post may be one paragraph), still contains HTML, or names a Eisoptric Workbench release version such as `v1.2.3` (Eisoptric Workbench ships often, so the site links to the releases page instead).
 
@@ -142,7 +143,7 @@ Files that serve crawlers and language models:
 | `public/robots.txt` | Allows every crawler, names the AI crawlers explicitly, and points to the sitemap, `llms.txt` and the Markdown copies |
 | `llms.txt` (generated) | A summary of Eisoptric, key facts, and a link to every page's Markdown copy in English and 中文 |
 | `llms-full.txt` (generated) | Every page's Markdown in one file, including the whitepaper, Terms and Privacy |
-| `<page>.md` (generated) | A Markdown copy of each page, linked from its HTML with `<link rel="alternate" type="text/markdown">` |
+| `<page>.md` (generated) | A Markdown copy of each page, linked from its HTML with `<link rel="alternate" type="text/markdown">`. It is served with a `Link: <page URL>; rel="canonical"` header, so search engines index the page and not the copy |
 | `public/site.webmanifest` | Name, colours and icon |
 | `public/.well-known/security.txt` | Where to report a vulnerability |
 
@@ -171,7 +172,7 @@ The text on the image is set in the script.
 | `Referrer-Policy` | `no-referrer` |
 | `Permissions-Policy` | Accelerometer, camera, geolocation, gyroscope, microphone, payment and USB turned off |
 
-It also sets a `charset=utf-8` content type on `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml` and `.well-known/security.txt`, and `text/markdown` on the `.md` copies.
+It also sets a `charset=utf-8` content type on `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml` and `.well-known/security.txt`, and `text/markdown` on the `.md` copies. The build adds each `.md` copy's canonical `Link` header to `dist/_headers`; Cloudflare allows up to 100 rules in that file, and the build stops if it has more.
 
 The Content Security Policy allows scripts only from the site itself (`script-src 'self'`), styles from the site and Google Fonts, fonts from the site and `fonts.gstatic.com`, images from the site and `data:` URLs, and no frames, plugins or embedding in other sites.
 

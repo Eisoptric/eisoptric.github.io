@@ -81,7 +81,8 @@ npm run dev
    - `/` 寫到 `dist/index.html`，其他路徑寫到 `dist/<路徑>.html`（`dist/mcp.html`、`dist/zh/trust.html`），讓 Cloudflare 直接以 `/mcp` 提供頁面，不轉址到 `/mcp/`，canonical 網址也就不需要轉址；
    - 以 [Turndown](https://github.com/mixmark-io/turndown) 把頁面的 `<main>` 轉成 Markdown，寫到頁面網址加上 `.md` 的位置（`/mcp.md`、`/zh/trust.md`），首頁則是 `index.md`。
 4. 把兩種語言的 404 頁渲染成 `dist/404.html` 與 `dist/zh/404.html`。
-5. 以 `sitemapXml()` 寫出 `dist/sitemap.xml`，並以 [`src/llms.ts`](src/llms.ts) 的 `llmsIndex()` 與 `llmsFull()` 寫出 `dist/llms.txt` 與 `dist/llms-full.txt`。
+5. 以 `src/seo.ts` 的 `markdownHeaders()`，為每個 Markdown 版本在 `dist/_headers` 加上一條規則：帶有 `rel="canonical"` 的 `Link` 標頭，指向它對應的頁面。
+6. 以 `sitemapXml()` 寫出 `dist/sitemap.xml`，並以 [`src/llms.ts`](src/llms.ts) 的 `llmsIndex()` 與 `llmsFull()` 寫出 `dist/llms.txt` 與 `dist/llms-full.txt`。
 
 範本缺少任一標記、渲染出的頁面沒有 `<h1>`，或頁面的 Markdown 沒有標題、少於 100 個字元（只檢查固定頁面；文章可以只有一段）、仍含有 HTML，或寫出 `v1.2.3` 這類 Eisoptric Workbench 版號（App 經常更新，網站一律連到 releases 頁面），指令碼都會報錯停止。
 
@@ -142,7 +143,7 @@ const { t } = useI18n()
 | `public/robots.txt` | 允許所有爬蟲、逐一列出 AI 爬蟲，並指向 sitemap、`llms.txt` 與 Markdown 版本 |
 | `llms.txt`（建置產生） | Eisoptric 的摘要、重要資訊，以及每個頁面中英文 Markdown 版本的連結 |
 | `llms-full.txt`（建置產生） | 所有頁面的 Markdown 合併成一個檔案，包含白皮書、服務條款與隱私權政策 |
-| `<頁面>.md`（建置產生） | 每個頁面的 Markdown 版本，HTML 以 `<link rel="alternate" type="text/markdown">` 指向它 |
+| `<頁面>.md`（建置產生） | 每個頁面的 Markdown 版本，HTML 以 `<link rel="alternate" type="text/markdown">` 指向它。它帶有 `Link: <頁面網址>; rel="canonical"` 標頭，讓搜尋引擎收錄頁面而不是這份副本 |
 | `public/site.webmanifest` | 名稱、顏色與圖示 |
 | `public/.well-known/security.txt` | 漏洞回報的聯絡方式 |
 
@@ -171,7 +172,7 @@ node scripts/og.mjs public/og.png public/brand/eisoptric-mark-vellum.svg
 | `Referrer-Policy` | `no-referrer` |
 | `Permissions-Policy` | 關閉加速度計、相機、定位、陀螺儀、麥克風、付款與 USB |
 
-它也為 `llms.txt`、`llms-full.txt`、`robots.txt`、`sitemap.xml` 與 `.well-known/security.txt` 設定 `charset=utf-8` 的內容類型，並為 `.md` 版本設定 `text/markdown`。
+它也為 `llms.txt`、`llms-full.txt`、`robots.txt`、`sitemap.xml` 與 `.well-known/security.txt` 設定 `charset=utf-8` 的內容類型，並為 `.md` 版本設定 `text/markdown`。建置時會把每個 `.md` 版本的 canonical `Link` 標頭加進 `dist/_headers`；Cloudflare 允許這個檔案最多 100 條規則，超過時建置會停止。
 
 Content Security Policy 只允許來自網站本身的指令碼（`script-src 'self'`）、來自網站本身與 Google Fonts 的樣式、來自網站本身與 `fonts.gstatic.com` 的字型、來自網站本身與 `data:` 網址的圖片，並禁止 frame、外掛，以及被其他網站嵌入。
 

@@ -7,7 +7,7 @@ import { createAppRouter } from './router'
 import { headTags, notFoundHeadTags } from './seo'
 
 export { SITE_URL } from './config'
-export { htmlLang, markdownPath, prerenderPaths, sitemapXml } from './seo'
+export { htmlLang, markdownHeaders, markdownPath, prerenderPaths, sitemapXml } from './seo'
 export { documentHeader, llmsFull, llmsIndex } from './llms'
 
 export async function render(url: string) {
