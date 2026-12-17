@@ -424,6 +424,7 @@ html[lang='zh-Hant'] .h-tile-kind {
 }
 
 .latest-meta time {
+  display: block;
   font-variant-numeric: lining-nums;
   font-size: 15px;
   color: var(--ink-2);

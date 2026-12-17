@@ -101,6 +101,36 @@
     animation: fade 1.2s ease 0.2s both;
   }
 
+  /* Post previews already on screen follow the hero. The rest use the scroll reveal. */
+  .h-latest > .wrap:not(.reveal),
+  .post-list > li:not(.reveal) {
+    animation: rise 0.8s var(--ease-out) 0.4s both;
+  }
+
+  .latest-link span {
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .latest-link:is(:hover, :focus-visible) span {
+    transform: translateX(5px);
+  }
+
+  /* Keep the sticky menu stationary while the list opens and the current section changes. */
+  .post-toc summary svg {
+    transition: transform 0.25s var(--ease-out);
+  }
+
+  .post-toc details[open] > ol {
+    animation: fade 0.25s ease-out;
+  }
+
+  .post-toc a {
+    transition:
+      color 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+  }
+
   /* The network draws itself: connections fade in layer by layer, the circuits trace, then signals run. */
   .nf-edges {
     animation: fade 1.6s ease 0.3s both;
@@ -145,6 +175,12 @@
     transform: none;
   }
 
+  .reveal:focus-within {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   /* The vermilion rule over each research area draws in. */
   .h-area.reveal::before {
     transform: scaleX(0);
@@ -165,5 +201,11 @@
   .reading-progress {
     animation: progress linear both;
     animation-timeline: scroll(root);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

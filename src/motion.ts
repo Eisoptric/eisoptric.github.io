@@ -14,9 +14,13 @@ const SELECTOR = [
   'main section .h-grid2 > *',
   'main section .h-rows > div',
   'main section .h-cta .wrap > *',
+  'main .h-latest > .wrap',
+  'main .post-list > li',
+  'main .post-body img',
   'main section .section-head',
   'main section .section-mark',
-  'main section h2',
+  // Post headings are scroll targets. Moving them would offset jumps from the contents.
+  'main section h2:not(.post-body h2)',
   'main section .lede',
   'main section .card',
   'main section article',
@@ -58,7 +62,11 @@ function scan() {
     if (el.closest('.h-hero, .page-hero, .hero')) continue
     seen.add(el)
     if (el.classList.contains('is-in')) continue
-    if (el.getBoundingClientRect().top < fold) continue
+    if (el.getBoundingClientRect().top < fold) {
+      // A language switch can reuse a block that was previously below the fold.
+      if (el.classList.contains('reveal')) el.classList.add('is-in')
+      continue
+    }
 
     const index = stagger.get(el.parentElement) ?? 0
     stagger.set(el.parentElement, index + 1)
@@ -89,6 +97,7 @@ function watchHeader() {
 
 export function installMotion(router: Router) {
   watchHeader()
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', scan)
   // After the first paint, then after every navigation once the new page is in the DOM.
   requestAnimationFrame(scan)
   router.afterEach((to, from) => {
