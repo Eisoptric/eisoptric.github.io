@@ -370,3 +370,116 @@ main > :last-child.h-band {
     transform: none;
   }
 }
+
+/* ------------------------------------------------------------------
+   Every other page: the same hand as the home page.
+   ------------------------------------------------------------------ */
+
+/* The page-hero label: muted, with the vermilion dot, as on the home page. */
+.page-hero .eyebrow,
+.hero .eyebrow.accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+}
+
+.page-hero .eyebrow::before,
+.hero .eyebrow.accent::before {
+  content: '';
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+/* The closing call on each page: a rounded panel, clear of the footer. */
+.section:has(> .wrap.cta) {
+  border-radius: clamp(20px, 3vw, 36px);
+  margin: 0 clamp(8px, 1.6vw, 24px) clamp(8px, 1.6vw, 24px);
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--vermilion) 8%, transparent), transparent 60%),
+    var(--bg-raised);
+}
+
+/* Gilt-framed cards become soft, rounded panels that lift under the pointer. */
+.series .folio,
+.hero-product,
+.questions,
+.mock,
+.code,
+.policy-code {
+  border-radius: var(--radius);
+}
+
+.series .folio,
+.hero-product {
+  border-color: var(--line);
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.series .folio:hover,
+.hero-product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.hero-product.dark {
+  border-color: var(--nocturne);
+}
+
+/* Screenshots: rounded, with a soft shadow; the gallery's shots lift and zoom slightly. */
+.screens img {
+  border-radius: 12px;
+}
+
+.screens li img {
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+.screens li:hover img {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: var(--shadow-lift);
+}
+
+.band-dark {
+  border-radius: clamp(20px, 3vw, 36px);
+  margin-inline: clamp(8px, 1.6vw, 24px);
+}
+
+/* Long posts: a vermilion reading-progress line under the header, driven by the scroll itself. */
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 2px;
+  background: var(--vermilion);
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@supports not (animation-timeline: scroll()) {
+  .reading-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .series .folio,
+  .hero-product,
+  .screens li img {
+    transition: none;
+  }
+
+  .series .folio:hover,
+  .hero-product:hover,
+  .screens li:hover img {
+    transform: none;
+  }
+}

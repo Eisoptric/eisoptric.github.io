@@ -155,4 +155,15 @@
   .h-area.reveal.is-in::before {
     transform: scaleX(1);
   }
+
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .reading-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
 }

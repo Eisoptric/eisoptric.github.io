@@ -18,6 +18,7 @@ const version = computed(() => {
 
 <template>
   <article>
+    <div class="reading-progress" aria-hidden="true"></div>
     <section class="hero page-hero post-hero">
       <div class="wrap">
         <Breadcrumb :current="version.title" :parent="{ label: t.nav.posts, to: localePath('/posts', locale) }" />
