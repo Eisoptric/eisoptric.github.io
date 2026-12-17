@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="368" viewBox="0 0 620 368" role="img" aria-labelledby="title" xml:lang="en">
+  <title id="title">How pyshirudo builds and runs a patch</title>
+  <rect width="620" height="368" fill="#f1ede6"/>
+  <rect y="177" width="620" height="191" fill="#edf0f5"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="20" y="33" font-size="18" font-weight="600" fill="#5e5446" text-anchor="start">Operator   /   Building a patch</text>
+    <text x="20" y="211" font-size="18" font-weight="600" fill="#23407a" text-anchor="start">Target   /   Serving a request</text>
+    <rect x="20" y="56" width="166" height="52" rx="3" fill="#fdfcf9" stroke="#d9d2c5"/>
+    <text x="103" y="89" font-size="19" font-weight="550" fill="#1f1a14">AI draft</text>
+    <rect x="227" y="56" width="166" height="52" rx="3" fill="#fdfcf9" stroke="#d9d2c5"/>
+    <text x="310" y="89" font-size="19" font-weight="550" fill="#1f1a14">Sandbox tests</text>
+    <rect x="434" y="56" width="166" height="52" rx="3" fill="#fdfcf9" stroke="#d9d2c5"/>
+    <text x="517" y="89" font-size="19" font-weight="550" fill="#1f1a14">Signed release</text>
+    <rect x="20" y="230" width="166" height="52" rx="3" fill="#fdfcf9" stroke="#d9d2c5"/>
+    <text x="103" y="263" font-size="19" font-weight="550" fill="#1f1a14">HTTP request</text>
+    <rect x="227" y="230" width="166" height="52" rx="3" fill="#23407a" stroke="#23407a"/>
+    <text x="310" y="263" font-size="19" font-weight="550" fill="#ffffff">Run the check</text>
+    <rect x="434" y="230" width="166" height="52" rx="3" fill="#fdfcf9" stroke="#d9d2c5"/>
+    <text x="517" y="263" font-size="19" font-weight="550" fill="#1f1a14">Call original</text>
+    <path d="M192 82 h28 m-7 -6 l7 6 -7 6" fill="none" stroke="#5e5446" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M399 82 h28 m-7 -6 l7 6 -7 6" fill="none" stroke="#5e5446" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M192 256 h28 m-7 -6 l7 6 -7 6" fill="none" stroke="#5e5446" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M399 256 h28 m-7 -6 l7 6 -7 6" fill="none" stroke="#5e5446" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M517 108 V154 H310 V224 m-6 -7 l6 7 6 -7" fill="none" stroke="#23407a" stroke-width="2" stroke-linejoin="round"/>
+    <text x="413" y="143" font-size="18" font-weight="600" fill="#23407a">Fetch, verify, load</text>
+    <text x="414" y="243" font-size="14" font-weight="600" fill="#23407a">Allow</text>
+    <path d="M310 282 V313 m-6 -7 l6 7 6 -7" fill="none" stroke="#a8321f" stroke-width="2" stroke-linejoin="round"/>
+    <text x="310" y="343" font-size="19" font-weight="600" fill="#a8321f">Refuse the call</text>
+  </g>
+</svg>

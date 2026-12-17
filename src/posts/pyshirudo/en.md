@@ -1,76 +1,84 @@
 ---
-title: How a failed update removed a working Python patch
-description: We interrupted a single file read during a pyshirudo update. The service kept running, the signature checked out, and the working patch disappeared. What evidence should we require before an AI-generated patch goes live?
+title: Introducing pyshirudo, an experiment in live patching Python with AI
+description: While teams test a dependency upgrade, pyshirudo uses AI to propose a temporary patch, tests it in a sandbox and loads it into a running Python service.
 date: 2026-12-17
 ---
 
-The result that worried us was `4`.
+Imagine you run an online shop. The library that handles product images has just released a security update. You can download it right now. Before you deploy it, though, you need to check that the shop can still import suppliers’ photos, display thumbnails for older products and accept uploads from customers.
 
-We had picked a two-line function for the test.
+While those tests run, could you stop just the calls that trigger the vulnerability and leave the shop open for everyone else?
+
+That question led us to build **pyshirudo** at Eisoptric. Inspired by [Shirudo from OpenAI and Cisco](https://openai.com/index/introducing-shirudo/), we developed an independent prototype for CPython that can load, observe and withdraw a patch while a service is running.
+
+We call each small patch an *upatch*. It guards a single Python function in a particular version of a package. **AI writes the check. When a request comes in, the service runs the Python code it has already loaded. It never needs to call a model to decide what to do with that request.**
+
+## A 13-pixel thumbnail
+
+We started with a rule we could follow all the way through our demo shop, Corner Shop. We wrote it by hand to refuse requests for thumbnails exactly 13 pixels wide. We picked 13 as a convenient test value. There’s nothing unsafe about that width.
 
 ```python
-def plain(x):
-    return x * 2
+def photo(sku, fmt="jpeg", width=None):
+    if width == 13:
+        raise Blocked("synthetic photo-width policy")
+    return original(sku, fmt, width)
 ```
 
-We called `plain(2)` every time. The first patch added one to the original result, so we expected `5`. The second added two, so we expected `6`. That gave us a way to tell which code was running without having to trust the dashboard.
+The engine supplies `original`, which calls the shop’s existing image function, and `Blocked`, which signals a refusal. We added an exception handler to the demo shop to turn that refusal into an HTTP 422 response.
 
-During the update, we made a single read of the second patch fail. The function returned `4`. We made the file available again and let the engine sync three more times. We got `4` every time.
+We sent the same thumbnail request to the same service at three stages.
 
-We induced this failure in an isolated test. No production service was involved.
+| Patch state | What the shop did |
+| --- | --- |
+| Observing | HTTP 200. Returned the image and logged that the check would have refused the call. |
+| Enforcing | HTTP 422. Refused the request. |
+| Withdrawn | HTTP 200. Returned the image again. |
 
-## The manifest arrived before the code
+The process ID and the container’s start time stayed the same throughout. With enforcement on, both the guarded shop and an unpatched copy passed the same 26 business checks, including registration, checkout, payment and receipt printing.
 
-We built pyshirudo at Eisoptric as an independent research prototype inspired by [Shirudo, from OpenAI and Cisco](https://openai.com/index/introducing-shirudo/). Suppose a Python dependency has an upstream fix, but a service still needs time to test the upgrade. Could a model write a small check to protect the service in the meantime?
+This demonstration made no model calls. The hand-written rule let us test the mechanics in isolation. We could change what one function did, then undo that change, while the shop kept taking orders.
 
-We call that check an *upatch*. A model proposes one, and we test it in a sandbox using the affected release and the upstream fix as references. If it passes, the operator signs a manifest naming the target function, the package version and the digest of the patch file.
+## How does a model get from an advisory to a check?
 
-An engine inside the running CPython process verifies the manifest, fetches the file and checks its digest. For an eligible pure Python function, the engine replaces its [`__code__` attribute](https://docs.python.org/3/reference/datamodel.html#function.__code__). Code that already holds a reference to the function picks up the patch on its next call. Calls in progress finish on the old code.
+A security advisory rarely tells you exactly where to put an `if` statement or what it should say. That’s where we bring in the model.
 
-We interrupted each of those two reads in turn.
+A service first needs the **Target**, an engine installed to start with the application. It reports package versions and imported modules. The **Operator** looks up matching advisories in [OSV](https://osv.dev/). A model reads the advisory and the upstream changes, then proposes a function where a check might prevent the problem. Now we need evidence for that choice.
 
-![The first patch returned 5, even when the manifest was unavailable. Once the engine accepted the new manifest but failed to read the patch, it returned 4. Three more syncs returned 4. A fresh engine returned 6.](/media/pyshirudo/update-en.svg)
+![The Operator tests the AI draft in a sandbox and signs the release. The Target fetches and verifies the patch, then checks incoming calls locally.](/media/pyshirudo/flow-en.svg)
 
-When the manifest was unavailable, the engine kept the first patch. Once it accepted a new manifest with a different digest for the same patch ID, it unloaded the old patch **before** fetching its replacement. When that read failed, the engine recorded the pair of patch ID and digest in a set of entries it considered settled.
+**First we test the test.** A model writes a small program that calls the package and defines what counts as reproducing the problem. We run it in a sandbox against two releases. The problem must reproduce on the affected release and disappear on the upstream fix. Ordinary inputs must give consistent results across both. If the problem occurs without ever calling the chosen function, we can rule out a patch at that function alone.
 
-On each subsequent sync, the engine saw the same pair and skipped it. **After the file became available, the engine made zero further attempts to read it.** A fresh engine reading the same signed manifest and file returned `6`.
+**Then we test the patch.** The model writing the patch sees source code, the upstream changes and some examples. We hold back about 30% of the ordinary inputs. In separate calls, a model looks for cases the patch misses and legitimate inputs it breaks. For hidden failures the author gets the type of failure, a count and brief clues. We keep the exact inputs out of that feedback.
 
-Two changes have to work together. The engine should fetch, verify, compile and check the compatibility of the replacement while the current patch stays active. It should switch only when the replacement is ready. It also needs to retry transient read failures. Either change alone leaves room for a gap in protection or a patch that never updates.
+What do we gain from a second round of tests? In our December 5 experiment, 17 candidates passed a first round in which the tester could read the patch. We gave the tester a second round with the same code. It found problems in four of the seventeen. **Three of those four changed what happened to ordinary inputs.** For a shop, turning away a customer’s valid photo is a failure too.
 
-An explicit withdrawal in a signed manifest is a separate instruction. The engine should still remove that patch, and we need a test for that too.
+After two consecutive clean rounds, we ask a model that hasn’t seen the patch to write a final set of tests. The same model can play all these roles in separate calls, so they may still share blind spots.
 
-The dashboard should also answer two questions side by side. Which manifest did the engine accept? Which code will the next request run? In our test the answers were the second manifest and the original, unpatched function.
+## How the patch reaches a running service
 
-## Fifteen minutes of observation, zero calls
+The Operator signs a manifest with ML-DSA-87. For each generated patch, the manifest specifies a package version, a target function and hashes of the target source file and patch. The Target periodically fetches the manifest, verifies the signature and checks the local version and file contents.
 
-By default, pyshirudo starts with a fifteen-minute observation period. The patch records calls it would refuse and lets the original function run.
+Other Python modules may already hold references to the function. If we simply assign a new function to the name in its module, those references still point to the old one. Instead, pyshirudo keeps the function object, checks that the parameters and closure are compatible, then replaces its [`__code__` attribute](https://docs.python.org/3/reference/datamodel.html#function.__code__). Calls already in progress finish on the previous code. The next call through an existing reference picks up the patch.
 
-We left the target module unimported. The engine reported `pending`. At 899 seconds on a simulated clock, the manifest still specified observation mode. At 900 seconds, the operator switched it to enforcement.
+The dashboard shows which patches each service has loaded and how many calls a patch would have refused during observation. An operator can switch a patch to enforcement or withdraw it. The prototype also supports automatic promotion based on elapsed time and reports from the services. A refusal count alone can’t tell us which calls were attacks and which came from legitimate customers.
 
-There was a reason for that choice. Some modules load only when the first request arrives, and we wanted protection as early as possible. But how much evidence of compatibility did those fifteen minutes buy us?
+[![The pyshirudo dashboard in Traditional Chinese, showing one shop instance, 93 matching advisories and 23 patches in enforcement mode.](/media/pyshirudo/operator.png)](/media/pyshirudo/operator.png)
 
-We tried a patch that raised a `TypeError` before calling the original function in observation mode. The first three errors reached the caller. The circuit breaker tripped on the third, and the fourth call succeeded. Observation mode lets a call through when a patch deliberately refuses it. A programming error in the patch can still break the request.
+## What happened when we tested the whole shop?
 
-A blanket rule to retry the original function on error would introduce a different problem. Imagine a function that creates an order. If the patch fails while inspecting the return value, calling the function again could place a second order.
+In that December 5 experiment, we ran the full AI patching workflow on Corner Shop’s dependencies. The scan matched 93 advisories. Twenty-three patches passed validation and entered enforcement, covering 26 advisories. Several advisories involved the same function and could share a patch.
 
-That gives us a regression test for observation mode. Have the patch fail once before the original function runs and, in a separate test, after it returns. In each case the customer should receive the correct order number and the database should contain exactly one new order.
+We then had a testing agent interact with two copies of the shop over HTTP. When a test reproduced a problem on the unpatched copy, we ran the same test against the guarded one. The numerator in each column counts **cases that no longer reproduced** on the guarded copy. The last column includes only cases with a matching patch in force.
 
-We would give patches that have never run a separate status and leave low-traffic cases for human review. Automatic promotion should require a representative sample of calls and a comparison of error rates and latency against an unpatched control. [Google’s SRE guidance on canary releases](https://sre.google/workbook/canarying-releases/) describes how to choose those signals.
+| Tester access | All cases | With patch |
+| --- | --- | --- |
+| Public information | 6 / 15 | 5 / 10 |
+| Staff account | 9 / 18 | 8 / 12 |
+| Shop source code | 11 / 21 | 11 / 15 |
 
-## Two package versions shared one identity
+Take the last row. Of the 21 cases that reproduced on the baseline, 15 had a matching patch in force. Eleven of those no longer reproduced. Four still did. In three of those four cases, the matching patch even logged a refusal. That’s why we test over HTTP. A function can refuse a call while the original problem remains visible from outside the shop. [Download the aggregate HTTP results (CSV)](/media/pyshirudo/http-results.csv)
 
-We also simulated a rolling upgrade. One group of services still used version 1.0 and another had moved to 1.1. The same advisory applied to both.
+pyshirudo is a research prototype. These observations come from one demo service and model-generated tests. The engine works with eligible pure Python functions. It cannot directly replace C functions in native extensions. Patches run in the application’s own process, so the service must trust the operator that signs them.
 
-The scanner distinguished the versions. The build system used just the package name and advisory ID to name both the directory and the patch. After we published both in sequence, the history contained two entries, but the manifest only instructed services to load the patch for 1.1.
+At Eisoptric, pyshirudo gives us a way to study [AI agent oversight](https://eisoptric.com/research#agenda) in running software. When a model proposes a change to a service that’s taking orders, the person responsible for the rollout should be able to see which function would change, what evidence supports that choice and what remains untested.
 
-We would include the package, version, advisory and target function in the identity used throughout the build and release process. A regression test should run both versions at once, verify that each loads its own patch, then withdraw one and confirm the other stays active.
-
-## What would justify a rollout?
-
-On December 5 we ran a separate evaluation on Corner Shop, our demo service. Across the 23 accepted patches, none of the 242 attack inputs in the final function-level tests produced the harmful effect the test checked for. Another 242 ordinary inputs retained their original behaviour.
-
-We then gave a testing agent access to the shop’s source code and had it test two copies over HTTP. This white-box evaluation reproduced 21 cases on the unpatched copy. In 15 of those cases the guarded copy had a matching patch in enforcement mode. Eleven no longer reproduced. **Four still did. In three of those four, the matching patch had even logged a refusal during the test.**
-
-The two evaluations used different inputs and counted different things. The logs alone cannot tell us which call was responsible for the final outcome. A reviewer needs to see both what the patch did and what happened to the person using the service. [Download aggregate HTTP results for all three test settings (CSV)](/media/pyshirudo/http-results.csv)
-
-These changes are still proposals. Our first acceptance test for the next version would use that same two-line function. Fail the read, restore the file and issue no withdrawal. **We want to see `5` until we see `6`, without a single `4` in between.**
+For the shop we started with, the best outcome is that the updated dependency passes its tests, the upgrade ships and the temporary patch can come out.
