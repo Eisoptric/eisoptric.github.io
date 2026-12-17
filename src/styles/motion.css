@@ -1,0 +1,169 @@
+/* Motion. The hero arrives on load with CSS alone, so it needs no script and never flickers.
+   Blocks below the fold get .reveal from src/motion.ts and rise in as they enter view.
+   Nothing here runs for readers who ask for reduced motion. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes signal {
+    0% {
+      stroke-dasharray: 0 100;
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+    50% {
+      stroke-dasharray: 14 100;
+      stroke-dashoffset: -50;
+    }
+    92% {
+      opacity: 1;
+    }
+    100% {
+      stroke-dasharray: 0 100;
+      stroke-dashoffset: -100;
+      opacity: 0;
+    }
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.35);
+    }
+  }
+
+  /* Hero text: kicker, title, lede and buttons in sequence. */
+  .h-hero .h-kicker,
+  .h-hero .h-title,
+  .h-hero .h-lede,
+  .h-hero .h-actions,
+  .page-hero .breadcrumb,
+  .page-hero .eyebrow,
+  .page-hero h1,
+  .page-hero .lede,
+  .page-hero > .wrap > :not(.breadcrumb, .eyebrow, h1, .lede) {
+    animation: rise 0.9s var(--ease-out) both;
+  }
+
+  .h-hero .h-title,
+  .page-hero .eyebrow {
+    animation-delay: 0.08s;
+  }
+
+  .page-hero h1 {
+    animation-delay: 0.14s;
+  }
+
+  .h-hero .h-lede,
+  .page-hero .lede {
+    animation-delay: 0.24s;
+  }
+
+  .h-hero .h-actions,
+  .page-hero > .wrap > :not(.breadcrumb, .eyebrow, h1, .lede) {
+    animation-delay: 0.34s;
+  }
+
+  .h-hero-art {
+    animation: fade 1.2s ease 0.2s both;
+  }
+
+  /* The network draws itself: connections fade in layer by layer, the circuits trace, then signals run. */
+  .nf-edges {
+    animation: fade 1.6s ease 0.3s both;
+  }
+
+  .nf-nodes circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rise 0.7s var(--ease-out) both;
+    animation-delay: calc(0.3s + var(--l) * 0.12s);
+  }
+
+  .nf-circuit {
+    stroke-dasharray: 100;
+    animation: draw 1.6s var(--ease-out) 0.9s both;
+  }
+
+  .nf-signal {
+    animation: signal 3.6s ease-in-out infinite;
+    animation-delay: calc(1.8s + var(--i) * 1.2s);
+  }
+
+  .nf-nodes circle.lit {
+    animation:
+      rise 0.7s var(--ease-out) both,
+      pulse 3.6s ease-in-out infinite;
+    animation-delay: calc(0.3s + var(--l) * 0.12s), calc(1.8s + var(--l) * 0.4s);
+  }
+
+  /* Blocks below the fold. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.9s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The vermilion rule over each research area draws in. */
+  .h-area.reveal::before {
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.9s var(--ease-out) calc(var(--reveal-delay, 0ms) + 0.25s);
+  }
+
+  .h-area.reveal.is-in::before {
+    transform: scaleX(1);
+  }
+
+  @keyframes progress {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .reading-progress {
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
