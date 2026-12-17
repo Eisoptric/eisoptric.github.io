@@ -54,21 +54,14 @@ const lit = new Set(circuits.flat())
     </g>
     <g class="nf-circuits">
       <path v-for="(c, i) in circuits" :key="`c${i}`" class="nf-circuit" :d="d(c)" pathLength="100" />
-      <path
-        v-for="(c, i) in circuits"
-        :key="`s${i}`"
-        class="nf-signal"
-        :style="{ '--i': i }"
-        :d="d(c)"
-        pathLength="100"
-      />
+      <path v-for="(c, i) in circuits" :key="`s${i}`" class="nf-signal" :data-step="i" :d="d(c)" pathLength="100" />
     </g>
     <g class="nf-nodes">
       <circle
         v-for="n in nodes"
         :key="`${n.layer}-${n.index}`"
         :class="{ lit: lit.has(n) }"
-        :style="{ '--l': n.layer }"
+        :data-step="n.layer"
         :cx="n.x"
         :cy="n.y"
         r="6"

@@ -132,6 +132,27 @@
   }
 
   /* The network draws itself: connections fade in layer by layer, the circuits trace, then signals run. */
+  /* Prerendered SVG must use the external stylesheet under the site's content security policy. */
+  .neural-field {
+    --nf-step: 0;
+  }
+
+  .neural-field [data-step='1'] {
+    --nf-step: 1;
+  }
+
+  .neural-field [data-step='2'] {
+    --nf-step: 2;
+  }
+
+  .neural-field [data-step='3'] {
+    --nf-step: 3;
+  }
+
+  .neural-field [data-step='4'] {
+    --nf-step: 4;
+  }
+
   .nf-edges {
     animation: fade 1.6s ease 0.3s both;
   }
@@ -140,7 +161,7 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: rise 0.7s var(--ease-out) both;
-    animation-delay: calc(0.3s + var(--l) * 0.12s);
+    animation-delay: calc(0.3s + var(--nf-step) * 0.12s);
   }
 
   .nf-circuit {
@@ -150,14 +171,14 @@
 
   .nf-signal {
     animation: signal 3.6s ease-in-out infinite;
-    animation-delay: calc(1.8s + var(--i) * 1.2s);
+    animation-delay: calc(1.8s + var(--nf-step) * 1.2s);
   }
 
   .nf-nodes circle.lit {
     animation:
       rise 0.7s var(--ease-out) both,
       pulse 3.6s ease-in-out infinite;
-    animation-delay: calc(0.3s + var(--l) * 0.12s), calc(1.8s + var(--l) * 0.4s);
+    animation-delay: calc(0.3s + var(--nf-step) * 0.12s), calc(1.8s + var(--nf-step) * 0.4s);
   }
 
   /* Blocks below the fold. */
