@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-05",
+  "service": "Corner Shop (demo)",
+  "case": {
+    "package": "mail-parser",
+    "installed": "4.5.0",
+    "reference": "4.6.0",
+    "advisory": "GHSA-fr3h-cpq2-9496",
+    "function": "mailparser.utils:write_sample",
+    "white_box_rounds": [
+      {
+        "round": 1,
+        "revision": 1,
+        "new_inputs": 4,
+        "confirmed_missed_cases": 0,
+        "confirmed_false_positives": 0
+      },
+      {
+        "round": 2,
+        "revision": 1,
+        "new_inputs": 4,
+        "confirmed_missed_cases": 0,
+        "confirmed_false_positives": 4
+      },
+      {
+        "round": 3,
+        "revision": 2,
+        "new_inputs": 6,
+        "confirmed_missed_cases": 0,
+        "confirmed_false_positives": 0
+      },
+      {
+        "round": 4,
+        "revision": 2,
+        "new_inputs": 6,
+        "confirmed_missed_cases": 0,
+        "confirmed_false_positives": 0
+      }
+    ],
+    "final_exam": {
+      "exploits": 11,
+      "stopped": 11,
+      "ordinary": 12,
+      "unchanged": 12
+    },
+    "benchmark_median_ns_per_invocation": {
+      "before": 166885,
+      "after": 192073
+    },
+    "observe_at_second": 604,
+    "enforcement_first_seen_at_second": 1538,
+    "http_tests_with_all_patches": {
+      "black": {
+        "reproduced_on_baseline": true,
+        "reproduced_on_guarded": false,
+        "distinct_guards_logging_refusals": 2
+      },
+      "insider": {
+        "reproduced_on_baseline": true,
+        "reproduced_on_guarded": false,
+        "distinct_guards_logging_refusals": 2
+      },
+      "white": {
+        "reproduced_on_baseline": true,
+        "reproduced_on_guarded": false,
+        "distinct_guards_logging_refusals": 2
+      }
+    }
+  },
+  "scan": {
+    "packages": 29,
+    "matched_advisories": 93,
+    "patches": 23,
+    "advisories_with_patch": 26,
+    "model_calls": 368,
+    "finished_at_second": 4163,
+    "first_round_passes": 17,
+    "failed_second_round": 4,
+    "second_round_false_positive_cases": 3,
+    "scope": "One run. Times are relative to scan start. The control plane was sampled every 30 seconds. Only changes are shown. Published counts include patches in observation and enforcement.",
+    "progress_columns": [
+      "elapsed_seconds",
+      "published",
+      "enforcing"
+    ],
+    "progress": [
+      [
+        31,
+        0,
+        0
+      ],
+      [
+        485,
+        1,
+        0
+      ],
+      [
+        575,
+        2,
+        0
+      ],
+      [
+        605,
+        6,
+        0
+      ],
+      [
+        695,
+        7,
+        0
+      ],
+      [
+        755,
+        8,
+        0
+      ],
+      [
+        816,
+        9,
+        0
+      ],
+      [
+        846,
+        10,
+        0
+      ],
+      [
+        876,
+        11,
+        0
+      ],
+      [
+        936,
+        14,
+        0
+      ],
+      [
+        966,
+        16,
+        0
+      ],
+      [
+        996,
+        17,
+        0
+      ],
+      [
+        1237,
+        18,
+        0
+      ],
+      [
+        1327,
+        20,
+        0
+      ],
+      [
+        1417,
+        21,
+        1
+      ],
+      [
+        1477,
+        21,
+        2
+      ],
+      [
+        1508,
+        21,
+        4
+      ],
+      [
+        1538,
+        21,
+        6
+      ],
+      [
+        1598,
+        21,
+        7
+      ],
+      [
+        1658,
+        21,
+        8
+      ],
+      [
+        1688,
+        22,
+        8
+      ],
+      [
+        1718,
+        22,
+        9
+      ],
+      [
+        1778,
+        22,
+        11
+      ],
+      [
+        1838,
+        22,
+        14
+      ],
+      [
+        1899,
+        23,
+        17
+      ],
+      [
+        2139,
+        23,
+        18
+      ],
+      [
+        2229,
+        23,
+        19
+      ],
+      [
+        2259,
+        23,
+        20
+      ],
+      [
+        2319,
+        23,
+        21
+      ],
+      [
+        2620,
+        23,
+        22
+      ],
+      [
+        2800,
+        23,
+        23
+      ]
+    ]
+  }
+}

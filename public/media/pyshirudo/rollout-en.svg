@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="418" viewBox="0 0 620 418" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">From scan to enforcement</title>
+  <desc id="desc">All 23 patches reached enforcement in about 47 minutes. The attachment patch entered observation at minute 10 and was enforcing by minute 26.</desc>
+  <rect width="620" height="418" fill="#f3f0e9"/>
+  <g font-family="system-ui, sans-serif" fill="#1f1a14">
+    <text x="22" y="32" font-size="22" font-weight="640" text-anchor="start" fill="#1f1a14">From scan to enforcement</text>
+    <text x="592" y="32" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">2026.12.05</text>
+    <path d="M52 60h33" fill="none" stroke="#a8321f" stroke-width="3.4" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <text x="96" y="66" font-size="17" font-weight="600" text-anchor="start" fill="#a8321f">Published incl. observation</text>
+    <path d="M377 60h33" fill="none" stroke="#23407a" stroke-width="3.4" stroke-linejoin="round"/>
+    <text x="421" y="66" font-size="17" font-weight="600" text-anchor="start" fill="#23407a">Enforcing</text>
+    <path d="M52 280.0H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="285" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">0</text>
+    <path d="M52 238.0H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="243" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">5</text>
+    <path d="M52 196.0H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="201" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">10</text>
+    <path d="M52 154.0H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="159" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">15</text>
+    <path d="M52 112.0H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="117" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">20</text>
+    <path d="M52 86.79999999999998H592" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="40" y="91.8" font-size="16" font-weight="500" text-anchor="end" fill="#645c52">23</text>
+    <text x="52" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">0</text>
+    <text x="160" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">10</text>
+    <text x="268" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">20</text>
+    <text x="376" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">30</text>
+    <text x="484" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">40</text>
+    <text x="592" y="304" font-size="16" font-weight="550" text-anchor="middle" fill="#645c52">50</text>
+    <path d="M52 280 H139.30 V271.60 H155.50 V263.20 H160.90 V229.60 H177.10 V221.20 H187.90 V212.80 H198.88 V204.40 H204.28 V196.00 H209.68 V187.60 H220.48 V162.40 H225.88 V145.60 H231.28 V137.20 H274.66 V128.80 H290.86 V112.00 H307.06 V103.60 H355.84 V95.20 H393.82 V86.80 H592" fill="none" stroke="#a8321f" stroke-width="3.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <path d="M52 280 H307.06 V271.60 H317.86 V263.20 H323.44 V246.40 H328.84 V229.60 H339.64 V221.20 H350.44 V212.80 H361.24 V204.40 H372.04 V187.60 H382.84 V162.40 H393.82 V137.20 H437.02 V128.80 H453.22 V120.40 H458.62 V112.00 H469.42 V103.60 H523.60 V95.20 H556.00 V86.80 H592" fill="none" stroke="#23407a" stroke-width="3.2" stroke-linejoin="round"/>
+    <circle cx="160.72" cy="229.60" r="5.5" stroke="#f3f0e9" stroke-width="2" fill="#a8321f"/>
+    <circle cx="328.84" cy="229.60" r="5.5" stroke="#f3f0e9" stroke-width="2" fill="#23407a"/>
+    <circle cx="556.00" cy="86.80" r="5.5" stroke="#f3f0e9" stroke-width="2" fill="#23407a"/>
+    <text x="322" y="331" font-size="16" font-weight="500" text-anchor="middle" fill="#645c52">Minutes since scan start</text>
+    <path d="M22 349H598" fill="none" stroke="#d9d2c5" stroke-width="1" stroke-linejoin="round"/>
+    <text x="23" y="376" font-size="17" font-weight="650" text-anchor="start" fill="#1f1a14">Attachment patch</text>
+    <text x="23" y="399" font-size="16" font-weight="500" text-anchor="start" fill="#645c52">write_sample()</text>
+    <text x="254" y="376" font-size="18" font-weight="650" text-anchor="middle" fill="#a8321f">10 min</text>
+    <text x="254" y="399" font-size="16" font-weight="500" text-anchor="middle" fill="#1f1a14">In observation</text>
+    <path d="M341 383h51m-7 -6l7 6 -7 6" fill="none" stroke="#645c52" stroke-width="1.7" stroke-linejoin="round"/>
+    <text x="497" y="376" font-size="18" font-weight="650" text-anchor="middle" fill="#23407a">26 min</text>
+    <text x="497" y="399" font-size="16" font-weight="500" text-anchor="middle" fill="#1f1a14">Enforcing</text>
+  </g>
+</svg>

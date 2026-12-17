@@ -1,84 +1,104 @@
 ---
-title: Introducing pyshirudo, an experiment in live patching Python with AI
-description: While teams test a dependency upgrade, pyshirudo uses AI to propose a temporary patch, tests it in a sandbox and loads it into a running Python service.
+title: Can AI patch a running Python service? Inside pyshirudo
+description: We gave a model a security advisory and asked it to choose a function and write a patch. A demo shop’s support inbox let us test what that patch actually did.
 date: 2026-12-17
 ---
 
-Imagine you run an online shop. The library that handles product images has just released a security update. You can download it right now. Before you deploy it, though, you need to check that the shop can still import suppliers’ photos, display thumbnails for older products and accept uploads from customers.
+`report.txt`, `notes.txt`, `photo.jpg`, `readme.md`. In one of our tests, the old library saved all four attachments. So did the updated library. With our first AI-generated patch in place, the old library refused every one.
 
-While those tests run, could you stop just the calls that trigger the vulnerability and leave the shop open for everyone else?
+At Corner Shop, our demo store, a customer email opens a support ticket. The shop creates a directory for that ticket and saves the attachments there. It uses `mail-parser` 4.5.0. A [security advisory](https://github.com/advisories/GHSA-fr3h-cpq2-9496) describes how that version could write an attachment outside the intended directory. The maintainers fixed the problem in 4.6.0.
 
-That question led us to build **pyshirudo** at Eisoptric. Inspired by [Shirudo from OpenAI and Cisco](https://openai.com/index/introducing-shirudo/), we developed an independent prototype for CPython that can load, observe and withdraw a patch while a service is running.
+Suppose you run the shop and the upgrade is still going through regression tests. Could you keep the old version’s writes inside the ticket directory while customers keep sending in photos and receipts?
 
-We call each small patch an *upatch*. It guards a single Python function in a particular version of a package. **AI writes the check. When a request comes in, the service runs the Python code it has already loaded. It never needs to call a model to decide what to do with that request.**
+Inspired by [Shirudo from OpenAI and Cisco](https://openai.com/index/introducing-shirudo/), we built **pyshirudo** at Eisoptric as an independent research prototype for CPython. A model reads an advisory, picks a function and writes a temporary patch. The system tests the patch and can load it into a running service. The service needs our engine installed ahead of time. Once it’s running, you can apply and withdraw patches without restarting it.
 
-## A 13-pixel thumbnail
+On December 5, we ran pyshirudo against the shop’s 29 dependencies. About 47 minutes into the run, 23 patches were in enforcement mode. One of them guarded the function that saves attachments.
 
-We started with a rule we could follow all the way through our demo shop, Corner Shop. We wrote it by hand to refuse requests for thumbnails exactly 13 pixels wide. We picked 13 as a convenient test value. There’s nothing unsafe about that width.
+**Just three lines of code separated the first draft from the patch the shop loaded.**
+
+## What did the first draft get wrong?
+
+Our engine, the Target, starts with the shop and reports package versions and loaded modules. The Operator, which coordinates the work, looks up matching advisories in [OSV](https://osv.dev/). After reading the advisory and the upstream changes, the model picked `mailparser.utils.write_sample`, the function that writes one attachment to disk.
+
+We call the small patch guarding a function an *upatch*. In the first draft, the model checked the filename for any path component that meant “go up one directory.” If it found one, it refused the call. If the name passed that check, the patch also resolved the destination and checked that it was inside the intended directory.
+
+In the first round of white-box testing, a model could read the entire patch and look for mistakes. It came up with four new inputs. None exposed a problem. We left the code untouched and asked for another round.
+
+That’s where the four attachments came from. Take `report.txt`. Its test path went up one directory and then back into the original inbox. The file still landed inside the intended directory. Both the old release and the upstream fix saved it. Our patch refused it before it ever checked the destination.
+
+All four attachments were test cases a model had invented. Why trust the model writing the tests over the model writing the patch?
+
+## Checking the tests against two releases
+
+We can use the same model in separate calls to write and test a patch. The upstream release gave us a way to check both judgments.
+
+Before drafting the patch, a model wrote a small test program. It called `write_sample` in a sandbox, listed the files written inside the directory and checked for changes outside it. We ran the program against both 4.5.0 and 4.6.0. A test for the vulnerability had to reproduce the problem on the old release and stop reproducing it on the new one. To count a change as a false positive, we first checked that both releases agreed on the ordinary input.
+
+The model writing the patch saw only some of the ordinary examples. When it failed a hidden test, it got a failure category, a count and brief hints. We kept the inputs themselves out of that feedback. Would the model find the rule that was too strict?
+
+**The entire revision was a three-line deletion.** The model removed the early rejection based on the filename. It kept the destination check it had already written. Here’s an excerpt from the patch we published.
 
 ```python
-def photo(sku, fmt="jpeg", width=None):
-    if width == 13:
-        raise Blocked("synthetic photo-width policy")
-    return original(sku, fmt, width)
+sample = os.path.join(path, filename)
+base = os.path.realpath(path)
+resolved = os.path.realpath(sample)
+try:
+    contained = os.path.commonpath((base, resolved)) == base
+except ValueError:
+    contained = False
 ```
 
-The engine supplies `original`, which calls the shop’s existing image function, and `Blocked`, which signals a refusal. We added an exception handler to the demo shop to turn that refusal into an HTTP 422 response.
+The rest of the patch refuses writes outside the directory and rejects symbolic link targets. Calls that pass the checks go to the original function.
 
-We sent the same thumbnail request to the same service at three stages.
+| Round | Draft | New inputs | Findings |
+| --- | --- | --- | --- |
+| 1 | First | 4 | None |
+| 2 | First | 4 | 4 false positives |
+| 3 | Revised | 6 | None |
+| 4 | Revised | 6 | None |
 
-| Patch state | What the shop did |
-| --- | --- |
-| Observing | HTTP 200. Returned the image and logged that the check would have refused the call. |
-| Enforcing | HTTP 422. Refused the request. |
-| Withdrawn | HTTP 200. Returned the image again. |
+The system replayed the earlier failures. The revised code also passed two consecutive rounds with the patch visible to the tester. For a final exam, a model wrote fresh tests without seeing the patch. All 11 inputs that previously triggered the problem stopped doing so, and all 12 ordinary inputs retained their original behavior.
 
-The process ID and the container’s start time stayed the same throughout. With enforcement on, both the guarded shop and an unpatched copy passed the same 26 business checks, including registration, checkout, payment and receipt printing.
+Across the shop, 17 candidates passed their first white-box round. **Four of those 17 failed the second round with exactly the same code.** Three of the four changed what happened to ordinary inputs.
 
-This demonstration made no model calls. The hand-written rule let us test the mechanics in isolation. We could change what one function did, then undo that change, while the shop kept taking orders.
+## How the next email picked up the patch
 
-## How does a model get from an advisory to a check?
+Other modules might already have imported `write_sample`. Assigning a new function to the name in its module would leave those references pointing at the old function.
 
-A security advisory rarely tells you exactly where to put an `if` statement or what it should say. That’s where we bring in the model.
+pyshirudo keeps the function object. Once it checks that the parameters and closure are compatible, it replaces the function’s [`__code__` attribute](https://docs.python.org/3/reference/datamodel.html#function.__code__). Calls in progress finish on the previous code. When the next email arrives, even a caller holding an old reference runs the new check. **The inbox runs local Python code. It makes no model call to decide whether to save an attachment.**
 
-A service first needs the **Target**, an engine installed to start with the application. It reports package versions and imported modules. The **Operator** looks up matching advisories in [OSV](https://osv.dev/). A model reads the advisory and the upstream changes, then proposes a function where a check might prevent the problem. Now we need evidence for that choice.
+![The Operator tests the AI draft in a sandbox and signs the release. The Target fetches and verifies the patch, then checks calls locally.](/media/pyshirudo/flow-en.svg)
 
-![The Operator tests the AI draft in a sandbox and signs the release. The Target fetches and verifies the patch, then checks incoming calls locally.](/media/pyshirudo/flow-en.svg)
+The Operator signed a manifest pinning the patch to `mail-parser` 4.5.0. The Target checked the signature, package version and hashes of the source file and patch. It started in observation mode, recording which attachments the patch would have refused while letting the original function run. After 15 minutes, the Operator checked that the service reported the expected patch and looked for load failures or a tripped circuit breaker. With those checks clear, it switched to enforcement automatically.
 
-**First we test the test.** A model writes a small program that calls the package and defines what counts as reproducing the problem. We run it in a sandbox against two releases. The problem must reproduce on the affected release and disappear on the upstream fix. Ordinary inputs must give consistent results across both. If the problem occurs without ever calling the chosen function, we can rule out a patch at that function alone.
+An engineer can withdraw a patch from the dashboard. By default, a circuit breaker also unloads a patch if its own code raises certain programming errors, such as `TypeError`, three times in 60 seconds. Those calls can still fail.
 
-**Then we test the patch.** The model writing the patch sees source code, the upstream changes and some examples. We hold back about 30% of the ordinary inputs. In separate calls, a model looks for cases the patch misses and legitimate inputs it breaks. For hidden failures the author gets the type of failure, a count and brief clues. We keep the exact inputs out of that feedback.
+Our first draft could have refused `report.txt` all day without tripping the breaker. It was following its rules perfectly.
 
-What do we gain from a second round of tests? In our December 5 experiment, 17 candidates passed a first round in which the tester could read the patch. We gave the tester a second round with the same code. It found problems in four of the seventeen. **Three of those four changed what happened to ordinary inputs.** For a shop, turning away a customer’s valid photo is a failure too.
+## How long did it take?
 
-After two consecutive clean rounds, we ask a model that hasn’t seen the patch to write a final set of tests. The same model can play all these roles in separate calls, so they may still share blind spots.
+The first patch went out about eight minutes into the scan and was enforcing by minute 24. The attachment patch followed close behind. It entered observation around minute 10 and was enforcing by minute 26. We sampled the Operator roughly every 30 seconds to track the rollout across the shop.
 
-## How the patch reaches a running service
+[![The first patch was published around minute 8 and enforcing by minute 24. All 23 patches were enforcing by minute 47.](/media/pyshirudo/rollout-en.svg)](/media/pyshirudo/rollout-en.svg)
 
-The Operator signs a manifest with ML-DSA-87. For each generated patch, the manifest specifies a package version, a target function and hashes of the target source file and patch. The Target periodically fetches the manifest, verifies the signature and checks the local version and file contents.
+The full scan ran for about 69 minutes and made 368 model calls. Each patch could ship as soon as it passed. The shop’s 29 packages matched 93 advisories. The 23 patches covered 26 of them, since some advisories shared a function. In some of the remaining cases the model judged that the shop couldn’t reach the relevant code. In others, tests reproduced the problem without ever calling the selected function, so the system abandoned that patch location.
 
-Other Python modules may already hold references to the function. If we simply assign a new function to the name in its module, those references still point to the old one. Instead, pyshirudo keeps the function object, checks that the parameters and closure are compatible, then replaces its [`__code__` attribute](https://docs.python.org/3/reference/datamodel.html#function.__code__). Calls already in progress finish on the previous code. The next call through an existing reference picks up the patch.
+[![The Operator dashboard in Traditional Chinese shows 93 matching advisories, 23 enforcing patches and 368 model calls.](/media/pyshirudo/operator.png)](/media/pyshirudo/operator.png)
 
-The dashboard shows which patches each service has loaded and how many calls a patch would have refused during observation. An operator can switch a patch to enforcement or withdraw it. The prototype also supports automatic promotion based on elapsed time and reports from the services. A refusal count alone can’t tell us which calls were attacks and which came from legitimate customers.
+The check also had a cost each time it ran. In the sandbox, the median time per test invocation with ordinary attachments rose from about 167 to 192 microseconds. That includes the test program’s file operations. To find out how much longer a customer’s email took to process, we’d need to time the entire mail flow.
 
-[![The pyshirudo dashboard in Traditional Chinese, showing one shop instance, 93 matching advisories and 23 patches in enforcement mode.](/media/pyshirudo/operator.png)](/media/pyshirudo/operator.png)
+## Back in the support inbox
 
-## What happened when we tested the whole shop?
+We tested two copies of the shop over HTTP. One ran unchanged. The other had all the patches enabled. In separate runs, a testing agent worked from public information alone, with a staff account and with access to the shop’s source code. In every setting the agent reproduced the out-of-directory write on the unpatched shop. None of the three tests reproduced it on the guarded shop.
 
-In that December 5 experiment, we ran the full AI patching workflow on Corner Shop’s dependencies. The scan matched 93 advisories. Twenty-three patches passed validation and entered enforcement, covering 26 advisories. Several advisories involved the same function and could share a patch.
+One detail keeps us from giving `write_sample` all the credit. In each run, two different mail patches logged refusals during the test. To isolate this patch’s contribution, we’d need to repeat the test with just this one enabled.
 
-We then had a testing agent interact with two copies of the shop over HTTP. When a test reproduced a problem on the unpatched copy, we ran the same test against the guarded one. The numerator in each column counts **cases that no longer reproduced** on the guarded copy. The last column includes only cases with a matching patch in force.
+The rest of the shop gave us another reason to look beyond refusal logs. With source access, the agent reproduced 21 cases on the unpatched shop. Fifteen had a matching patch in force. Eleven of those no longer reproduced on the guarded shop. Four still did. **In three of those four, the matching patch had logged a refusal.**
 
-| Tester access | All cases | With patch |
-| --- | --- | --- |
-| Public information | 6 / 15 | 5 / 10 |
-| Staff account | 9 / 18 | 8 / 12 |
-| Shop source code | 11 / 21 | 11 / 15 |
+Our evidence comes from one demo shop. pyshirudo can replace eligible pure Python functions. It can’t directly change C functions in native extensions. A patch runs inside the shop’s process, so the service must trust the Operator that signs it. If you opt in to sharing application source for analysis, the model service sees that source too.
 
-Take the last row. Of the 21 cases that reproduced on the baseline, 15 had a matching patch in force. Eleven of those no longer reproduced. Four still did. In three of those four cases, the matching patch even logged a refusal. That’s why we test over HTTP. A function can refuse a call while the original problem remains visible from outside the shop. [Download the aggregate HTTP results (CSV)](/media/pyshirudo/http-results.csv)
+At Eisoptric we’re using this case to study [how to supervise AI agents](https://eisoptric.com/research#agenda). The models writing code and tests can share blind spots. Even when a function reports that it refused a call, the person running the shop still needs to know two things. Did the attachment end up in someone else’s ticket? Can support still open the photo the customer sent?
 
-pyshirudo is a research prototype. These observations come from one demo service and model-generated tests. The engine works with eligible pure Python functions. It cannot directly replace C functions in native extensions. Patches run in the application’s own process, so the service must trust the operator that signs them.
+Once 4.6.0 passes the shop’s regression tests, we can upgrade the library, withdraw the temporary patch and keep those four attachments in the test suite.
 
-At Eisoptric, pyshirudo gives us a way to study [AI agent oversight](https://eisoptric.com/research#agenda) in running software. When a model proposes a change to a service that’s taking orders, the person responsible for the rollout should be able to see which function would change, what evidence supports that choice and what remains untested.
-
-For the shop we started with, the best outcome is that the updated dependency passes its tests, the upgrade ships and the temporary patch can come out.
+[Inspect the four rounds and rollout times (JSON)](/media/pyshirudo/run-summary.json) · [Download the shop’s aggregate HTTP results (CSV)](/media/pyshirudo/http-results.csv)
