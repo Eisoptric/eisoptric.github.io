@@ -1,6 +1,6 @@
 ---
 title: How much time can pyshirudo buy before a Python upgrade?
-description: It took 25 minutes and 11 seconds from scan start to a live patch, with no restart. Follow a support email to see how AI chose a function to patch from 93 advisories and caught four mistakes in its first draft.
+description: Our scan matched 93 advisories. A second round of tests caught four false positives in an AI-written patch for email attachments. The revised patch went live 25 minutes and 11 seconds after the scan began, without a restart.
 date: 2026-12-17
 ---
 
@@ -185,7 +185,9 @@ Ratings from the [GitHub Advisory Database](https://github.com/advisories) and [
 
 ## What did the patches cost to build and run?
 
-### Model usage
+### Model configuration and usage
+
+For the December 5 experiment, we configured both the patch builder and the HTTP evaluator to use [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (`claude-opus-5-5`) through Claude Code. The [run summary](/media/pyshirudo/run-summary.json) lists the saved settings for both. The reports did not record the model version returned for each call.
 
 [The December counters](/media/pyshirudo/model-usage.csv) cover three stages. The first includes triage, test writing, revisions and work that never shipped. The other two measure the separate effort to evaluate the shop.
 

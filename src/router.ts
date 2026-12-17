@@ -69,7 +69,12 @@ export function createAppRouter() {
     history,
     routes,
     scrollBehavior(to) {
-      if (to.hash) return { el: to.hash, top: 88 }
+      if (to.hash) {
+        // The compact post contents stay below the site header on narrow screens.
+        const heading = to.hash.startsWith('#section-') && document.getElementById(to.hash.slice(1))
+        const margin = heading && parseFloat(getComputedStyle(heading).scrollMarginTop)
+        return { el: to.hash, top: margin || 88 }
+      }
       return { top: 0 }
     },
   })

@@ -359,6 +359,18 @@
     }
   },
   "model_accounting": {
+    "configured_for_2026-12-05": {
+      "scan_and_build": {
+        "backend": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "http_evaluation": {
+        "backend": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "source": "Saved Operator and HTTP evaluator settings for the December 5 experiment. The reports do not identify the model returned for each call.",
+      "model_reference": "https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5"
+    },
     "source": "Deduplicated Operator logs, scan ledgers and HTTP evaluation recording counters. See model-usage.csv.",
     "input_definition": "Includes ordinary input, cache creation and cache reads in the Claude Code adapter. No separate billing breakdown or invoice was captured.",
     "scope": "Operator totals include triage, generation and testing, including unsuccessful work. HTTP evaluation used a separate model counter. No per-patch cost can be inferred.",

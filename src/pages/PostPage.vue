@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import Breadcrumb from '../components/Breadcrumb.vue'
+import PostContents from '../components/PostContents.vue'
 import { localePath, useI18n } from '../i18n'
 import { isPageName, isPostPage, postOf } from '../page-table'
 
@@ -30,14 +31,17 @@ const version = computed(() => {
     </section>
 
     <section class="section">
-      <div class="wrap">
-        <!-- The body is the post's Markdown, rendered at build time from a file in src/posts/ in this repository. -->
-        <!-- eslint-disable-next-line vue/no-v-html -->
-        <div class="post-body" v-html="version.html"></div>
-        <p class="post-notice">{{ t.postsPage.notice }}</p>
-        <p class="status-line">
-          <RouterLink class="text-link" :to="localePath('/posts', locale)">← {{ t.postsPage.back }}</RouterLink>
-        </p>
+      <div class="wrap post-layout">
+        <PostContents v-if="version.headings.length > 1" :key="route.path" :headings="version.headings" />
+        <div class="post-reading">
+          <!-- The body is the post's Markdown, rendered at build time from a file in src/posts/ in this repository. -->
+          <!-- eslint-disable-next-line vue/no-v-html -->
+          <div class="post-body" v-html="version.html"></div>
+          <p class="post-notice">{{ t.postsPage.notice }}</p>
+          <p class="status-line">
+            <RouterLink class="text-link" :to="localePath('/posts', locale)">← {{ t.postsPage.back }}</RouterLink>
+          </p>
+        </div>
       </div>
     </section>
   </article>

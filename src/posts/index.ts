@@ -13,7 +13,14 @@ import type { Locale } from '../i18n'
 // The body is Markdown. Headings start at ## (a # is set as ##, since the title is the page's only h1).
 // Write plain Markdown, not HTML: the page is served under a strict Content Security Policy.
 
+export interface PostHeading {
+  id: string
+  title: string
+  depth: number
+}
+
 export interface PostVersion {
+  headings: PostHeading[]
   title: string
   description: string
   date: string
@@ -29,12 +36,29 @@ export interface Post {
 
 const files = import.meta.glob('./*/*.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
-const markdown = new Marked({
-  gfm: true,
-  walkTokens(token) {
-    if (token.type === 'heading' && token.depth === 1) token.depth = 2
-  },
-})
+function renderBody(source: string) {
+  const headings: PostHeading[] = []
+  let section = 0
+  let subsection = 0
+  const markdown = new Marked({
+    gfm: true,
+    renderer: {
+      heading({ depth, tokens, text }) {
+        if (depth > 3) return false
+        const level = Math.max(2, depth)
+        if (level === 2) {
+          section++
+          subsection = 0
+        }
+        const id = level === 2 ? `section-${section}` : `section-${section}-${++subsection}`
+        headings.push({ id, title: text, depth: level })
+        return `<h${level} id="${id}" tabindex="-1">${this.parser.parseInline(tokens)}</h${level}>\n`
+      },
+    },
+  })
+  const html = markdown.parse(source, { async: false })
+  return { headings, html }
+}
 
 function parse(path: string, source: string): PostVersion {
   const match = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)
@@ -56,7 +80,7 @@ function parse(path: string, source: string): PostVersion {
     title: fields.title,
     description: fields.description,
     date: fields.date,
-    html: markdown.parse(match[2].trim(), { async: false }),
+    ...renderBody(match[2].trim()),
   }
 }
 

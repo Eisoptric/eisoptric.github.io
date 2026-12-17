@@ -1,8 +1,17 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { POSTS } from '../posts'
+import { pagePath, postPage } from '../page-table'
 import { localePath, useI18n } from '../i18n'
 import { CONTACT_ADDRESS, ORG_GITHUB_URL } from '../config'
 
 const { locale, t } = useI18n()
+const latest = computed(() => {
+  const lang = locale.value
+  const post = POSTS.find((item) => item.versions[lang])
+  if (!post) return
+  return { version: post.versions[lang]!, to: pagePath(postPage(post.slug), lang) }
+})
 </script>
 
 <template>
@@ -21,6 +30,20 @@ const { locale, t } = useI18n()
           }}</RouterLink>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section v-if="latest" class="h-section h-latest" aria-labelledby="latest-post">
+    <div class="wrap">
+      <div class="latest-meta">
+        <h2 id="latest-post" class="h-kicker">{{ t.postsPage.latest }}</h2>
+        <time :datetime="latest.version.date">{{ latest.version.date }}</time>
+      </div>
+      <RouterLink class="latest-link" :to="latest.to" aria-labelledby="latest-title">
+        <h3 id="latest-title">{{ latest.version.title }}</h3>
+        <p>{{ latest.version.description }}</p>
+        <span aria-hidden="true">→</span>
+      </RouterLink>
     </div>
   </section>
 

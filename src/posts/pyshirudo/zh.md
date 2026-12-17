@@ -1,6 +1,6 @@
 ---
 title: 等 Python 套件升級時，pyshirudo 能替服務爭取多久？
-description: 這次掃描比對出 93 則漏洞公告。從開始掃描到啟用附件修補，花了 25 分 11 秒，全程不必重啟服務。跟著一封客服來信，看 AI 如何挑出該修的函式，又怎麼發現自己誤擋了四個附件。
+description: 掃描比對出 93 則漏洞公告。第二輪測試發現，AI 寫的第一版修補會誤擋四個正常附件。從開始掃描到啟用修訂後的熱修補，共花了 25 分 11 秒，全程不必重啟服務。
 date: 2026-12-17
 ---
 
@@ -183,7 +183,9 @@ Operator 把修補限定在 4.5.0。Target 核對簽章、版本與雜湊後先�
 
 ## 建置修補和執行修補，各花多少成本？
 
-### 模型用量
+### 模型設定與用量
+
+12 月 5 日的實驗中，修補建置與 HTTP 評估兩端都設定為透過 Claude Code 使用 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5)（`claude-opus-5-5`）。[實驗摘要](/media/pyshirudo/run-summary.json)列出兩端保存的設定。執行報告沒有逐次記錄服務端回傳的模型版本。
 
 [12 月的模型用量紀錄](/media/pyshirudo/model-usage.csv)分成三段。第一段包含分流、產生測試、修改候選，以及最後沒發布的工作。後兩段是另外評估整間商店的用量。
 
