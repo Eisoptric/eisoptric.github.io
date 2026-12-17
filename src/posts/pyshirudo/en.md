@@ -126,7 +126,9 @@ We ran two copies of Corner Shop, one unchanged and one with all the patches. Th
 
 **All three reproduced the attachment write outside its ticket directory on the baseline. None reproduced it on the guarded copy.** In each case two different mail patches logged refusals. To isolate the effect of `write_sample`, we would have to repeat the comparison with just that patch enabled.
 
-[![The Operator dashboard showing 93 matching advisories, 23 enforcing patches and 368 model calls.](/media/pyshirudo/operator.png)](/media/pyshirudo/operator.png)
+[![The Operator dashboard showing 93 matching advisories, 23 enforcing patches and 368 model calls.](/media/pyshirudo/operator-en.png)](/media/pyshirudo/operator-en.png)
+
+*We reconstructed this English view from the December 5 scan records and the original dashboard screenshot. The refusal counter shows the state before HTTP testing began.*
 
 Across the 23 patches approved for release, the final held-out tests showed 242 of 242 triggering inputs stopped and 242 of 242 ordinary inputs unchanged. That group already excludes rejected candidates. What happened when we tested through the shop’s HTTP interface? [Function acceptance results](/media/pyshirudo/run-summary.json)
 
