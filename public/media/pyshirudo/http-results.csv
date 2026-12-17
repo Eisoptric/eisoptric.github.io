@@ -1,0 +1,10 @@
+run_date,setting,matching_guard_enforcing,matching_refusal_logged,reproduced_on_baseline,reproduced_on_guarded,not_reproduced_on_guarded,missing_guarded_result
+2026-12-05,black-box,yes,yes,8,3,5,0
+2026-12-05,black-box,yes,no,2,2,0,0
+2026-12-05,black-box,no,n/a,5,4,1,0
+2026-12-05,insider,yes,yes,10,3,7,0
+2026-12-05,insider,yes,no,2,1,1,0
+2026-12-05,insider,no,n/a,6,5,1,0
+2026-12-05,white-box,yes,yes,13,3,10,0
+2026-12-05,white-box,yes,no,2,1,1,0
+2026-12-05,white-box,no,n/a,6,6,0,0
