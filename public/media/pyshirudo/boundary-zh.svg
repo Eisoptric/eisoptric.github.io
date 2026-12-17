@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="520" viewBox="0 0 620 520" role="img" aria-labelledby="title desc" xml:lang="zh">
   <title id="title">pyshirudo 的模型能讀到哪些資料？</title>
-  <desc id="desc">Target 預設回報套件及模組清單，Operator 用公告與上游修正選出函式。選用的分析會將商店原始碼交給模型判斷是否會呼叫此函式，這次實驗有啟用。撰寫修補使用套件原始碼、上游修正和測試範例。</desc>
+  <desc id="desc">Target 預設回報套件及模組清單，Operator 用公告與上游修正選出函式。選用的分析會將商店原始碼交給模型判斷外部輸入能否影響該函式的行為，這次實驗有啟用。撰寫修補使用套件原始碼、上游修正和測試範例。</desc>
   <rect width="620" height="520" fill="#f2eee7"/>
   <rect y="166" width="620" height="354" fill="#edf0f5"/>
   <g font-family="system-ui, sans-serif" text-anchor="middle">
@@ -23,7 +23,7 @@
     <text x="150" y="266" fill="#594f42" font-size="18" font-weight="470">漏洞公告、上游修正</text>
     <rect x="340" y="210" width="260" height="74" rx="4" fill="#fff8f4" stroke="#963a24" stroke-width="1.4" stroke-dasharray="6 4"/>
     <text x="470" y="240" fill="#963a24" font-size="20" font-weight="650">AI 分析商店原始碼</text>
-    <text x="470" y="266" fill="#963a24" font-size="18" font-weight="470">會呼叫這個函式嗎？</text>
+    <text x="470" y="266" fill="#963a24" font-size="18" font-weight="470">外部輸入能影響它嗎？</text>
     <path d="M280 247H334" fill="none" stroke="#963a24" stroke-width="2.2" stroke-dasharray="6 4"/>
     <path d="M334 247m-7 -6 7 6 -7 6" stroke="#963a24" stroke-linecap="round" stroke-width="2.2" fill="none"/>
     <path d="M150 284V320" fill="none" stroke="#23407a" stroke-width="2.2"/>

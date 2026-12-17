@@ -258,14 +258,43 @@
     "same_revision_in_first_two_rounds_for_all_first_passes": true,
     "policy_generation": 40,
     "source_analysis_by_advisory": {
-      "reachable": 32,
+      "reachable": 35,
       "unreachable": 42,
       "unsure": 4,
-      "unrecorded": 15,
+      "unrecorded": 12,
       "reachable_with_patch": 24,
       "unsure_with_patch": 2
     },
-    "notes": "Advisories can share a target. Coverage counts refer to the signed policy. Enforcement alone does not establish prevention."
+    "notes": "Advisories can share a target. Coverage counts refer to the signed policy. Enforcement alone does not establish prevention.",
+    "build_selection": {
+      "source": "December 5 first-pass Operator log and cached per-advisory source verdicts, matched with final build outcomes by advisory ID.",
+      "correction": "Three reachable advisories with outcome target_insufficient lacked a verdict in the final build records. The original triage log and the source analysis cache agree on 35 reachable, replacing the earlier count of 32. Published patches and HTTP results are unchanged.",
+      "app_source_assessed": 81,
+      "skipped_by_module_or_source_checks": 51,
+      "other_no_build": {
+        "upgrade_only": 2,
+        "no_fix_released": 1
+      },
+      "advisories_sent_to_build": 39,
+      "function_builds": 35,
+      "by_function_build": {
+        "build_failed": 3,
+        "not_accepted": 4,
+        "staged_observe": 23,
+        "target_insufficient": 5
+      },
+      "by_advisory": {
+        "build_failed": 3,
+        "no_fix_released": 1,
+        "not_accepted": 5,
+        "not_reachable": 42,
+        "staged_observe": 26,
+        "target_insufficient": 5,
+        "target_not_loaded": 9,
+        "upgrade_only": 2
+      },
+      "method": "Each build group has a common package, version and target function. A group ID is a label for this table only. The outcome staged_observe records publication for observation. All 23 patches later entered enforcement."
+    }
   },
   "operator_events": {
     "date": "2026-12-05",
@@ -426,6 +455,52 @@
           "steps": 2200,
           "failed_steps": 0
         }
+      },
+      "advisories_by_build_status": {
+        "target_not_loaded": {
+          "total": 9,
+          "comparable": 0,
+          "no_comparison": 9
+        },
+        "not_reachable": {
+          "total": 42,
+          "comparable": 0,
+          "no_comparison": 42
+        },
+        "other_no_build": {
+          "total": 3,
+          "comparable": 0,
+          "no_comparison": 3
+        },
+        "build_without_publication": {
+          "total": 13,
+          "comparable": 7,
+          "no_comparison": 6
+        },
+        "published": {
+          "total": 26,
+          "comparable": 15,
+          "no_comparison": 11
+        }
+      },
+      "comparable_by_patch_published": {
+        "yes": {
+          "comparable": 15,
+          "absent_in_all": 10,
+          "mixed": 1,
+          "present_in_all": 4
+        },
+        "no": {
+          "comparable": 7,
+          "absent_in_all": 0,
+          "mixed": 1,
+          "present_in_all": 6
+        }
+      },
+      "no_comparison_detail": {
+        "no_baseline_attempt_recorded": 70,
+        "attempted_without_reproduction": 1,
+        "notes": "All 51 advisories skipped by the module and source checks had zero baseline attempts in the saved replay. These data cannot validate the accuracy of those checks."
       }
     },
     "notes": "Per-case follow-up checks also include application-only tests. The November report predates the final November rollout. The two runs are not controlled comparisons.",
@@ -435,7 +510,8 @@
     "supplement_files": {
       "http-results.csv": "December replay. Matching guard and refusal breakdown by setting.",
       "advisory-results.csv": "Per-advisory results. no_baseline means no reproduction on the unguarded service. error means a failed evaluation. reproduced and not_reproduced describe guarded results conditional on a baseline reproduction.",
-      "observations.csv": "The 22 distinct advisories with a baseline reproduction in December. Impact is potential. Observations describe the demo only."
+      "observations.csv": "The 22 distinct advisories with a baseline reproduction in December. Impact is potential. Observations describe the demo only.",
+      "build-vs-http.csv": "One row per matched December advisory. An unrecorded verdict means no application source verdict was recorded. Blank build groups did not enter the build phase. Attempts are the three saved baseline attempt counters. The final three columns count settings with a baseline reproduction and the corresponding outcomes on the guarded shop."
     }
   }
 }
