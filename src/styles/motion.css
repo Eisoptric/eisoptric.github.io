@@ -213,7 +213,11 @@
     transform: scaleX(1);
   }
 
+  /* WebKit can apply scroll progress twice if the starting scale is implicit. */
   @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
     to {
       transform: scaleX(1);
     }
