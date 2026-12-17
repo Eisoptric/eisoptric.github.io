@@ -146,6 +146,23 @@
   text-align: left;
 }
 
+@media (max-width: 480px) {
+  .post-body :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+
+  .post-body table {
+    font-size: 14px;
+    line-height: 1.45;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .post-body th,
+  .post-body td {
+    padding: 8px 4px;
+  }
+}
+
 .post-notice {
   max-width: 38rem;
   margin-top: 48px;

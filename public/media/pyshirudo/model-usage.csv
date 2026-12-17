@@ -1,0 +1,8 @@
+start_date,end_date,phase,model_calls,input_tokens,output_tokens,total_tokens,precision,source
+2026-11-26,2026-11-27,operator,462,9457427,3541069,12998496,recorded,43 logged totals
+2026-11-27,2026-11-28,operator,552,8441246,3075738,11516984,recorded,32 scan ledger entries
+2026-12-05,2026-12-05,operator_preliminary,,,,,missing,stopped before a total was recorded
+2026-12-05,2026-12-11,operator,368,5853206,1757965,7611171,recorded,"236 scan ledger entries, calls only in the first on Dec 5"
+2026-11-28,2026-11-28,http_evaluation,194,1946197,592744,2538941,recorded,recorded event counter at 48m59s
+2026-12-05,2026-12-05,http_initial,254,8990000,1300000,10290000,rounded_in_progress,"live display at 00m52s of recording segment 036, 8.99M in and 1.30M out, still running"
+2026-12-05,2026-12-05,http_replay,13,956264,114220,1070484,recorded,recorded event counter at 07m50s of replay segment 011

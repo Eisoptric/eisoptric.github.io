@@ -65,7 +65,14 @@
         "reproduced_on_guarded": false,
         "distinct_guards_logging_refusals": 2
       }
-    }
+    },
+    "operator_promoted_at_second": 1511,
+    "dashboard_timing_note": "The dashboard first showed enforcement at 1538 s. Its 30 s polling interval is distinct from the Operator log.",
+    "application_source_analysis": true,
+    "python_files_in_reachability_snapshot": 14,
+    "observation_threshold_s": 900,
+    "revision_diff_lines_removed": 3,
+    "revision_note": "The first revision failed four synthetic file tests in round two. The revised candidate dropped the early rejection rule. The article shows a code excerpt, not a complete patch."
   },
   "scan": {
     "packages": 29,
@@ -239,6 +246,196 @@
         23,
         23
       ]
+    ],
+    "case_reports": 29,
+    "rounds_in_reports": 114,
+    "held_out_totals_for_accepted_candidates": {
+      "exploits": 242,
+      "stopped": 242,
+      "ordinary": 242,
+      "unchanged": 242
+    },
+    "same_revision_in_first_two_rounds_for_all_first_passes": true,
+    "policy_generation": 40,
+    "source_analysis_by_advisory": {
+      "reachable": 32,
+      "unreachable": 42,
+      "unsure": 4,
+      "unrecorded": 15,
+      "reachable_with_patch": 24,
+      "unsure_with_patch": 2
+    },
+    "notes": "Advisories can share a target. Coverage counts refer to the signed policy. Enforcement alone does not establish prevention."
+  },
+  "operator_events": {
+    "date": "2026-12-05",
+    "timezone": "UTC+08:00",
+    "source": "Operator event log and scan ledger, timestamps at one-second resolution. Promotion means that the Operator switched the policy to enforce. Dashboard visibility is sampled separately.",
+    "time": {
+      "scan_started": "03:36:09",
+      "inventory_matched_93_advisories": "03:37:23",
+      "attachment_path_marked_reachable": "03:39:20",
+      "test_validated_on_both_versions": "03:42:22",
+      "first_revision_requested": "03:42:44",
+      "round_1_passed": "03:43:33",
+      "round_2_four_false_positives": "03:44:10",
+      "revision_requested": "03:44:10",
+      "round_4_passed": "03:45:35",
+      "attachment_signed_for_observation": "03:46:13",
+      "attachment_promoted": "04:01:20",
+      "last_of_23_promoted": "04:22:41",
+      "scan_finished": "04:45:32"
+    },
+    "elapsed_s": {
+      "scan_started": 0,
+      "inventory_matched_93_advisories": 74,
+      "attachment_path_marked_reachable": 191,
+      "test_validated_on_both_versions": 373,
+      "first_revision_requested": 395,
+      "round_1_passed": 444,
+      "round_2_four_false_positives": 481,
+      "revision_requested": 481,
+      "round_4_passed": 566,
+      "attachment_signed_for_observation": 604,
+      "attachment_promoted": 1511,
+      "last_of_23_promoted": 2792,
+      "scan_finished": 4163
+    }
+  },
+  "benchmark": {
+    "scope": "Each accepted function has equal weight. These are two independent medians of the per-function differences, not request latency. The harness repeatedly invoked the test adapter, including its I/O, on ordinary inputs that returned normally before patching. Each side used a 250 ms loop budget with at most 200 batches.",
+    "source": "pyshirudo harness and per-case performance fields, reproduced in performance.csv.",
+    "separate_startup_measurement": {
+      "source": "pyshirudo deploy/README.md, What it costs at start-up. Recorded summary only, no per-trial samples.",
+      "environment": "python:3.12-slim",
+      "interpreter_start_ms": {
+        "baseline": 6.3,
+        "bundle_unconfigured": 7.9,
+        "configured": 10.5
+      }
+    },
+    "2026-11-28": {
+      "functions": 31,
+      "median_delta_ns": 229,
+      "median_delta_percent": 0.5,
+      "below_10_percent": 25,
+      "negative_deltas": 14
+    },
+    "2026-12-05": {
+      "functions": 23,
+      "median_delta_ns": 745,
+      "median_delta_percent": 2.3,
+      "below_10_percent": 16,
+      "negative_deltas": 8
+    }
+  },
+  "model_accounting": {
+    "source": "Deduplicated Operator logs, scan ledgers and HTTP evaluation recording counters. See model-usage.csv.",
+    "input_definition": "Includes ordinary input, cache creation and cache reads in the Claude Code adapter. No separate billing breakdown or invoice was captured.",
+    "scope": "Operator totals include triage, generation and testing, including unsuccessful work. HTTP evaluation used a separate model counter. No per-patch cost can be inferred.",
+    "november_december_operator": {
+      "starts": 407,
+      "recorded_totals": 311,
+      "no_inventory_and_no_total": 89,
+      "other_missing_totals": 7,
+      "recorded_calls": 1382,
+      "recorded_tokens": 32126651
+    },
+    "december_scan": {
+      "calls": 368,
+      "input": 5853206,
+      "output": 1757965,
+      "total": 7611171
+    },
+    "december_including_http_approx_tokens": 18970000,
+    "all_observed_phases_approx_tokens": 46030000,
+    "rounding_note": "Approximate aggregates use the in-progress display and exclude missing totals. These figures are not invoices."
+  },
+  "hypothetical_upgrade": {
+    "method": "Assume a common start, immediate propagation at promotion and an effective guard for this behavior. Seconds before upgrade = max(0, upgrade duration in seconds minus 1511). No human or AI-assisted control was timed.",
+    "examples": [
+      {
+        "upgrade_hours": 1,
+        "seconds_before_upgrade": 2089,
+        "share_of_wait_percent": 58.0
+      },
+      {
+        "upgrade_hours": 8,
+        "seconds_before_upgrade": 27289,
+        "share_of_wait_percent": 94.8
+      },
+      {
+        "upgrade_hours": 24,
+        "seconds_before_upgrade": 84889,
+        "share_of_wait_percent": 98.3
+      },
+      {
+        "upgrade_hours": 168,
+        "seconds_before_upgrade": 603289,
+        "share_of_wait_percent": 99.8
+      }
     ]
+  },
+  "http": {
+    "scope": "The December result is the saved replay, not an independent initial evaluation. Each setting has 93 dependency advisories. Compare only cases reproduced on the baseline. A recorded refusal is neither necessary nor sufficient to establish the final HTTP outcome. Application-only findings are excluded from advisory counts.",
+    "source": "Paired HTTP evaluation reports, keyed by advisory. See advisory-results.csv and http-results.csv.",
+    "rating_method": "GHSA severity from the GitHub Advisory Database via OSV. The one PYSEC record uses OSV. Checked 2026-12-17. CVSS 4.0 is preferred when both v3 and v4 were present. Identical full vectors share scores. Two advisories have only a severity label. Severity describes potential impact, not observed damage.",
+    "2026-11-28": {
+      "guarded_outcomes_by_unique_advisory": {
+        "absent_in_all_comparable_settings": 6,
+        "mixed": 0,
+        "present_in_all_comparable_settings": 14,
+        "no_comparable_setting": 73
+      },
+      "ordinary_background": {
+        "completed_rounds": 1493,
+        "steps": 38818,
+        "failed_steps": 0,
+        "rounds_without_result": 0
+      },
+      "per_case_followup": {
+        "plain": {
+          "steps": 921,
+          "failed_steps": 11
+        },
+        "guarded": {
+          "steps": 921,
+          "failed_steps": 11
+        }
+      }
+    },
+    "2026-12-05": {
+      "guarded_outcomes_by_unique_advisory": {
+        "absent_in_all_comparable_settings": 10,
+        "mixed": 2,
+        "present_in_all_comparable_settings": 10,
+        "no_comparable_setting": 71
+      },
+      "ordinary_background": {
+        "completed_rounds": 812,
+        "steps": 21112,
+        "failed_steps": 0,
+        "rounds_without_result": 13
+      },
+      "per_case_followup": {
+        "plain": {
+          "steps": 2066,
+          "failed_steps": 3
+        },
+        "guarded": {
+          "steps": 2200,
+          "failed_steps": 0
+        }
+      }
+    },
+    "notes": "Per-case follow-up checks also include application-only tests. The November report predates the final November rollout. The two runs are not controlled comparisons.",
+    "observations_source": "Bilingual summaries of the evaluator evidence in the December 5 replay, matched to advisory IDs and guard refusal records. Excludes payloads and service internals. No independent verification of underlying memory damage.",
+    "severity_reference": "https://www.first.org/cvss/v4.0/specification-document",
+    "severity_reference_v3": "https://www.first.org/cvss/v3.1/specification-document",
+    "supplement_files": {
+      "http-results.csv": "December replay. Matching guard and refusal breakdown by setting.",
+      "advisory-results.csv": "Per-advisory results. no_baseline means no reproduction on the unguarded service. error means a failed evaluation. reproduced and not_reproduced describe guarded results conditional on a baseline reproduction.",
+      "observations.csv": "The 22 distinct advisories with a baseline reproduction in December. Impact is potential. Observations describe the demo only."
+    }
   }
 }
