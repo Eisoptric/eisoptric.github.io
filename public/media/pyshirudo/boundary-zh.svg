@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="520" viewBox="0 0 620 520" role="img" aria-labelledby="title desc" xml:lang="zh">
+  <title id="title">pyshirudo 的模型能讀到哪些資料？</title>
+  <desc id="desc">Target 預設回報套件及模組清單，Operator 用公告與上游修正選出函式。選用的分析會將商店原始碼交給模型判斷是否會呼叫此函式，這次實驗有啟用。撰寫修補使用套件原始碼、上游修正和測試範例。</desc>
+  <rect width="620" height="520" fill="#f2eee7"/>
+  <rect y="166" width="620" height="354" fill="#edf0f5"/>
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="20" y="32" fill="#594f42" font-size="19" font-weight="640" text-anchor="start">商店服務  /  Target</text>
+    <rect x="20" y="46" width="260" height="74" rx="4" fill="#fffefa" stroke="#cfc7b9" stroke-width="1.4"/>
+    <text x="150" y="76" fill="#211d18" font-size="20" font-weight="650">執行環境</text>
+    <text x="150" y="102" fill="#594f42" font-size="18" font-weight="470">套件版本、已載入模組</text>
+    <rect x="340" y="46" width="260" height="74" rx="4" fill="#fff8f4" stroke="#963a24" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="470" y="76" fill="#963a24" font-size="20" font-weight="650">商店原始碼</text>
+    <text x="470" y="102" fill="#963a24" font-size="18" font-weight="470">商店的 Python 檔案</text>
+    <path d="M150 120V204" fill="none" stroke="#23407a" stroke-width="2.2"/>
+    <path d="M150 204m-6 -7 6 7 6 -7" stroke="#23407a" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <path d="M470 120V204" fill="none" stroke="#963a24" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <path d="M470 204m-6 -7 6 7 6 -7" stroke="#963a24" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <text x="163" y="149" fill="#23407a" font-size="17" font-weight="600" text-anchor="start">預設</text>
+    <text x="480" y="149" fill="#963a24" font-size="16" font-weight="600" text-anchor="start">選用，預設關閉</text>
+    <text x="20" y="193" fill="#23407a" font-size="19" font-weight="650" text-anchor="start">Operator</text>
+    <rect x="20" y="210" width="260" height="74" rx="4" fill="#fffefa" stroke="#cfc7b9" stroke-width="1.4"/>
+    <text x="150" y="240" fill="#211d18" font-size="20" font-weight="650">選擇目標函式</text>
+    <text x="150" y="266" fill="#594f42" font-size="18" font-weight="470">漏洞公告、上游修正</text>
+    <rect x="340" y="210" width="260" height="74" rx="4" fill="#fff8f4" stroke="#963a24" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="470" y="240" fill="#963a24" font-size="20" font-weight="650">AI 分析商店原始碼</text>
+    <text x="470" y="266" fill="#963a24" font-size="18" font-weight="470">會呼叫這個函式嗎？</text>
+    <path d="M280 247H334" fill="none" stroke="#963a24" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <path d="M334 247m-7 -6 7 6 -7 6" stroke="#963a24" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <path d="M150 284V320" fill="none" stroke="#23407a" stroke-width="2.2"/>
+    <path d="M150 320m-6 -7 6 7 6 -7" stroke="#23407a" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <rect x="20" y="326" width="260" height="52" rx="4" fill="#fffefa" stroke="#cfc7b9" stroke-width="1.4"/>
+    <text x="150" y="359" fill="#211d18" font-size="20" font-weight="650">篩選修補項目</text>
+    <path d="M470 284V352H286" fill="none" stroke="#963a24" stroke-width="2.2" stroke-dasharray="6 4"/>
+    <path d="M286 352m7 -6 -7 6 7 6" stroke="#963a24" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <text x="381" y="340" fill="#963a24" font-size="17" font-weight="600">判斷結果</text>
+    <path d="M150 378V414" fill="none" stroke="#23407a" stroke-width="2.2"/>
+    <path d="M150 414m-6 -7 6 7 6 -7" stroke="#23407a" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <rect x="20" y="420" width="260" height="76" rx="4" fill="#23407a" stroke="#23407a" stroke-width="1.4"/>
+    <text x="150" y="450" fill="#fff" font-size="20" font-weight="650">AI 撰寫、沙盒測試</text>
+    <text x="150" y="476" fill="#f8fafc" font-size="18" font-weight="470">write_sample()</text>
+    <rect x="340" y="420" width="260" height="76" rx="4" fill="#fffefa" stroke="#cfc7b9" stroke-width="1.4"/>
+    <text x="470" y="450" fill="#211d18" font-size="20" font-weight="650">公開套件原始碼</text>
+    <text x="470" y="476" fill="#594f42" font-size="18" font-weight="470">上游修正、測試範例</text>
+    <path d="M340 458H286" fill="none" stroke="#23407a" stroke-width="2.2"/>
+    <path d="M286 458m7 -6 -7 6 7 6" stroke="#23407a" stroke-linecap="round" stroke-width="2.2" fill="none"/>
+    <text x="460" y="32" fill="#963a24" font-size="17" font-weight="620">本次實驗已啟用原始碼分析</text>
+  </g>
+</svg>

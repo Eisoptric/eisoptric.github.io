@@ -14,11 +14,25 @@ Inspired by [Shirudo from OpenAI and Cisco](https://openai.com/index/introducing
 
 On December 5, we ran pyshirudo against the shop’s 29 dependencies. About 47 minutes into the run, 23 patches were in enforcement mode. One of them guarded the function that saves attachments.
 
-**Just three lines of code separated the first draft from the patch the shop loaded.**
+## Does the AI need to read the whole repository?
+
+**The model can write a patch for `mail-parser` without seeing the shop’s source code.** We can call the package function directly and check where the attachment lands without even starting the shop.
+
+Our engine, the Target, starts with the shop and reports package versions and loaded modules. Application source sharing is off by default. The Operator, which coordinates the work, looks up matching advisories in [OSV](https://osv.dev/). After reading the advisory and the upstream changes, the model picked `mailparser.utils.write_sample`, the function that writes one attachment to disk.
+
+The model writing the patch receives the advisory, the public package code that defines the function, the maintainers’ fix and a selection of test examples. pyshirudo can install both package versions in a sandbox to test the patch.
+
+But seeing that the shop imports a mail library tells us little about whether it saves attachments. A shop that only reads subject lines might import exactly the same modules.
+
+**We enabled the optional source analysis for the December 5 experiment.** With `PYSHIRUDO_SEND_SOURCE=1`, the Target sends the application’s Python source to the Operator, which passes it to the model service for analysis. In this case the model traced a path from the support inbox to `write_sample`, so the function stayed on the list.
+
+With analysis off, pyshirudo can still generate and test patches. It may do extra work on functions the shop never calls.
+
+[![The Target reports package versions and imported modules by default. The Operator uses public package information to select a function, then AI drafts a patch for sandbox testing. Dashed arrows show optional source analysis, enabled in this run to check whether the shop calls the function.](/media/pyshirudo/boundary-en.svg)](/media/pyshirudo/boundary-en.svg)
 
 ## What did the first draft get wrong?
 
-Our engine, the Target, starts with the shop and reports package versions and loaded modules. The Operator, which coordinates the work, looks up matching advisories in [OSV](https://osv.dev/). After reading the advisory and the upstream changes, the model picked `mailparser.utils.write_sample`, the function that writes one attachment to disk.
+**Just three lines of code separated the first draft from the patch the shop loaded.**
 
 We call the small patch guarding a function an *upatch*. In the first draft, the model checked the filename for any path component that meant “go up one directory.” If it found one, it refused the call. If the name passed that check, the patch also resolved the destination and checked that it was inside the intended directory.
 
@@ -95,7 +109,7 @@ One detail keeps us from giving `write_sample` all the credit. In each run, two 
 
 The rest of the shop gave us another reason to look beyond refusal logs. With source access, the agent reproduced 21 cases on the unpatched shop. Fifteen had a matching patch in force. Eleven of those no longer reproduced on the guarded shop. Four still did. **In three of those four, the matching patch had logged a refusal.**
 
-Our evidence comes from one demo shop. pyshirudo can replace eligible pure Python functions. It can’t directly change C functions in native extensions. A patch runs inside the shop’s process, so the service must trust the Operator that signs it. If you opt in to sharing application source for analysis, the model service sees that source too.
+Our evidence comes from one demo shop. pyshirudo can replace eligible pure Python functions. It can’t directly change C functions in native extensions. A patch runs inside the shop’s process, so the service must trust the Operator that signs it.
 
 At Eisoptric we’re using this case to study [how to supervise AI agents](https://eisoptric.com/research#agenda). The models writing code and tests can share blind spots. Even when a function reports that it refused a call, the person running the shop still needs to know two things. Did the attachment end up in someone else’s ticket? Can support still open the photo the customer sent?
 
