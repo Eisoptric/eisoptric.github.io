@@ -1,13 +1,17 @@
 <script setup lang="ts">
 import { localePath, useI18n } from '../i18n'
 import { CONTACT_ADDRESS, ORG_GITHUB_URL } from '../config'
+import NeuralField from '../components/NeuralField.vue'
 
 const { locale, t } = useI18n()
 </script>
 
 <template>
   <section class="h-hero">
-    <div class="wrap">
+    <div class="wrap h-hero-grid">
+      <div class="h-hero-art">
+        <NeuralField />
+      </div>
       <p class="h-kicker">{{ t.hero.eyebrow }}</p>
       <h1 class="h-title">{{ t.hero.title }}</h1>
       <div class="h-hero-foot">

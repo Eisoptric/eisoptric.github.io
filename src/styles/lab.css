@@ -1,0 +1,372 @@
+/* The lab layer: the Eisoptric typefaces and pigments, set with a quieter, warmer hand.
+   Ink buttons with soft corners, rounded cards on an oat ground, a translucent header,
+   vermilion kept for the few marks that should catch the eye, and generous space. */
+
+:root {
+  --radius: 16px;
+  --radius-sm: 10px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-soft: 0 1px 2px rgb(31 26 20 / 4%), 0 8px 24px -12px rgb(31 26 20 / 18%);
+  --shadow-lift: 0 2px 4px rgb(31 26 20 / 5%), 0 22px 40px -18px rgb(31 26 20 / 28%);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--vermilion) 22%, transparent);
+}
+
+/* Header: translucent over the page, a hairline and shadow only once the page has scrolled. */
+
+.site-header {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+  border-bottom-color: transparent;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.site-header.is-scrolled {
+  border-bottom-color: var(--line);
+  box-shadow: 0 6px 24px -18px rgb(31 26 20 / 35%);
+}
+
+.pill {
+  background: transparent;
+  border-color: transparent;
+}
+
+.pill:hover,
+.pill[aria-current='page'],
+.nav-links a.pill.router-link-active {
+  background: var(--bg-raised);
+  border-color: var(--line);
+}
+
+.site-header .lang-btn,
+.site-header .menu-toggle {
+  background: transparent;
+}
+
+/* Buttons: ink is the primary action, with soft corners and a small lift on hover. */
+
+.btn {
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--ink) 82%, var(--vermilion));
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-outline {
+  border-color: color-mix(in srgb, var(--ink) 30%, var(--line));
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--ink);
+  background: var(--bg-raised);
+  transform: translateY(-1px);
+}
+
+.band-dark .btn-primary,
+.site-footer .btn-primary {
+  background: var(--nocturne-ink);
+  color: var(--nocturne);
+}
+
+.band-dark .btn-primary:hover {
+  background: #fff;
+}
+
+/* Links that point onward: ink, with a vermilion arrow that steps forward. */
+
+.h-link,
+.text-link {
+  color: var(--ink);
+  font-style: normal;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s var(--ease-out);
+  align-self: flex-start;
+}
+
+.h-link:hover,
+.text-link:hover {
+  background-size: 100% 1px;
+}
+
+.h-link span,
+.h-tile-arrow {
+  color: var(--vermilion);
+  transition: transform 0.3s var(--ease-out);
+}
+
+.h-tile-dark .h-tile-arrow {
+  color: var(--nocturne-vermilion);
+}
+
+/* Home hero: the question on the left, the drawing of a network on the right. */
+
+.h-hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(72px, 10vw, 136px) clamp(64px, 8vw, 104px);
+}
+
+.h-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas:
+    'kicker art'
+    'title art'
+    'foot art';
+  column-gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.h-hero-grid > .h-kicker {
+  grid-area: kicker;
+}
+
+.h-hero-grid > .h-title {
+  grid-area: title;
+  font-size: clamp(46px, 5.6vw, 84px);
+  line-height: 1.02;
+}
+
+.h-hero-grid > .h-hero-foot {
+  grid-area: foot;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.h-hero-grid .h-hero-foot .h-actions {
+  justify-content: flex-start;
+}
+
+.h-hero-art {
+  grid-area: art;
+  align-self: center;
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 62% 38%, color-mix(in srgb, var(--vermilion) 9%, transparent), transparent 62%),
+    var(--bg-raised);
+}
+
+.h-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.h-kicker::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vermilion);
+}
+
+html[lang='zh-Hant'] .h-hero-grid > .h-title {
+  font-size: clamp(36px, 4.4vw, 62px);
+  line-height: 1.22;
+}
+
+@media (max-width: 980px) {
+  .h-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'kicker'
+      'title'
+      'foot'
+      'art';
+  }
+
+  .h-hero-art {
+    margin-top: 48px;
+    max-width: 440px;
+    width: 100%;
+  }
+}
+
+/* The network drawing. */
+
+.neural-field {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.nf-edges line {
+  stroke: var(--ink);
+  stroke-opacity: 0.11;
+  stroke-width: 1;
+}
+
+.nf-circuit {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+.nf-signal {
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0 100;
+  opacity: 0;
+}
+
+.nf-nodes circle {
+  fill: var(--bg);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.nf-nodes circle.lit {
+  fill: var(--vermilion);
+  stroke: var(--vermilion);
+}
+
+/* Cards and tiles: rounded, on the oat ground, lifting slightly under the pointer. */
+
+.h-card,
+.h-tile,
+.card,
+.note-placeholder {
+  border-radius: var(--radius);
+}
+
+.h-card,
+.h-tile {
+  transition:
+    transform 0.4s var(--ease-out),
+    box-shadow 0.4s var(--ease-out);
+}
+
+.h-tile:hover,
+.h-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+.h-tile {
+  overflow: hidden;
+}
+
+.h-tile-art {
+  transition: transform 0.6s var(--ease-out);
+  transform-origin: 30% 70%;
+}
+
+.h-tile:hover .h-tile-art {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.h-tile-art .fill {
+  fill: var(--vermilion);
+}
+
+.h-tile-dark .h-tile-art .fill {
+  fill: var(--nocturne-vermilion);
+}
+
+.h-band,
+.band-oat {
+  border-radius: clamp(20px, 3vw, 36px);
+  margin-inline: clamp(8px, 1.6vw, 24px);
+}
+
+.band-oat {
+  border: none;
+}
+
+main > :last-child.band-oat,
+main > :last-child.h-band {
+  margin-bottom: clamp(8px, 1.6vw, 24px);
+}
+
+.status-badge {
+  border-radius: 999px;
+}
+
+/* The research areas: a vermilion rule draws across the top as each one arrives. */
+
+.h-area {
+  position: relative;
+  border-top-color: var(--line);
+}
+
+.h-area::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--vermilion);
+}
+
+/* The closing call: centred, on the oat ground, rounded. */
+
+.h-cta .wrap {
+  align-items: center;
+  text-align: center;
+  padding: clamp(48px, 7vw, 96px) clamp(24px, 4vw, 64px);
+  border-radius: clamp(20px, 3vw, 36px);
+  background:
+    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--vermilion) 8%, transparent), transparent 60%),
+    var(--bg-raised);
+}
+
+.h-cta .h-actions {
+  justify-content: center;
+}
+
+.h-cta + .site-footer,
+.h-cta {
+  border-top: none;
+}
+
+/* Footer: rounded top edge against the page. */
+
+.site-footer {
+  border-radius: clamp(20px, 3vw, 36px) clamp(20px, 3vw, 36px) 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .h-card,
+  .h-tile,
+  .h-tile-art,
+  .h-link,
+  .text-link,
+  .site-header {
+    transition: none;
+  }
+
+  .h-tile:hover,
+  .h-card:hover,
+  .btn:hover {
+    transform: none;
+  }
+}
