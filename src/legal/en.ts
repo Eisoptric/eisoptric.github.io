@@ -223,8 +223,7 @@ export const en = {
   },
   privacy: {
     title: 'Privacy Policy — Eisoptric',
-    description:
-      'How Rick Weng handles personal data when you use the Eisoptric website and Eisoptric Workbench, and what happens to data from the MCP gateway we used to host.',
+    description: 'How Rick Weng handles personal data when you use the Eisoptric website and Eisoptric Workbench.',
     crumb: 'Privacy Policy',
     heading: 'Privacy Policy',
     updated: 'Updated 24 December 2026',
@@ -236,7 +235,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'This policy tells you how personal data is collected, processed, and used when you use the website, write to us, or use our software, and what happens to data from the MCP gateway we used to host. By using the website, you agree to this policy together with the Terms of Service. It is the notice required by Article 8 of Taiwan’s Personal Data Protection Act when we collect personal data from you.',
+            text: 'This policy tells you how personal data is collected, processed, and used when you use the website, write to us, or use our software. By using the website, you agree to this policy together with the Terms of Service. It is the notice required by Article 8 of Taiwan’s Personal Data Protection Act when we collect personal data from you.',
           },
         ],
       },
@@ -306,24 +305,6 @@ export const en = {
             type: 'p',
             text: 'We do not sell personal data. We do not use it for advertising. These providers may process the data they handle outside Taiwan, because that is how their services work. If a competent authority restricts an international transfer under Article 21, we will comply with that restriction.',
           },
-        ],
-      },
-      {
-        heading: 'The MCP gateway we used to host',
-        blocks: [
-          {
-            type: 'p',
-            text: 'We no longer offer a hosted MCP gateway. If you had an account on it, we may still hold data from it until we delete it: your account details, what you configured, records of tool calls, and the credentials you stored in its vault, including tokens for Google services you connected. This data is hosted on Google Cloud in Taiwan (asia-east1).',
-          },
-          {
-            type: 'p',
-            text: 'We use this data only to close the service down, to answer your requests, to protect security, or to comply with law. We do not sell it, use it for advertising, or use it to train AI or machine-learning models.',
-          },
-          {
-            type: 'p',
-            text: 'Any use or transfer of information received from Google APIs adheres to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. You can revoke the access you gave at any time at https://myaccount.google.com/permissions.',
-          },
-          { type: 'p', text: 'To have your data deleted now, email hello@eisoptric.com.' },
         ],
       },
       {

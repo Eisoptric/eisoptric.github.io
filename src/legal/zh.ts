@@ -216,8 +216,7 @@ export const zh = {
   },
   privacy: {
     title: '隱私權政策 — Eisoptric',
-    description:
-      '說明你使用 Eisoptric 網站與 Eisoptric Workbench 時，Rick Weng 處理個人資料之方式，以及過去代管之 MCP 閘道所留存資料之處理。',
+    description: '說明你使用 Eisoptric 網站與 Eisoptric Workbench 時，Rick Weng 處理個人資料之方式。',
     crumb: '隱私權政策',
     heading: '隱私權政策',
     updated: '更新日期：2026 年 12 月 24 日',
@@ -229,7 +228,7 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '本政策說明你使用本網站、與我們聯絡或使用我們的軟體時，個人資料之蒐集、處理與利用方式，以及我們過去代管之 MCP 閘道所留存資料之處理。你使用本網站，即表示你同意本政策及服務條款。我們向你蒐集個人資料時，本政策即為個人資料保護法第8條所定之告知。',
+            text: '本政策說明你使用本網站、與我們聯絡或使用我們的軟體時，個人資料之蒐集、處理與利用方式。你使用本網站，即表示你同意本政策及服務條款。我們向你蒐集個人資料時，本政策即為個人資料保護法第8條所定之告知。',
           },
         ],
       },
@@ -299,24 +298,6 @@ export const zh = {
             type: 'p',
             text: '我們不出售個人資料，亦不將其用於廣告。上述供應商因其服務之運作方式，可能於台灣以外處理其經手之資料。主管機關依第21條限制特定國際傳輸時，我們將遵守該限制。',
           },
-        ],
-      },
-      {
-        heading: '我們過去代管之 MCP 閘道',
-        blocks: [
-          {
-            type: 'p',
-            text: '我們不再提供代管之 MCP 閘道。你若曾於其中擁有帳號，於刪除之前，我們可能仍保存其留存之資料：帳號資料、你所設定之內容、工具呼叫紀錄，以及你存放於金庫之憑證，包括你所連接之 Google 服務之權杖。這些資料由 Google Cloud 於台灣區域（asia-east1）代管。',
-          },
-          {
-            type: 'p',
-            text: '我們僅為結束該服務、回覆你的請求、維護安全或遵守法律而使用這些資料；不予出售，不用於廣告，亦不用於訓練 AI 或機器學習模型。',
-          },
-          {
-            type: 'p',
-            text: '對自 Google API 取得之資訊之使用與傳輸，均遵守 Google API Services User Data Policy（https://developers.google.com/terms/api-services-user-data-policy），包括其中的 Limited Use（有限使用）要求。你得隨時於 https://myaccount.google.com/permissions 撤銷你所授予之存取權。',
-          },
-          { type: 'p', text: '如需立即刪除你的資料，請來信 hello@eisoptric.com。' },
         ],
       },
       {
