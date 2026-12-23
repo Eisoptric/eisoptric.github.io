@@ -4,8 +4,8 @@ import type { TrustPaper } from '.'
 export const en: TrustPaper = {
   eyebrow: 'Whitepaper',
   heading: 'Eisoptric MCP Gateway: System Whitepaper',
-  updated: '21 November 2026',
-  lede: 'Status reflects the product as of 18 October 2026 (Taipei time). This paper is neither a certification nor a third-party audit. Where marketing copy differs from this paper, this paper governs. Every status statement in Part II uses one of four labels: [Current] (actual behavior of the product today), [Fixed] (a previously identified issue whose fix is deployed and verified), [Open] (a known issue not yet resolved), or [Planned] (an intended change not yet live; items without a timeline have no committed schedule).',
+  updated: '24 December 2026',
+  lede: 'Status reflects the published source code as of 24 December 2026 (Taipei time). Eisoptric MCP Gateway is open-source software that you host yourself; Eisoptric does not operate a hosted gateway. This paper is neither a certification nor a third-party audit. Where marketing copy differs from this paper, this paper governs. Every status statement in Part II uses one of four labels: [Current] (actual behavior of the software today), [Fixed] (a previously identified issue whose fix is in the published source code), [Open] (a known issue not yet resolved), or [Planned] (an intended change not yet made; items without a timeline have no committed schedule).',
   sections: [
     {
       heading: 'Part I: Product & Architecture — 1. Summary',
@@ -29,7 +29,7 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'One design principle governs approvals: approval is permission, not a command. Clicking Approve never executes the tool directly; the agent must resubmit the call with the same action ID, and the gateway re-verifies the expiration window, the currently active policy, and parameter consistency before forwarding.',
+          text: 'One design principle governs approvals: approval is permission, not a command. Clicking Approve never executes the tool directly; the agent must resubmit the call with the same run ID, and the gateway re-verifies the expiration window, the currently active policy, and parameter consistency before forwarding.',
         },
       ],
     },
@@ -38,20 +38,20 @@ export const en: TrustPaper = {
       blocks: [
         {
           type: 'p',
-          text: 'This document is written for technical leaders, security teams, and engineering teams evaluating Eisoptric. It covers system architecture, agent identity, policies, human approvals, upstream credentials, key hierarchy and cryptographic design, data classification and third-party data flows, audit logging, deployment and operations, and known boundaries.',
+          text: 'This document is written for technical leaders, security teams, and engineering teams evaluating or hosting Eisoptric. It covers system architecture, agent identity, policies, human approvals, upstream credentials, key hierarchy and cryptographic design, data classification and third-party data flows, audit logging, deployment and operations, and known boundaries.',
         },
         {
           type: 'p',
-          text: 'This paper describes the actual behavior of the product as of the date above. This paper is neither a certification nor a third-party audit. We update this document and record a new version whenever significant changes ship.',
+          text: 'In this paper, “Eisoptric” and “the gateway” mean the software, and “the operator” means the person or organization that hosts it. Your data stays in the operator’s deployment and with the services the operator chooses; the makers of Eisoptric do not receive it. We update this document and record a new version whenever significant changes ship.',
         },
       ],
     },
     {
-      heading: '3. Product Plans',
+      heading: '3. What Is Included',
       blocks: [
         {
           type: 'table',
-          head: ['Feature', 'Every account'],
+          head: ['Feature', 'Included in the software'],
           rows: [
             ['Account Kind', 'Personal and Organization'],
             ['Eisoptric Workbench (AI research)', 'Free, Apache 2.0 open source'],
@@ -63,14 +63,14 @@ export const en: TrustPaper = {
             ['Member Invites, Roles & Per-Employee MCP Mapping', 'Included (organization accounts)'],
             [
               'Audit History & Zero-Access Payload Encryption',
-              'Unlimited (zero-access encrypted when org key is active)',
+              'No built-in retention limit (zero-access encrypted when an organization key is active)',
             ],
-            ['Price', '$0 (free, supported by sponsors)'],
+            ['Price', '$0 for the software (Apache 2.0, supported by sponsors); you pay for your own infrastructure'],
           ],
         },
         {
           type: 'p',
-          text: 'Eisoptric is free and has no paid plans. Argument-level policies, signed webhooks, groups, and multi-approver quorum described in this paper are available on every account; member invitations and role management apply to organization accounts.',
+          text: 'Eisoptric MCP Gateway is free, open source under Apache 2.0, and has no paid plans. Argument-level policies, signed webhooks, groups, and multi-approver quorum are available to every account on your deployment; member invitations and role management apply to organization accounts.',
         },
       ],
     },
@@ -79,23 +79,22 @@ export const en: TrustPaper = {
       blocks: [
         {
           type: 'p',
-          text: 'Parties and trust boundaries are detailed in Part II (S2.1). The Eisoptric system consists of twelve components:',
+          text: 'Parties and trust boundaries are detailed in Part II (S2.1). The operator runs or chooses every component below except Eisoptric Workbench, which runs on a member’s own computer. The deployment files in the source repository target Google Cloud Run behind Cloudflare; this paper calls that the reference deployment. There are eleven components:',
         },
         {
           type: 'ul',
           items: [
-            'Cloudflare Edge: Provides WAF, bot protection, edge rate limiting, and TLS termination (accepting only TLS 1.2 and 1.3), and injects an origin authentication header when forwarding requests to origin services.',
-            'Gateway Service (Cloud Run): Handles MCP protocol traffic (initialize, tools/list, tools/call), OAuth 2.1 authentication, policy evaluation, the approval queue, zero-access audit sealing, and console APIs.',
-            'Webhook Worker (Independent Service): Delivers HMAC-SHA256 signed approval event notifications (granted, rejected, expired) with retry handling in a separate service so delivery never blocks gateway traffic.',
-            'Shared Session & Rate-Limit Store (Redis): Holds cross-instance MCP session state, pub/sub notifications, and application-layer rate-limit counters. The service refuses to start if Redis is unreachable at boot; if Redis becomes unreachable at runtime, authentication endpoints (sign-in and registration) fail closed and reject requests.',
-            'Database: Stores organizations, members, agents, tool catalogs, versioned policies, encrypted upstream credentials, encrypted in-flight content, and zero-access audit records.',
-            'Cloud KMS: Holds hardware-protected HMAC root keys that never leave KMS, deriving per-tenant upstream credential keys and per-organization symmetric keys for 7-day in-flight content via MAC operations.',
-            'Secret Manager: Holds only operational configuration values that must be read in plaintext at runtime (such as database connection strings, origin verification secrets, and system salts); it never stores organization or member ML-KEM private keys.',
-            'Email Delivery Service: Used solely for account verification, password reset, member invitations, and approval notification emails; never carries raw tool call responses.',
-            'Policy Drafting LLM: Assists members in drafting or optimizing policy rules from natural language in the console; generated drafts never take effect automatically and must be reviewed and saved by a human member (see Chapter 8 for exact fields sent).',
+            'Edge Proxy (Cloudflare in the reference deployment): Terminates TLS, can provide WAF, bot protection, and edge rate limiting, and injects an origin authentication header when forwarding requests to the gateway and console.',
+            'Gateway Service (FastAPI container; Cloud Run in the reference deployment): Handles MCP protocol traffic (initialize, tools/list, tools/call), OAuth 2.1 authentication, policy evaluation, the approval queue, zero-access audit sealing, and console APIs.',
+            'Background Worker: Expires overdue approvals and delivers HMAC-SHA256 signed approval event notifications (granted, rejected, expired) with retries. It runs inside the gateway process by default; the reference deployment runs it as a separate service woken once a minute.',
+            'Database (PostgreSQL): Stores organizations, members, agents, tool catalogs, versioned policies, encrypted upstream credentials, server-sealed content, and zero-access audit records. It also holds shared MCP session state and rate-limit counters, and passes session notices between instances with LISTEN/NOTIFY.',
+            'Cloud KMS (required): Holds the operator’s HMAC root key, which never leaves KMS. MAC operations derive per-tenant upstream credential keys and per-organization symmetric keys for server-sealed content.',
+            'Secret Manager (optional): Holds operational configuration such as database connection strings and the origin authentication secret and, when configured, the already sealed upstream credentials in place of the database. It never stores organization or member ML-KEM private keys.',
+            'Email Delivery Service (the operator’s own Resend account): Used for account verification, password reset, member invitations, and notification emails; never carries raw tool call responses.',
+            'Policy Drafting LLM (optional, off by default): When the operator configures a Claude model, members can draft or optimize policy rules from natural language in the console. Drafts never take effect automatically and must be reviewed and activated by a human member (see Chapter 8 for exact fields sent).',
             'Console (Browser-Side Decryption): Web interface where members sign in, manage agents and tool sets, author policies, approve or reject sensitive calls, and unlock their ML-KEM-1024 private key in browser memory to decrypt zero-access audit payloads.',
             'Eisoptric Workbench (Apache 2.0 Open-Source Desktop Application): Local workbench for AI research, with coding agents (with an independent local Runtime listening only on loopback), capable of running offline with local models or connecting to Eisoptric MCP Gateway for governance.',
-            'Customer Upstream MCP Servers: External or internal MCP servers operated by or for the customer (such as billing, CRM, databases, or deployment systems) that receive only authorized calls forwarded by Eisoptric.',
+            'Upstream MCP Servers: External or internal MCP servers that provide the actual tools (such as billing, CRM, databases, or deployment systems) and receive only authorized calls forwarded by the gateway.',
           ],
         },
       ],
@@ -111,17 +110,17 @@ export const en: TrustPaper = {
           type: 'ol',
           items: [
             'OAuth 2.1 + PKCE Authentication: The agent obtains an access token bound to that agent and organization (or personal profile) via OAuth 2.1 authorization code flow with mandatory PKCE S256. Unauthenticated calls to the MCP endpoint receive HTTP 401 with RFC 9728 resource metadata.',
-            'initialize Handshake: The agent sends initialize to the Eisoptric MCP endpoint, establishing an MCP session bound to the agent identity in shared Redis.',
+            'initialize Handshake: The agent sends initialize to the gateway’s MCP endpoint, establishing an MCP session bound to the agent identity. Session state is shared between instances through PostgreSQL.',
             'tools/list (Filtered by Tool Set): When the agent requests tools/list, the gateway returns only active tools included in that agent’s assigned tool set and hosted on MCP servers mapped to the acting member; tools outside the set are invisible to the agent.',
             'tools/call Submission: The agent submits tools/call with tool name and arguments. If the agent is paused, the call is rejected immediately.',
-            'Policy Evaluation: The gateway evaluates the active policies applicable to the agent (matching tool name and argument conditions in order) together with the tool’s mode (Call or Approval), producing allow, deny, or approval required. If an agent has no applicable policy at all, evaluation defaults to deny.',
-            'Decision Branching (Allow / Deny / Approval Required): If allowed, execution proceeds to Step 9; if denied, the call never leaves Eisoptric, a denial audit event is written immediately, and the agent receives a structured error containing reason, policy_id, and how_to_allow.',
-            'Approval Queue (with Group Quorum): If approval is required, the gateway issues a unique action ID (gatewayRunId), computes the canonical SHA-256 digest of the arguments, and encrypts the pending arguments with the per-organization KMS-derived key (7-day TTL). The call enters the approval queue waiting for a single reviewer or until every required group reaches its quorum, and returns a structured response with the approval URL to the agent.',
-            'Resubmission with the Same Action ID & Re-Verification: Reviewer approval never executes the tool directly (“approval is permission, not a command”). The agent must resubmit the tool call with the same gatewayRunId; the gateway re-verifies that the approval and resubmission windows have not expired, that currently active policies still permit the call, and that the resubmitted argument digest matches the approved arguments. Any mismatch is rejected.',
+            'Policy Evaluation: The gateway evaluates every active policy applicable to the agent against the tool name and arguments, and the most restrictive result wins: deny, then approval required, then allow. If no policy has a rule for the tool, the agent’s tool set decides: approval required if the tool is marked for approval, otherwise allow. See S5.3 for the full defaults.',
+            'Decision Branching (Allow / Deny / Approval Required): If allowed, execution proceeds to Step 9; if denied, the call never leaves the gateway, a denial audit event is written immediately, and the agent receives a structured error containing reason, policy_id, and how_to_allow.',
+            'Approval Queue (with Group Quorum): If approval is required, the gateway issues a run ID (gatewayRunId) and binds the request to a keyed HMAC-SHA256 digest of the canonical arguments. The pending arguments are sealed to the organization and member public keys, or, when the organization has no payload key, with the per-organization KMS-derived key. The call waits for a single reviewer or until every required group reaches its quorum, and the agent receives a structured response. A request stays pending for 1 day by default, configurable from 1 minute to 7 days.',
+            'Resubmission with the Same Run ID & Re-Verification: Reviewer approval never executes the tool directly (“approval is permission, not a command”). The agent must resubmit the tool call with the same gatewayRunId; the gateway re-verifies that the approval and resubmission windows have not expired, that currently active policies still permit the call, and that the resubmitted argument digest matches the approved arguments. Any mismatch is rejected. An approved call runs at most once.',
             'Forwarding Upstream with Vault Credentials: Once verified, the gateway unseals the upstream MCP server’s credential from the post-quantum vault in memory for the duration of the call and forwards the request upstream; if the upstream returns HTTP 401 and a refresh token is available, the gateway refreshes the token automatically and retries once.',
-            'Zero-Access Archival Sealing: Before writing the permanent audit record, the gateway generates a random 32-byte AES-256-GCM data key, encrypts the arguments, raw request, raw response, server result, and agent result, wraps the data key with ML-KEM-1024 + HKDF-SHA384 to the organization public key and each active member’s public key, and immediately deletes the data key. If the organization has no usable ML-KEM key, payload content is omitted and the row is marked encryption unavailable.',
-            'Audit Log Persistence: Using an atomic per-organization sequence counter, the gateway writes the plaintext governance metadata (caller, tool, policy version, decision, encryption status, content SHA-256 hash) alongside the zero-access ciphertext envelope.',
-            'Signed Webhook Delivery: When an approval transitions to granted, rejected, or expired, the independent webhook worker sends an HMAC-SHA256 signed notification to the customer’s configured HTTPS endpoint. Webhook delivery is informational only and never triggers tool execution.',
+            'Zero-Access Archival Sealing: Before writing an audit record that carries content, the gateway generates a random 32-byte AES-256-GCM data key, encrypts the arguments, raw request, raw response, and results, wraps the data key with ML-KEM-1024 + HKDF-SHA384 to the organization public key and each active, approved member’s public key, and discards the data key. If the organization has no usable ML-KEM key, payload content is omitted and the row is marked encryption unavailable.',
+            'Audit Log Persistence: Using an atomic per-organization sequence counter, the gateway writes the plaintext governance metadata (caller, tool, policy version, decision, encryption status) alongside the zero-access ciphertext envelope. For approved calls, the gateway also keeps a server-sealed copy of the result so that a repeated request can be answered without running the tool again (see S6).',
+            'Signed Webhook Delivery: When an approval transitions to granted, rejected, or expired, the background worker sends an HMAC-SHA256 signed notification to the HTTPS endpoint the organization configured. Webhook delivery is informational only and never triggers tool execution.',
           ],
         },
       ],
@@ -131,12 +130,12 @@ export const en: TrustPaper = {
       blocks: [
         {
           type: 'p',
-          text: 'When a customer connects an external or internal MCP server to Eisoptric, the gateway enforces network boundaries, discovers tools, and manages the upstream OAuth lifecycle:',
+          text: 'When an organization connects an external or internal MCP server, the gateway enforces network boundaries, discovers tools, and manages the upstream OAuth lifecycle:',
         },
         {
           type: 'ul',
           items: [
-            'Registration & Network Boundary Enforcement: Upstream MCP server URLs must use HTTPS (HTTP is permitted only on localhost for local development). The gateway resolves hostnames and blocks private IP ranges, loopback addresses, link-local addresses, and cloud metadata endpoints to prevent Server-Side Request Forgery (SSRF).',
+            'Registration & Network Boundary Enforcement: Upstream MCP server URLs must use HTTPS on port 443, on a host that is on the software’s built-in list or approved by the organization’s administrators. The gateway resolves hostnames and requires every address to be public, blocking private ranges, loopback, link-local, and cloud metadata endpoints to prevent Server-Side Request Forgery (SSRF).',
             'Automated Tool Discovery: Upon connection or manual refresh, the gateway sends MCP initialize and tools/list requests upstream, recording each tool’s name, description, and JSON inputSchema. Name collisions across servers are automatically namespaced with the server slug, and tools removed upstream are automatically disabled.',
             'Managed Upstream OAuth (Dynamic Registration & Token Refresh): When an upstream MCP server requires OAuth, Eisoptric discovers its OAuth authorization server metadata, performs Dynamic Client Registration (DCR) where supported, and completes an authorization code flow with PKCE. Resulting access tokens, refresh tokens, and client secrets are individually sealed with the per-tenant ML-KEM-1024 vault key; if an upstream later returns HTTP 401, the gateway automatically refreshes the token using the stored refresh token and reseals the updated credentials.',
           ],
@@ -148,7 +147,7 @@ export const en: TrustPaper = {
       blocks: [
         {
           type: 'p',
-          text: 'Eisoptric separates its cryptography into two independent key trees: a server-side KMS-rooted tree (protecting upstream credentials and 7-day in-flight content) and a browser-generated zero-access tree (protecting archived audit payloads and member private keys). The two trees share no secrets.',
+          text: 'Eisoptric separates its cryptography into two independent key trees: a server-side KMS-rooted tree (protecting upstream credentials and server-sealed content) and a browser-generated zero-access tree (protecting archived audit payloads and member private keys). The two trees share no secrets.',
         },
         {
           type: 'table',
@@ -156,21 +155,21 @@ export const en: TrustPaper = {
           rows: [
             [
               'Cloud KMS Root Key',
-              'Hardware-backed HMAC-SHA256 key',
-              'Google Cloud KMS (never leaves KMS)',
+              'HMAC-SHA256 key',
+              'The operator’s Google Cloud KMS (never leaves KMS)',
               'Root of trust for deriving per-tenant and per-organization server-side keys',
             ],
             [
-              'Per-Tenant Credential Key (pq2.)',
+              'Per-Tenant Credential Key (pq2. / pq3.)',
               'KMS MAC over tenant context → ML-KEM-1024 → HKDF-SHA384 → AES-256-GCM',
               'Derived on demand by Gateway via KMS; never stored in database',
               'Seals upstream MCP server access tokens, refresh tokens, and client secrets',
             ],
             [
-              'Per-Organization In-Flight Key (s2.)',
+              'Per-Organization Content Key (s2.)',
               'KMS MAC over organization ID → 32-byte AES-256-GCM key (cached 300s in memory)',
               'Derived on demand by Gateway via KMS; never stored in database',
-              'Encrypts arguments waiting for approval and active run state (expires after 7 days)',
+              'Encrypts pending arguments when the organization has no payload key, and the results kept for approved calls; also the source of the approval digest key',
             ],
             [
               'Organization ML-KEM Keypair',
@@ -180,13 +179,13 @@ export const en: TrustPaper = {
             ],
             [
               'Member ML-KEM Keypair',
-              'ML-KEM-1024 (FIPS 203), private seed wrapped via password-derived key (PBKDF2 600,000 iterations + AES-256-GCM)',
+              'ML-KEM-1024 (FIPS 203), private seed wrapped with a key derived from the password in the browser (Argon2id → HKDF-SHA256 → AES-256-GCM)',
               'Generated and unlocked in browser (held only in page memory)',
               'Unlocks zero-access audit payloads and organization key copies in the member’s browser',
             ],
             [
               'Organization Recovery Key',
-              '256-bit random key → HKDF-SHA256 (eisoptric-recovery-v1) → AES-256-GCM',
+              '256-bit random key → PBKDF2-HMAC-SHA256 (600,000 iterations) → AES-256-GCM',
               'Displayed once in browser at org key creation; never uploaded',
               'Offline recovery of the encrypted organization key backup if member password backups are lost',
             ],
@@ -194,7 +193,7 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'This separation guarantees that a database dump alone cannot decrypt upstream credentials or in-flight content without KMS access, and even an attacker with access to the running gateway cannot retroactively decrypt archived zero-access audit payloads whose data keys have already been deleted, nor unwrap member private keys.',
+          text: 'This separation means that a database dump alone cannot decrypt upstream credentials or server-sealed content without KMS access, and that even an attacker with access to the running gateway cannot open archived zero-access audit payloads whose data keys have already been discarded, nor unwrap member private keys. It does not cover the server-sealed results described in S6, which the running gateway can open.',
         },
       ],
     },
@@ -217,29 +216,29 @@ export const en: TrustPaper = {
           rows: [
             [
               'Plaintext Metadata',
-              'Caller identity, agent ID, tool name, policy ID and version, decision, timestamps, atomic sequence number, encryption status, content SHA-256 hash',
+              'Caller identity, agent ID, tool name, policy ID and version, decision, timestamps, atomic sequence number, encryption status',
               'Stored in plaintext in database for console search, filtering, and governance metrics',
               'Yes',
               'Long-term',
             ],
             [
-              'In-Flight Content (Gateway-readable for 7 days)',
-              'Tool arguments waiting for human approval, approval queue context, active run state',
+              'Server-Sealed Content (Gateway-readable)',
+              'Pending arguments when the organization has no payload key; results of approved calls, kept to answer a repeated request',
               'AES-256-GCM (prefix s2.) with key derived per organization via Cloud KMS MAC',
-              'Yes (required to display approval context, verify resubmission digests, and forward calls)',
-              'Expires after 7 days',
+              'Yes (to run the approved call and answer a repeated one)',
+              'Pending arguments are cleared when the approval expires; nothing else is deleted automatically',
             ],
             [
               'Zero-Access Audit Payloads',
               'Archived tool arguments, upstream raw_request, upstream raw_response, server_result, and agent_result',
-              'Random 32-byte AES-256-GCM data key (org-mlkem1024-v1), wrapped via ML-KEM-1024 + HKDF-SHA384 to organization key and each active member public key; data key deleted immediately after write',
+              'Random 32-byte AES-256-GCM data key (org-mlkem1024-v1), wrapped via ML-KEM-1024 + HKDF-SHA384 to the organization key and each active, approved member public key; data key discarded after write',
               'No (only authorized members can decrypt in the browser)',
               'Long-term',
             ],
             [
               'Upstream Credentials (Vault)',
               'Upstream MCP server OAuth access tokens, refresh tokens, client secrets, and static authorization headers',
-              'ML-KEM-1024 + HKDF-SHA384 + AES-256-GCM (prefix pq2.) with key derived per tenant via Cloud KMS MAC',
+              'ML-KEM-1024 + HKDF-SHA384 + AES-256-GCM (prefix pq3., or pq2. for earlier entries) with key derived per tenant via Cloud KMS MAC',
               'Opened in memory only for the duration of an authorized call',
               'Long-term (until revoked or reconnected)',
             ],
@@ -251,15 +250,15 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'When a member explicitly uses the AI-assisted policy drafting or policy optimization feature in the console, the gateway sends only the minimum schema fields required to draft rules to the LLM service provider configured by Eisoptric (over an HTTPS OpenAI-compatible Chat Completions API):',
+          text: 'AI-assisted policy drafting is off unless the operator configures a Claude model and Anthropic Workload Identity Federation. When it is on and a member explicitly uses drafting or optimization in the console, the gateway sends the fields below to Anthropic (over the HTTPS Messages API), under the operator’s own Anthropic account:',
         },
         {
           type: 'ul',
           items: [
-            'Fields sent during policy drafting: Candidate tool names (name), upstream server names (server), tool descriptions (description, truncated to at most 500 characters), input parameter schema summaries (inputSchema.properties, up to 30 properties with type, up to 12 enum values, and property descriptions truncated to 160 characters), and the member’s natural-language prompt (request, truncated to at most 4,000 characters).',
+            'Fields sent during policy drafting: Candidate tool names (name), upstream server names (server), tool descriptions (description, truncated to at most 500 characters), input parameter schema summaries (inputSchema.properties, up to 30 properties with type, up to 12 enum values, and property descriptions truncated to 160 characters), and the member’s natural-language prompt (request, truncated to at most 100,000 characters).',
             'Additional fields sent during policy optimization: The existing policy’s target tool name, decision (allow / require_approval / deny), and condition list (field, operator, value).',
-            'Data never sent to the Policy LLM: Runtime tool call arguments, upstream responses, audit payloads, upstream credentials, member password verifiers, and cryptographic keys are never sent to the LLM service provider. If a member does not invoke AI drafting or optimization, no LLM request is made.',
-            'Other external data flows: Request traffic traverses the Cloudflare edge; account and approval notification emails are sent via the email delivery service (containing only notification links and basic metadata); authorized tool calls are forwarded to the customer’s registered upstream MCP servers; signed approval event notifications are sent to customer-configured webhook URLs.',
+            'Data never sent to the Policy LLM: Runtime tool call arguments, upstream responses, audit payloads, upstream credentials, member password verifiers, and cryptographic keys. If no model is configured, or a member does not invoke drafting or optimization, no LLM request is made.',
+            'Other external data flows: Requests traverse the edge proxy, if the operator uses one; account and notification emails go through the operator’s email delivery account; authorized tool calls are forwarded to the upstream MCP servers the organization registered; signed approval events are sent to the webhook URLs the organization configured. None of these flows go to the makers of Eisoptric.',
           ],
         },
       ],
@@ -293,8 +292,8 @@ export const en: TrustPaper = {
           items: [
             'Agents receive results, not secrets. Upstream access tokens and client secrets are never handed to agents.',
             'Agents are untrusted. Eisoptric assumes an agent may be manipulated or malicious. An agent cannot choose its own tools, hold upstream credentials, or approve its own calls.',
-            'Approval is permission, not a command. A human clicking Approve does not execute the tool directly. The agent must resubmit with the same action ID, and the gateway re-checks expiration, current policy, and argument consistency before executing.',
-            'Fail-closed on missing keys. When required key material is unavailable, the gateway refuses to start and refuses to write plaintext payloads.',
+            'Approval is permission, not a command. A human clicking Approve does not execute the tool directly. The agent must resubmit with the same run ID, and the gateway re-checks expiration, current policy, and argument consistency before executing.',
+            'Fail-closed on missing keys. When the KMS root key is unavailable at startup, the gateway refuses to start, and it never falls back to writing payloads in plaintext.',
           ],
         },
         {
@@ -303,7 +302,7 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'Eisoptric constrains what an agent can do, not what an agent thinks. Eisoptric does not inspect an agent’s internal reasoning or the semantic meaning of parameter values. Several guarantees depend on honest operation by the platform operator and on an uncompromised member browser. These assumptions and remaining open items are listed explicitly in S2 and S10.',
+          text: 'Eisoptric constrains what an agent can do, not what an agent thinks. Eisoptric does not inspect an agent’s internal reasoning or the semantic meaning of parameter values. Several guarantees depend on honest operation by whoever hosts the gateway and on an uncompromised member browser. These assumptions and remaining open items are listed explicitly in S2 and S10.',
         },
       ],
     },
@@ -329,14 +328,14 @@ export const en: TrustPaper = {
               'See anything beyond the forwarded request, including Eisoptric’s credential vault',
             ],
             [
-              'Gateway (Eisoptric Service)',
+              'Gateway (the software the operator runs)',
               'Authenticate callers, enforce policy, complete authorized calls, write audit records',
-              'Read member private keys, or decrypt archived zero-access audit payloads after data key deletion',
+              'Read member private keys, or decrypt archived zero-access audit payloads after the data key is discarded',
             ],
             [
-              'Platform Operator (infrastructure access)',
-              'Operate the service honestly',
-              'See S2.3. In practice, the operator is currently trusted with KMS MAC signing permissions, the integrity of the in-flight execution environment, and audit record retention and ordering.',
+              'Operator (whoever hosts the gateway)',
+              'Operate the deployment honestly',
+              'See S2.3. In practice, the operator is trusted with KMS MAC signing permissions, the integrity of the running gateway and console code, and audit record retention and ordering.',
             ],
             [
               'Member Browser',
@@ -344,9 +343,9 @@ export const en: TrustPaper = {
               'Anything else. If the browser is compromised, that member’s keys and decrypted view are exposed.',
             ],
             [
-              'Eisoptric Domain & Build Pipeline',
-              'Serve unmodified frontend code',
-              'An implicit root of trust; see S7',
+              'Source Repository, Build & Console Domain',
+              'Deliver unmodified gateway and console code',
+              'An implicit root of trust, shared between the Eisoptric source repositories and the operator’s own build and domain; see S7',
             ],
           ],
         },
@@ -359,7 +358,7 @@ export const en: TrustPaper = {
           items: [
             'Compromised or malicious agents. Four layers of defense apply: curated tool sets per agent; policy rules (with argument conditions); human approval queues for sensitive calls; and distinct per-agent OAuth identities that attribute every call and can be revoked individually.',
             'Untrusted upstream MCP servers. Upstream credentials are sealed in the gateway vault; neither agents nor other upstream servers can read the vault.',
-            'Database copy compromise. Upstream credentials, in-flight content, and stored audit payloads are encrypted at rest in the database. Upstream credentials and in-flight keys are derived via Cloud KMS (whose root key is not in the database), while stored audit payloads use zero-access encryption wrapped to organization and member public keys so even the gateway cannot decrypt historical records.',
+            'Database copy compromise. Upstream credentials, server-sealed content, and stored audit payloads are encrypted at rest in the database. Credential and server-sealed content keys are derived via Cloud KMS (whose root key is not in the database), while stored audit payloads use zero-access encryption wrapped to organization and member public keys so even the gateway cannot decrypt those records.',
             'Cross-tenant access. Internal authenticated red-team testing (not a third-party audit) found no cross-tenant access, IDOR, or privilege escalation: organization scope is always derived from the authenticated session and cannot be overridden by request parameters; forging another organization’s object IDs returns 403 or 404.',
           ],
         },
@@ -372,7 +371,7 @@ export const en: TrustPaper = {
           items: [
             'Prompt injection of the agent’s own reasoning. If injected content convinces an agent to issue a call that your policy permits, Eisoptric will allow it. Eisoptric bounds what a manipulated agent can execute, not whether it can be manipulated.',
             'Content-layer inspection and DLP. Policies evaluate only the conditions you declare. Eisoptric does not perform DLP, classify secrets or PII, or inspect the semantic meaning of arguments.',
-            'A platform operator with gateway key access or KMS MAC signing permissions. A service identity with KMS MAC signing permission can derive any tenant’s upstream credential key and 7-day in-flight content key (see S4 and S6), and anyone with direct database write access can delete or reorder audit rows without cryptographic detection (see S6.3).',
+            'An operator with KMS MAC signing permissions. A service identity with that permission can derive any tenant’s upstream credential key and server-sealed content key (see S4 and S6), and anyone with direct database write access can delete or reorder audit rows without cryptographic detection (see S6.3). If someone else hosts the gateway for you, you are trusting them.',
             'Compromise of a member’s computer or browser. Malware, malicious browser extensions, or hijacked sessions can read anything that member can unlock, including payloads decrypted in memory.',
           ],
         },
@@ -417,15 +416,15 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: '[Current] Explicit exception for legacy account migration. Legacy accounts (using earlier SHA-256 verifiers or PBKDF2 hashes) signing in before the migration deadline send the raw password once over TLS so the server can verify the legacy hash and rewrite it as Argon2id. This is a time-bounded exception to “the server never sees the password”; a migration deadline mechanism is enforced in code, after which legacy sign-ins are rejected and unmigrated accounts must reset their password.',
+          text: '[Current] Explicit exception for legacy accounts. Sign-in with the earlier password formats is off by default. An operator that still has accounts from before 16 October 2026 can set a deadline (LEGACY_PASSWORD_UNTIL); until it passes, a failed sign-in also sends the legacy proofs, including the raw password, over TLS so the server can verify the old hash and rewrite it as Argon2id. This is a time-bounded exception to “the server never sees the password”; after the deadline, unmigrated accounts must reset their password. New deployments should leave it unset.',
         },
         {
           type: 'ul',
           items: [
             '[Fixed] Sign-in no longer leaks whether an account exists. Previously, registered and unregistered emails received distinguishable error responses that included migration state. Both now receive byte-for-byte identical HTTP 401 responses (status code, length, and body), verified in testing.',
             '[Fixed] Application-layer rate limiting is enforced on the general sign-in endpoint, the OAuth sign-in endpoint, and the legacy migration sign-in endpoint.',
-            '[Fixed] Mandatory MFA for administrator accounts. Platform administrators and organization administrators are required to enable TOTP multi-factor authentication; privileged and organization write operations are blocked until MFA is enabled.',
-            '[Fixed] TOTP security hardening: TOTP secrets are encrypted at rest in the database (never stored in plaintext); verified time steps are tracked across the 90-second acceptance window so a TOTP code cannot be replayed; and consecutive failed verification attempts are capped at 5 to prevent brute-force guessing.',
+            '[Fixed] Mandatory MFA for administrator accounts. Platform and organization administrators must have a passkey (WebAuthn) or a TOTP authenticator; until one is set up, requests other than those needed for setup are blocked, and an emailed code alone does not sign in an administrator who has one.',
+            '[Fixed] TOTP security hardening: TOTP secrets are encrypted at rest in the database (never stored in plaintext); each code is accepted once; and five failed attempts lead to a 15-minute lockout.',
             '[Planned] Ensure login verifiers are excluded from any external error reporting, and evaluate an augmented PAKE protocol (such as OPAQUE) so the transmitted verifier is no longer password-equivalent (under evaluation, no committed schedule).',
           ],
         },
@@ -442,9 +441,9 @@ export const en: TrustPaper = {
           type: 'ul',
           items: [
             '[Fixed] Per-tenant key isolation. The earlier shared gateway credential key has been replaced by per-tenant Cloud KMS MAC-derived keys. Because the root KMS key never leaves KMS, one tenant’s derived key cannot open another tenant’s credentials, and a database copy alone cannot derive any tenant key.',
-            '[Current] Encryption pipeline. Every credential ciphertext carries the prefix pq2., using ML-KEM-1024 (FIPS 203) encapsulation, HKDF-SHA384 key derivation, and AES-256-GCM authenticated encryption.',
+            '[Current] Encryption pipeline. New credential ciphertexts carry the prefix pq3., using ML-KEM-1024 (FIPS 203) encapsulation, HKDF-SHA384 key derivation, and AES-256-GCM, with the vault entry bound as associated data so a value moved to another entry does not open. Earlier pq2. values use the same algorithms without that binding and stay readable unless the operator refuses them (GATEWAY_REQUIRE_BOUND_SECRETS).',
             '[Current] Opened only for the duration of an authorized call. The gateway unseals the corresponding credential only while completing an authorized tool call. The agent receives the call result and never sees the credential.',
-            '[Current] Fail-closed at boot. The gateway refuses to start if required key material cannot be read.',
+            '[Current] Fail-closed at boot. The gateway refuses to start if it cannot use the KMS root key.',
           ],
         },
         {
@@ -454,10 +453,10 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            'KMS signing permission is the control point. Per-tenant keys defend against database exfiltration, not against an actor holding KMS permissions. Any service identity permitted to call KMS MAC sign can derive any tenant’s credential key. The real boundary is IAM: only the gateway runtime identity holds this permission, and access must be tightly restricted and audited.',
+            'KMS signing permission is the control point. Per-tenant keys defend against database exfiltration, not against an actor holding KMS permissions. Any service identity permitted to call KMS MAC sign can derive any tenant’s credential key. The real boundary is the operator’s IAM: grant this permission only to the gateway’s runtime identity, and audit its use.',
             '“Opened only during an authorized call” is a software invariant, not a cryptographic constraint. Program logic and access controls enforce when the gateway unseals a credential.',
-            'Arguments waiting for approval. Arguments held in the approval queue are encrypted at rest using the per-organization KMS-derived key (see S6). After approval, the gateway must decrypt them into plaintext to forward the call upstream; restricting that decryption to approved calls is likewise a software invariant.',
-            'Customer recommendation. Grant upstream credentials stored in Eisoptric the minimum scopes required for the intended tools.',
+            'Arguments waiting for approval. When the organization has a payload key, pending arguments are sealed to member and organization public keys, and the gateway runs the call with the arguments the agent resubmits, after checking them against the approved digest. Without a payload key, they are sealed with the per-organization KMS-derived key, which the gateway can open; limiting that to approval and execution is likewise a software invariant.',
+            'Recommendation. Grant the upstream credentials you store in the gateway the minimum scopes required for the intended tools.',
           ],
         },
         {
@@ -468,7 +467,7 @@ export const en: TrustPaper = {
           type: 'ul',
           items: [
             '[Fixed] Legacy credential handling. Credentials sealed under the earlier format are never treated as empty values or silently ignored; the backend marks the connection as requiring reconnection, and the console UI prompts the member to sign in and reconnect the server.',
-            '[Planned] KMS key version is currently fixed; KMS key rotation is not currently supported — please do not assume rotation support (see S8).',
+            '[Current] The KMS key version is set by the operator and does not rotate automatically. The source includes an offline command (python -m app.cli.reseal) that re-seals credentials, server-sealed content, and approval digests under a new key; see S8.',
           ],
         },
         {
@@ -478,13 +477,13 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Current] Every member has a distinct ML-KEM-1024 private key per organization. The private key seed is wrapped in the browser using a password-derived key before upload; Eisoptric servers never hold the key needed to unwrap it.',
+            '[Current] Every member has a distinct ML-KEM-1024 private key per organization. The private key seed is wrapped in the browser using a password-derived key before upload; the server never holds the key needed to unwrap it.',
+            '[Current] An administrator must approve a member’s new key, after checking its fingerprint, before audit records are wrapped to it. An administrator’s own first key is approved automatically; a replacement key needs a second administrator when there is one.',
             '[Current] The member wrapping key and the login verifier are derived with distinct domain-separation labels, so the login verifier cannot decrypt the private key. Unlocked private keys remain only in page memory and vanish when the tab closes.',
-            '[Current] A 256-bit recovery key can restore the organization key offline in the browser. If both member password backups and the recovery key are lost, the private keys and sealed audit payloads cannot be recovered by anyone, including Eisoptric. This is an intentional design choice.',
+            '[Current] A 256-bit recovery key can restore the organization key in the browser. If every member’s password backup and the recovery key are lost, the private keys and sealed audit payloads cannot be recovered by anyone, including the operator and the makers of Eisoptric. This is an intentional design choice.',
             '[Fixed] When a member assists another member by re-wrapping the organization key after a password reset, the browser fetches a fresh copy of the target member’s public key and verifies its SHA-256 fingerprint before encapsulating, aborting on any mismatch to prevent key-substitution attacks.',
             '[Current] Limitation on member removal: Removing a member prevents future audit records from being wrapped to their key, but historical records already wrapped to their public key remain readable to anyone holding that member’s private key and backup. Removal revokes future access, not past access.',
-            '[Open] Regular authenticated members of an organization can currently download the encrypted ciphertext (not plaintext) of the organization key backup via the API. If the wrapping secret were weak, this would widen the offline attack surface.',
-            '[Planned] Restrict downloading the organization key backup ciphertext to organization administrators only.',
+            '[Fixed] Only members with team administration permission can download the encrypted organization key backup. Previously, any authenticated member of the organization could.',
           ],
         },
       ],
@@ -500,7 +499,7 @@ export const en: TrustPaper = {
           type: 'ul',
           items: [
             '[Current] Every tool call is evaluated against the policies applicable to the calling agent. Rules resolve to allow, deny, or approval required.',
-            '[Current] Two layers of control: tool-level governance decides whether a tool is exposed and whether it runs automatically as Call or requires human confirmation as Approval; argument-level conditions constrain the arguments of allowed calls (for example, requiring approval when amount > 5000 and binding the approval to those exact arguments). Every account can use both.',
+            '[Current] Two layers of control: the agent’s tool set decides which tools it can see and call, and whether a tool always requires approval; policy rules can add conditions on arguments (for example, requiring approval when amount > 5000 and binding the approval to those exact arguments). Both are available to every account.',
             '[Current] Policies are versioned, and every audit record logs the exact policy version evaluated. Policies drafted with LLM assistance never activate automatically and require human confirmation.',
           ],
         },
@@ -511,9 +510,9 @@ export const en: TrustPaper = {
         {
           type: 'ol',
           items: [
-            'When policy evaluation requires approval, the agent receives an action ID (gatewayRunId) and the call enters the approval queue.',
+            'When a call requires approval, the agent receives a run ID (gatewayRunId) and the call enters the approval queue.',
             'Reviewers in the console inspect that specific call and its exact arguments.',
-            'Approving the request does not execute the tool. The agent must resubmit with the same action ID, and the gateway re-checks three invariants: whether the approval has expired, whether current policy still allows the call, and whether the resubmitted arguments match the approved arguments. Any mismatch is rejected.',
+            'Approving the request does not execute the tool. The agent must resubmit with the same run ID, and the gateway re-checks three invariants: whether the approval has expired, whether current policy still allows the call, and whether the resubmitted arguments match the approved arguments. Any mismatch is rejected.',
             'Approval outcomes trigger signed webhooks. Webhooks only notify; they never execute the tool.',
           ],
         },
@@ -532,8 +531,10 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Fixed] Tool-level default deny: Tools without a matching rule are denied. If an agent calls a tool that has no matching rule, evaluation resolves to deny — protecting organizations when an upstream server introduces new tools not yet covered by existing rules.',
-            '[Fixed] Default deny when no applicable policy exists. Previously, an agent with no applicable policy at all was allowed through; now, when no applicable policy exists for an agent, the policy engine evaluates to deny (fail-closed), and default policies are provisioned automatically during organization setup and server connection.',
+            '[Current] A policy that has rules for a tool, none of which match the call, resolves to deny.',
+            '[Current] When no applicable policy has a rule for the tool, the agent’s tool set decides: approval required if the tool is marked for approval, otherwise allow. Deleting a policy, or leaving a tool out of every policy, therefore does not block a tool that is in the tool set.',
+            '[Current] Tools outside the agent’s tool set are neither listed nor callable, so a tool newly added by an upstream server is unavailable until someone adds it to a tool set.',
+            '[Fixed] When neither a policy nor the tool set gives an answer, the call is denied (fail-closed) unless the operator sets POLICY_DEFAULT_DENY=false. A default policy is created with each organization: it allows read-only tools and requires approval for tools that write, administer, or mutate. It can be paused or deleted like any other policy.',
           ],
         },
       ],
@@ -543,11 +544,11 @@ export const en: TrustPaper = {
       blocks: [
         {
           type: 'p',
-          text: 'Eisoptric uses zero-access encryption for stored audit payloads. The gateway processes plaintext while forwarding a tool call; before writing the audit record, the payload is wrapped with ML-KEM-1024 to the organization key and each member’s public key, and the data key is deleted immediately. Thereafter, Eisoptric servers cannot decrypt the stored payload — only authorized members can open it in the browser.',
+          text: 'Eisoptric uses zero-access encryption for stored audit payloads. The gateway processes plaintext while forwarding a tool call; before writing the audit record, the data key is wrapped with ML-KEM-1024 to the organization key and each approved member’s public key, and then discarded. Thereafter, the server cannot decrypt that record — only authorized members can open it in the browser.',
         },
         {
           type: 'p',
-          text: 'Zero-access encryption is not end-to-end encryption. The gateway can read the payload at the moment of the call; if the gateway were compromised, subsequent calls could be exposed, while previously archived records remain protected. Content waiting for approval and active runs are encrypted separately with a server-side key and retained for 7 days, outside the scope of zero-access encryption.',
+          text: 'Zero-access encryption is not end-to-end encryption. The gateway can read the payload at the moment of the call; if the gateway were compromised, subsequent calls could be exposed, while previously archived audit records remain protected. Two things are sealed with a server-side key instead, and so fall outside zero-access encryption: pending arguments when the organization has no payload key, and the results of approved calls, which are kept to answer a repeated request.',
         },
         {
           type: 'table',
@@ -555,15 +556,15 @@ export const en: TrustPaper = {
           rows: [
             [
               'Stored audit payloads',
-              'AES-256-GCM data key, wrapped with ML-KEM-1024 + HKDF-SHA384 to the organization key and each active member key; data key deleted immediately after write',
+              'AES-256-GCM data key, wrapped with ML-KEM-1024 + HKDF-SHA384 to the organization key and each active, approved member key; data key discarded after write',
               'No',
               'Long-term',
             ],
             [
-              'In-flight content (arguments waiting for approval, active runs)',
+              'Server-sealed content (pending arguments without a payload key, results of approved calls)',
               'AES-256-GCM with key derived per organization via Cloud KMS MAC',
-              'Yes (to resume approvals and forward calls)',
-              'Expires after 7 days',
+              'Yes (to run the approved call and answer a repeated one)',
+              'Pending arguments are cleared when the approval expires; nothing else is deleted automatically',
             ],
             [
               'Upstream credentials',
@@ -580,8 +581,8 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Current] Every call writes an audit row. Plaintext searchable columns include caller, tool, policy version, decision, encryption status, and content hash.',
-            '[Current] Stored call arguments, upstream request, upstream response, server result, and agent result are sealed in a zero-access envelope (org-mlkem1024-v1).',
+            '[Current] Every step of a call writes an audit row. Plaintext columns include caller, tool, policy version, decision, and encryption status.',
+            '[Current] Stored call arguments, upstream request, upstream response, and results are sealed in a zero-access envelope (org-mlkem1024-v1).',
             '[Current] When an organization has no usable ML-KEM key, audit payload content is not written and the audit row records encryption unavailable — never falling back to plaintext storage.',
           ],
         },
@@ -592,8 +593,9 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Current] Layer 1 (Stored audit payloads, zero-access encryption): For each audit event, the gateway draws a random 32-byte data key, encrypts the canonical JSON with AES-256-GCM (binding organization ID, record ID, payload type, and format version 1 as AAD), encapsulates to the organization public key and each active member public key via ML-KEM-1024 and HKDF-SHA384 (info eisoptric-payload-mlkem1024-v1), and deletes the data key immediately after writing. Platform admin APIs also strip all sealed envelopes.',
-            '[Current] Layer 2 (In-flight content waiting for approval or execution, 7-day server-side encryption): Because the gateway must display pending arguments for review and forward them upstream once approved, pending approval arguments and active run state are encrypted with AES-256-GCM (prefix s2.) using a symmetric key derived per organization via Cloud KMS MAC, expiring automatically after 7 days.',
+            '[Current] Layer 1 (Stored audit payloads, zero-access encryption): For each audit event with content, the gateway draws a random 32-byte data key, encrypts the canonical JSON with AES-256-GCM (binding organization ID, record ID, payload type, and format version 1 as AAD), encapsulates to the organization public key and each active, approved member public key via ML-KEM-1024 and HKDF-SHA384 (info eisoptric-payload-mlkem1024-v1), and discards the data key. Platform admin APIs also strip all sealed envelopes.',
+            '[Current] Layer 2 (Server-side encryption): Pending arguments of organizations without a payload key, and the results of approved calls, are encrypted with AES-256-GCM (prefix s2.) using a symmetric key derived per organization via Cloud KMS MAC. Pending arguments are cleared when the approval expires (1 day by default, at most 7 days for each window).',
+            '[Open] Results of approved calls have no automatic expiry. They stay readable by the running gateway even when the organization has a payload key, so for those calls the zero-access audit record is not the only stored copy of the result.',
           ],
         },
         {
@@ -603,11 +605,12 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Current] Per-record hash. Every audit record stores a SHA-256 hash of the canonical JSON payload so the browser can verify single-record integrity after decryption.',
+            '[Current] Per-record integrity. AES-256-GCM authenticates each payload together with its organization, record ID, and type, so the browser rejects content that was altered or moved to another record.',
             '[Fixed] Atomic sequence numbers. Previously, sequence numbers were computed as current count plus one, which could collide under concurrency or hide gaps after deletions. Sequence numbers are now issued from an atomic counter table, preventing duplicates under concurrent writes.',
             '[Open] No cryptographic hash chain or external anchoring. Audit rows are not cryptographically linked to one another. Anyone with direct database write access could delete, reorder, or truncate rows without cryptographic detection; integrity currently protects individual rows rather than the log as a whole.',
-            '[Open] Unkeyed content hash. The stored content_sha256 is an unsalted, unkeyed SHA-256 digest of canonical JSON. Someone with database read access can test candidate guesses against low-entropy payloads (such as fixed amounts, booleans, or short enums).',
-            '[Planned] Add a tamper-evident hash chain where each row commits to the previous row’s digest and periodically anchor chain heads to external storage outside operator control; replace the unkeyed content digest with a keyed MAC or rely solely on the AES-GCM authentication tag.',
+            '[Fixed] Keyed content digest. New envelopes store an HMAC-SHA256 keyed from the record’s data key instead of an unkeyed SHA-256, and approval digests are keyed as well, so a database reader cannot use them to test guesses against low-entropy payloads. Records written before this change keep the unkeyed hash.',
+            '[Open] No retention limit. Audit rows and webhook deliveries are kept until the operator deletes them.',
+            '[Planned] Add a tamper-evident hash chain where each row commits to the previous row’s digest and periodically anchor chain heads to external storage outside operator control.',
           ],
         },
       ],
@@ -622,8 +625,9 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Current] Services run on Google Cloud Run behind Cloudflare on public domains (WAF, bot protection, edge rate limiting). Only HTTPS is exposed, accepting only TLS 1.2 and 1.3.',
-            '[Current] Every API and dashboard response includes strict security headers: CSP, HSTS, X-Frame-Options: DENY, locked-down Permissions-Policy, and X-Content-Type-Options. API CORS permits only Eisoptric’s own dashboard origin, and interactive API documentation is disabled in production.',
+            '[Current] The operator decides where and how the gateway is exposed. The reference deployment runs on Google Cloud Run behind Cloudflare. Terminating TLS, and any WAF, bot protection, or edge rate limiting, are the operator’s responsibility.',
+            '[Current] Every API and console response includes strict security headers: CSP, X-Frame-Options: DENY, locked-down Permissions-Policy, and X-Content-Type-Options, plus HSTS in production over HTTPS. Interactive API documentation is always closed on Cloud Run; elsewhere it is open unless the operator sets EXPOSE_API_DOCS=false.',
+            '[Open] The default list of trusted browser origins (CORS_ORIGINS) still includes console.eisoptric.com and ops.eisoptric.com. Set it to your own console’s origin before exposing a deployment.',
           ],
         },
         {
@@ -633,11 +637,11 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            "[Fixed] Marketing site security headers. HSTS, CSP (script-src 'self', object-src 'none', frame-ancestors 'none'), clickjacking protection, and Permissions-Policy are enforced across the public website.",
-            '[Fixed] Self-hosted cryptography bundles. External CDN script dependencies have been removed; all cryptographic and application scripts are bundled and served from Eisoptric’s own domain under strict CSP. The OAuth sign-in page likewise self-hosts its hashing bundle and fails closed if the bundle cannot load.',
-            '[Fixed] Application-layer Cloudflare origin header verification. Previously, requests sent directly to the Cloud Run origin bypassed Cloudflare WAF; now both backend and frontend verify a Cloudflare-injected origin header in constant time at the application layer and reject requests without it with HTTP 403. Stated precisely: the origin remains reachable at the network layer, and requests bypassing Cloudflare are rejected at the application layer.',
-            '[Fixed] Rate limiting uses the real client IP header provided by Cloudflare and shares counters across instances in Redis; when shared storage (Redis) is unreachable, authentication endpoints (sign-in, migration sign-in, registration, and dynamic client registration) fail closed and reject requests rather than falling back to per-instance memory.',
-            '[Fixed] Deployment workflows are gated on automated test and type-check jobs passing before deploying to Cloud Run.',
+            '[Fixed] Self-hosted cryptography bundles. External CDN script dependencies have been removed; cryptographic and application scripts are bundled and served from the deployment’s own domain under a strict CSP. The OAuth sign-in page likewise serves its own hashing bundle. The interactive API documentation pages, when open, are the exception and load scripts from a CDN.',
+            '[Fixed] The OAuth sign-in page’s CSP no longer allows arbitrary inline scripts; each response carries its own nonce.',
+            '[Fixed] Application-layer origin verification. When ORIGIN_AUTH_SECRET is set, the gateway and console reject any request, apart from health checks, that does not carry the secret header injected by the edge proxy. It is required on Cloud Run and optional elsewhere. Stated precisely: the origin may remain reachable at the network layer, and requests bypassing the proxy are rejected at the application layer.',
+            '[Fixed] Rate limiting shares counters across instances in PostgreSQL and fails closed: if the database cannot be reached, limited routes refuse the request. The gateway trusts Cloudflare’s client IP header only when origin verification proves the request came through the proxy; otherwise it uses the rightmost X-Forwarded-For entry.',
+            '[Fixed] The included Cloud Run deployment workflows run automated tests and checks before deploying.',
           ],
         },
         {
@@ -646,13 +650,12 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'With self-hosted cryptography bundles in place, we assume the code served from Eisoptric’s own domain is trustworthy; the remaining boundary is supply-chain integrity of Eisoptric’s build and release pipeline.',
+          text: 'We assume the code served from the operator’s domain is trustworthy. The remaining boundary is supply-chain integrity: the Eisoptric source repositories and their dependencies, and the operator’s own build and release pipeline. Review the source and pin the version you deploy.',
         },
         {
           type: 'ul',
           items: [
-            '[Planned] Remove the remaining inline script allowance from the OAuth sign-in page CSP.',
-            '[Planned] Restrict Cloud Run ingress at the network layer (for example via load balancer ingress or authenticated origin pulls) as a second layer alongside application-layer origin header verification.',
+            '[Open] The reference deployment does not restrict Cloud Run ingress at the network layer, so the origin secret alone keeps direct requests out. Operators can add a load balancer or authenticated origin pulls as a second layer, and should rotate the secret if it may have leaked.',
           ],
         },
       ],
@@ -669,24 +672,20 @@ export const en: TrustPaper = {
               'Random 32-byte AES-256-GCM data key wrapped via ML-KEM-1024 + HKDF-SHA384 to organization and member public keys; data key deleted after write',
               'Yes',
             ],
+            ['Server-Sealed Content (s2.)', 'AES-256-GCM with key derived per organization via Cloud KMS MAC', 'No'],
             [
-              'In-Flight Content (s2., pending approval & active runs)',
-              'AES-256-GCM with key derived per organization via Cloud KMS MAC (7-day TTL)',
-              'No',
-            ],
-            [
-              'Upstream Credential Vault (pq2.)',
+              'Upstream Credential Vault (pq3., earlier pq2.)',
               'ML-KEM-1024 → HKDF-SHA384 → AES-256-GCM with key derived per tenant via KMS MAC',
               'Yes',
             ],
             [
               'Member Private Key Backup',
-              'ML-KEM-1024 wrapped in browser with password-derived key (PBKDF2-HMAC-SHA256 600,000 iterations + AES-256-GCM)',
+              'ML-KEM-1024 seed wrapped in the browser with a password-derived key (Argon2id + HKDF-SHA256 + AES-256-GCM)',
               'Yes',
             ],
             [
               'Organization Key Recovery Backup',
-              'ML-KEM-1024 wrapped with 256-bit recovery key via HKDF-SHA256 + AES-256-GCM',
+              'ML-KEM-1024 seed wrapped with a 256-bit recovery key via PBKDF2-HMAC-SHA256 (600,000 iterations) + AES-256-GCM',
               'Yes',
             ],
             [
@@ -699,14 +698,18 @@ export const en: TrustPaper = {
               'Browser-side Argon2id + HKDF (v2.); server-side Argon2id with per-account random salt',
               'N/A',
             ],
-            ['Per-Record Audit Integrity', 'SHA-256 over canonical JSON', 'N/A'],
+            [
+              'Per-Record Audit Integrity',
+              'AES-256-GCM authentication tag; HMAC-SHA256 content digest keyed from the data key',
+              'N/A',
+            ],
           ],
         },
         {
           type: 'ul',
           items: [
             'FIPS 203 is not FIPS 140. Using the FIPS 203 standardized ML-KEM-1024 algorithm means we implement that specification; it does not mean Eisoptric or its cryptographic modules are FIPS 140 validated.',
-            'Key rotation is not yet supported. The KMS key version used to derive tenant and organization keys is currently fixed, and there is no automated re-wrapping pipeline for existing ciphertexts. Until that pipeline is built and documented here, KMS key rotation is not supported — please do not assume rotation support.',
+            'KMS key rotation is manual. The key version used to derive tenant and organization keys is fixed by configuration. To change it, the operator runs the offline re-seal command, which opens everything with the old key and seals it with the new one; the process needs signing permission on both. Do not disable the old key version before that finishes.',
             'Memory zeroization. Managed runtime environments do not guarantee deterministic hardware memory erasure after use. We describe keys as discarded and not retained after use, rather than guaranteeing physical memory zeroization.',
             'Legacy envelopes. Earlier audit envelopes wrapped with X25519 remain as-is and are not automatically migrated to ML-KEM.',
           ],
@@ -720,8 +723,8 @@ export const en: TrustPaper = {
           type: 'ul',
           items: [
             'This document explains Eisoptric’s architecture and limitations; it is neither a certification nor a third-party audit.',
-            'Eisoptric currently holds no compliance certifications. We do not have a SOC 2 report, nor do we claim alignment with ISO 27001, HIPAA, FedRAMP, or any other regulatory framework.',
-            'SOC 2 and ISO 27001 readiness work is in preparation, and no external auditor has been engaged yet. Until an auditor is engaged, we do not claim “SOC 2 in progress” or display compliance badges. Our initial target is a point-in-time Type I report once remaining remediation items are complete.',
+            'Eisoptric holds no compliance certifications. We do not have a SOC 2 report, nor do we claim alignment with ISO 27001, HIPAA, FedRAMP, or any other regulatory framework.',
+            'Because the gateway is software you host, compliance depends on your own deployment: its infrastructure, access controls, operations, and policies. Using Eisoptric does not make a deployment compliant with any framework.',
             'All red-team testing referenced in this paper was conducted internally by Eisoptric and does not substitute for an independent third-party assessment.',
             'Do not infer any compliance claim from this document. Implementing the FIPS 203 algorithm does not constitute FIPS 140 validation (see S8).',
           ],
@@ -745,8 +748,8 @@ export const en: TrustPaper = {
             'We do not prevent prompt injection of an agent’s internal reasoning. Eisoptric governs tool calls, not thoughts.',
             'We do not perform content inspection or DLP. Only declared policy conditions are evaluated.',
             'We do not defend against a compromised member computer or browser.',
-            'We do not cryptographically defend against a platform operator holding KMS signing permissions; that boundary is governed by IAM.',
-            'In-flight forwarding and pending approvals are not end-to-end encrypted. Archived audit records use zero-access encryption (the gateway cannot decrypt them once the data key is deleted), but the gateway must process plaintext at the moment a tool call is forwarded and retains pending approval arguments encrypted with a server-side key for 7 days to resume execution.',
+            'We do not cryptographically defend against an operator holding KMS signing permissions; that boundary is governed by IAM.',
+            'Forwarding is not end-to-end encrypted. Archived audit records use zero-access encryption, but the gateway must process plaintext at the moment a tool call is forwarded, and some content is sealed with a server-side key it can open (see S6).',
           ],
         },
         {
@@ -756,27 +759,28 @@ export const en: TrustPaper = {
         {
           type: 'ul',
           items: [
-            '[Open] No tamper-evident cryptographic hash chain or external anchoring for audit logs yet, and content hashes are unkeyed SHA-256; integrity currently covers individual rows.',
-            '[Open] Regular organization members can still download the encrypted organization key backup ciphertext (not plaintext); restricting download access to administrators is [Planned].',
-            '[Planned] Origin requests verify the Cloudflare origin header at the application layer (rejecting direct requests with 403), while network-layer ingress lockdown on Cloud Run remains planned.',
-            '[Planned] Automated KMS key rotation and ciphertext re-wrapping are not yet supported.',
-            '[Planned] The transmitted login verifier remains password-equivalent; sign-in relies on TLS, server-side Argon2id, and the legacy migration deadline, while PAKE remains under evaluation.',
+            '[Open] No tamper-evident cryptographic hash chain or external anchoring for audit logs yet; integrity currently covers individual records.',
+            '[Open] Results of approved calls are kept under a server-side key with no automatic expiry, and audit rows have no retention limit.',
+            '[Open] The default trusted browser origins still include Eisoptric’s former hosted domains, and the reference deployment does not lock down ingress at the network layer (see S7).',
+            '[Open] KMS key rotation is not automatic; it relies on an offline re-seal command.',
+            '[Planned] The transmitted login verifier remains password-equivalent; sign-in relies on TLS and server-side Argon2id, while PAKE remains under evaluation.',
             '[Current] Eisoptric holds no third-party certifications or external audit reports.',
           ],
         },
       ],
     },
     {
-      heading: 'S11. Operations & Incident Response',
+      heading: 'S11. Operations & Vulnerability Response',
       blocks: [
         {
           type: 'ul',
           items: [
-            '[Fixed] CI secret scanning: Automated secret scanning (Gitleaks) runs in both backend and frontend CI and deployment workflows, failing the build immediately if credentials or high-entropy secrets are detected.',
-            '[Fixed] Deployment gates: Cloud Run deployment workflows require automated test suites and static checks to pass before deployment proceeds.',
+            '[Current] Operator responsibilities: Whoever hosts the gateway is responsible for its infrastructure, access control, backups, monitoring, updates, incident response, and any notices owed to its users.',
+            '[Fixed] CI secret scanning: Automated secret scanning (Gitleaks) runs in the CI workflows of both the gateway and console repositories and fails the build if it finds credentials.',
+            '[Fixed] Deployment gates: The included Cloud Run deployment workflows require automated checks to pass before deployment proceeds.',
             '[Fixed] Key architecture evolution: The earlier shared gateway credential key has been replaced by per-tenant Cloud KMS MAC-derived keys so each tenant’s credential key is isolated and the root key never leaves Cloud KMS.',
-            '[Current] KMS key rotation posture: KMS key versions are currently pinned and automated key rotation is not yet supported (do not assume support).',
-            '[Current] Vulnerability disclosure & response: Security researchers and customers can report vulnerabilities via our published security.txt and dedicated security mailbox; findings are triaged, patched, verified, and reflected in updates to this whitepaper.',
+            '[Current] KMS key rotation posture: Rotation is manual, through the offline re-seal command described in S8.',
+            '[Current] Vulnerability disclosure & response: Security researchers and operators can report vulnerabilities in the software via our published security.txt and dedicated security mailbox. We fix confirmed issues in the source repositories and update this whitepaper; operators must update their own deployments.',
           ],
         },
       ],
@@ -798,7 +802,7 @@ export const en: TrustPaper = {
         },
         {
           type: 'p',
-          text: 'Please include reproduction steps, the affected domain or endpoint, and potential impact. We ask that you do not publicly disclose the issue before a fix is deployed and that you do not access or modify tenant data outside your own test accounts.',
+          text: 'Please include reproduction steps, the affected component and version or commit, and potential impact. We ask that you do not publicly disclose the issue before a fix is published, and that you test only on a deployment you run or are authorized to test. Report problems with someone else’s deployment to whoever operates it.',
         },
       ],
     },
@@ -824,6 +828,11 @@ export const en: TrustPaper = {
               '2026-11-21',
               'v4',
               'Chinese edition revised for wording and consistent terminology; no change to technical content or statuses',
+            ],
+            [
+              '2026-12-24',
+              'v5',
+              'Rewritten for the self-hosted software after the hosted gateway ended; components, defaults, encryption details, and statuses checked against the published source code',
             ],
           ],
         },

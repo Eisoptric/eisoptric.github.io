@@ -305,8 +305,8 @@ export const features = {
         title: 'Secrets never leave the gateway',
         points: [
           'Upstream tokens stay in a vault sealed with ML-KEM-1024 and AES-256-GCM',
-          'Stored audit payloads use zero-access encryption: wrapped to the organization key and each member’s public key before the data key is deleted (the gateway processes plaintext in flight and encrypts pending approvals with a server-side key for 7 days)',
-          'A member’s private key is encrypted with a key derived from their password. Eisoptric cannot unwrap it',
+          'Stored audit payloads use zero-access encryption: wrapped to the organization key and each member’s public key before the data key is deleted (the gateway processes plaintext in flight and keeps results of approved calls under a server-side key)',
+          'A member’s private key is encrypted with a key derived from their password. The gateway cannot unwrap it',
           'A recovery key, never uploaded, restores the organization key. Another member can rewrap records after a password reset',
         ],
       },
@@ -319,7 +319,7 @@ export const features = {
           'Every step is an event: requested, evaluated, approval requested, granted or rejected, executed',
           'The console keeps who called, which tool, the policy version, and the decision',
           'An authorized member decrypts the raw request and response in the browser after signing in',
-          'Every account keeps unlimited audit history. Authorized members decrypt raw payloads in the browser',
+          'Audit history has no built-in limit. Authorized members decrypt raw payloads in the browser',
         ],
       },
       {
@@ -384,8 +384,8 @@ export const features = {
         title: '密鑰不離開閘道',
         points: [
           '上游權杖封存於以 ML-KEM-1024 與 AES-256-GCM 保護的金庫',
-          '已儲存的稽核內容採零存取加密：以組織金鑰與每位成員的公鑰封裝後即刪除資料金鑰（閘道於轉送當下處理明文；待核准與執行中的內容則以伺服器端金鑰加密保存 7 天）',
-          '成員私鑰僅以登入密碼衍生的金鑰封存，Eisoptric 無法解開',
+          '已儲存的稽核內容採零存取加密：以組織金鑰與每位成員的公鑰封裝後即刪除資料金鑰（閘道於轉送當下處理明文；經核准呼叫的結果則另以伺服器端金鑰封存）',
+          '成員私鑰僅以登入密碼衍生的金鑰封存，閘道無法解開',
           '復原金鑰僅產生一次，且不會上傳。成員重設密碼後，其他成員可協助重新封裝歷史紀錄',
         ],
       },
@@ -398,7 +398,7 @@ export const features = {
           '每一步皆為事件：requested、evaluated、approval requested、granted 或 rejected、executed',
           '主控台保留呼叫者、工具、政策版本與判定結果',
           '具權限的成員登入後，於瀏覽器中解密原始請求與回應',
-          '每個帳號皆保留完整稽核紀錄，不設上限',
+          '稽核紀錄未設保存上限',
         ],
       },
       {
