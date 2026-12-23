@@ -9,7 +9,7 @@ export const mcpPage = {
     eyebrow: 'Eisoptric MCP · A tool from Eisoptric’s research',
     heading: 'The MCP gateway that decides what your agents may do.',
     lede: 'Eisoptric MCP is the MCP server your agents talk to. Behind it sit your real MCP servers — CRM, payments, databases, cloud consoles. Eisoptric exposes only the tools you approve, evaluates every call against policy, pauses the sensitive ones for a human, and records everything.',
-    primary: 'Get started',
+    primary: 'Host by yourself',
     secondary: 'Read the whitepaper',
     note: 'Standards-compliant MCP over HTTP. Works with Claude, ChatGPT, Cursor, Eisoptric Workbench, or any MCP client.',
     howTitle: 'Up and running in four steps.',
@@ -144,7 +144,7 @@ export const mcpPage = {
     ],
     ctaTitle: 'Put Eisoptric in front of your first MCP server today.',
     ctaBody:
-      'Create a free account, connect a server, and write one rule. The first approval request shows you the whole path.',
+      'Host your own gateway, connect a server, and write one rule. The first approval request shows you the whole path.',
   },
   zh: {
     title: 'Eisoptric MCP — AI 代理的 MCP 閘道',
@@ -153,7 +153,7 @@ export const mcpPage = {
     eyebrow: 'Eisoptric MCP · 源自 Eisoptric 研究的工具',
     heading: '界定代理權限的 MCP 閘道。',
     lede: 'Eisoptric MCP 是代理實際連線的 MCP 伺服器，其後才是你真正的 MCP 伺服器，例如 CRM、付款系統、資料庫與雲端主控台。Eisoptric 只開放你核准的工具，以政策評估每一次呼叫，將敏感操作暫停並交由人審核，並完整記錄。',
-    primary: '開始使用',
+    primary: '自行架設',
     secondary: '閱讀白皮書',
     note: '符合標準的 HTTP MCP，相容 Claude、ChatGPT、Cursor、Eisoptric Workbench 及任何 MCP 用戶端。',
     howTitle: '四個步驟即可運作。',
@@ -253,7 +253,7 @@ export const mcpPage = {
       ],
     ],
     ctaTitle: '將 Eisoptric 部署在第一台 MCP 伺服器之前。',
-    ctaBody: '建立免費帳號、連接一台伺服器、撰寫一條規則。第一筆核准請求即可呈現完整的請求路徑。',
+    ctaBody: '架設你自己的閘道、連接一台伺服器、撰寫一條規則。第一筆核准請求即可呈現完整的請求路徑。',
   },
 } as const
 

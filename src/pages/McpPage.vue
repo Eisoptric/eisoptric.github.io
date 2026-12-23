@@ -2,7 +2,7 @@
 import Breadcrumb from '../components/Breadcrumb.vue'
 import PolicyCode from '../components/PolicyCode.vue'
 import { localePath, useI18n } from '../i18n'
-import { CONSOLE_URL } from '../config'
+import { MCP_GITHUB_URL } from '../config'
 
 const { locale, t } = useI18n()
 </script>
@@ -16,7 +16,7 @@ const { locale, t } = useI18n()
         <h1>{{ t.mcpPage.heading }}</h1>
         <p class="lede">{{ t.mcpPage.lede }}</p>
         <div class="actions">
-          <a class="btn btn-primary btn-lg" :href="CONSOLE_URL">{{ t.mcpPage.primary }}</a>
+          <a class="btn btn-primary btn-lg" :href="MCP_GITHUB_URL">{{ t.mcpPage.primary }}</a>
           <RouterLink class="btn btn-outline btn-lg" :to="localePath('/trust', locale)">{{
             t.mcpPage.secondary
           }}</RouterLink>
@@ -132,7 +132,7 @@ const { locale, t } = useI18n()
       <h2>{{ t.mcpPage.ctaTitle }}</h2>
       <p class="lede">{{ t.mcpPage.ctaBody }}</p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" :href="CONSOLE_URL">{{ t.mcpPage.primary }}</a>
+        <a class="btn btn-primary btn-lg" :href="MCP_GITHUB_URL">{{ t.mcpPage.primary }}</a>
         <RouterLink class="btn btn-outline btn-lg" :to="localePath('/trust', locale)">{{
           t.mcpPage.secondary
         }}</RouterLink>

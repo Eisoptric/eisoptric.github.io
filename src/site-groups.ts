@@ -31,7 +31,6 @@ export function useSiteGroups() {
       links: [
         { label: t.value.footer.app, to: to('/app') },
         { label: t.value.footer.mcp, to: to('/mcp') },
-        { label: t.value.footer.trust, to: to('/trust') },
       ],
     },
     {

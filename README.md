@@ -41,7 +41,7 @@ Every page exists twice: once at its English path and once under `/zh` in 繁體
 | `/terms` | `/zh/terms` | `LegalPage.vue` | Terms of Service |
 | `/privacy` | `/zh/privacy` | `LegalPage.vue` | Privacy Policy |
 
-The App page links to the releases at `RELEASES_URL` in [`src/config.ts`](src/config.ts). Eisoptric Workbench's releases are pre-releases with the version in their file names, so a stable `/releases/latest` address cannot point at one. The "Get started" buttons go to the console at `console.eisoptric.com`.
+The App page links to the releases at `RELEASES_URL` in [`src/config.ts`](src/config.ts). Eisoptric Workbench's releases are pre-releases with the version in their file names, so a stable `/releases/latest` address cannot point at one. The "Host by yourself" buttons on the MCP and Trust pages go to the gateway's repository at `MCP_GITHUB_URL`.
 
 Any other path is a 404. The build prerenders [`NotFoundPage.vue`](src/pages/NotFoundPage.vue) to `dist/404.html` and `dist/zh/404.html`. Cloudflare serves the nearest `404.html` with status 404, so `/zh/anything` gets the Chinese page. There is no `/* /index.html 200` fallback, because that rule would answer every unknown path with 200 and the home page. The 404 page has `noindex` and no canonical URL, and is not in the sitemap or `llms.txt`. In the browser, the router's catch-all routes show the same page.
 
