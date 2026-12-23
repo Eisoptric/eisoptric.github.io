@@ -166,7 +166,7 @@ export const homeFaq = {
       ],
       [
         'Are the tools free?',
-        'Yes. Eisoptric Workbench and Eisoptric MCP are both free, with every feature on every account. Eisoptric Workbench is open source under the Apache License 2.0.',
+        'Yes. Eisoptric Workbench and Eisoptric MCP are both free and open source under the Apache License 2.0, with every feature included. You host Eisoptric MCP yourself.',
       ],
       [
         'Where are the research results?',
@@ -189,7 +189,7 @@ export const homeFaq = {
       ],
       [
         '工具是否免費？',
-        '是。Eisoptric Workbench 與 Eisoptric MCP 皆免費，每個帳號都能使用全部功能。Eisoptric Workbench 以 Apache License 2.0 授權開源。',
+        '是。Eisoptric Workbench 與 Eisoptric MCP 皆免費提供全部功能，並以 Apache License 2.0 授權開源。Eisoptric MCP 由你自行架設。',
       ],
       ['研究成果發表在哪裡？', '第一批筆記撰寫中。發表後將收錄於研究頁，每篇皆附上研究問題、方法、程式碼與資料。'],
       ['可以合作或提問嗎？', '可以。請來信 hello@eisoptric.com，或在 GitHub 上提出 issue。'],

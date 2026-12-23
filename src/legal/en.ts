@@ -20,11 +20,11 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'Using the Services includes visiting the website, creating or using an account, signing in to the console, connecting to the MCP backend from any client, and using Eisoptric Workbench.',
+            text: 'Using the Services includes visiting the website and using Eisoptric Workbench.',
           },
           {
             type: 'p',
-            text: 'If you use the Services for an organization, you represent that you have authority to bind that organization. “You” then includes the organization. You are responsible for the users who access the Services under your account.',
+            text: 'If you use the Services for an organization, you represent that you have authority to bind that organization. “You” then includes the organization. You are responsible for the people who use the Services on its behalf.',
           },
         ],
       },
@@ -37,24 +37,19 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'Rick Weng owns the Eisoptric name, software, website, console, and the other intellectual property in the Services, and operates, maintains, and develops the Services. Your contract is with Rick Weng.',
+            text: 'Rick Weng owns the Eisoptric name, software, website, and the other intellectual property in the Services, and operates, maintains, and develops the Services. Your contract is with Rick Weng.',
           },
         ],
       },
       {
         heading: 'The Services',
         blocks: [
-          {
-            type: 'p',
-            text: 'The Services are:',
-          },
+          { type: 'p', text: 'The Services are:' },
           {
             type: 'ul',
             items: [
               'The website at https://eisoptric.com.',
-              'The MCP console at https://console.eisoptric.com.',
-              'The MCP backend at https://api.eisoptric.com, which is the server for the gateway, accounts, policies, approvals, and the audit trail.',
-              'Eisoptric Workbench, the desktop application for macOS and Windows.',
+              'Eisoptric Workbench, the desktop application for macOS and Windows, as we distribute it.',
             ],
           },
           {
@@ -63,12 +58,9 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'You may also host the MCP gateway yourself from its published source code. A copy you host is not part of the Services: you operate it, you are responsible for it and for the data in it, and the source code license governs your use of the code. If software you run connects to our MCP backend, these terms apply to that use.',
+            text: 'We also publish the source code of the MCP gateway, so that you can host it yourself. We do not offer a hosted gateway. A copy you host is not part of the Services: you operate it, you are responsible for it and for the data in it, and the source code license governs your use of the code. If other people use your copy, your own terms and privacy notice apply to them, not these.',
           },
-          {
-            type: 'p',
-            text: 'We may improve, change, or discontinue a part of the Services. If we discontinue a part that you are using under an account, we will give you reasonable notice when we can.',
-          },
+          { type: 'p', text: 'We may improve, change, or discontinue a part of the Services.' },
         ],
       },
       {
@@ -76,11 +68,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You must provide accurate account information and keep it current. You are responsible for protecting your credentials and for activity under your account. Tell us at hello@eisoptric.com if you believe your account is being misused.',
-          },
-          {
-            type: 'p',
-            text: 'An organization account may have members, roles, and permissions. The person who administers the account is responsible for who is invited and for what those users can do.',
+            text: 'The Services do not require an account. If you had an account on the MCP gateway we used to host, the Privacy Policy states how we handle the data that remains from it.',
           },
         ],
       },
@@ -98,33 +86,29 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You decide which agents, tools, policies, and MCP servers you connect. You are responsible for your agents, the servers you register, the rules you write, the instructions you give, and the data those calls and conversations contain. A policy is applied as you configure it. We do not promise that it will stop every action you later decide should have been stopped.',
+            text: 'You decide which agents, models, tools, policies, and MCP servers you use with our software. You are responsible for them, for the instructions you give, and for the data they handle. We do not promise that the software will stop every action you later decide should have been stopped.',
           },
-          {
-            type: 'p',
-            text: 'You will not:',
-          },
+          { type: 'p', text: 'You will not:' },
           {
             type: 'ul',
             items: [
               'Use the Services in violation of law, or to infringe another person’s rights.',
-              'Interfere with the Services, probe them without authorization, or attempt to reach another customer’s data or the contents of the credential vault.',
-              'Submit data, prompts, or tool calls that you do not have the right to submit.',
-              'Misrepresent your identity, or share credentials except with users who belong to your organization.',
+              'Interfere with the website, or probe it without authorization.',
+              'Misrepresent your identity to us.',
             ],
           },
         ],
       },
       {
-        heading: 'Customer data',
+        heading: 'Your data',
         blocks: [
           {
             type: 'p',
-            text: 'You keep your rights in the data you and your users submit, including account details, policies, conversations, and tool-call contents. You grant Rick Weng a right to host, process, and transmit that data only to provide, secure, and support the Services, as the Privacy Policy describes.',
+            text: 'You keep your rights in your data. Data in Eisoptric Workbench stays on your computer, and data in a gateway you host stays with you, except for what you send to the providers you choose. We do not receive it.',
           },
           {
             type: 'p',
-            text: 'You represent that you have the rights needed to submit that data, including personal data about people in your organization and personal data inside prompts and tool-call arguments.',
+            text: 'If you send us something, such as an email or a bug report, you give us the right to use it to answer you and to operate and improve the Services. Do not send us data that you do not have the right to share.',
           },
         ],
       },
@@ -137,15 +121,15 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'The source code of Eisoptric Workbench, the Eisoptric Workbench SDK, the MCP backend, and the console is offered under the Apache License, Version 2.0. Versions of the MCP backend and the console released before they moved to that license remain under the license they were released with, the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2). The LICENSE and NOTICE files in each repository state the terms for that code.',
+            text: 'The source code of Eisoptric Workbench, the Eisoptric Workbench SDK, and the MCP gateway (its backend and its consoles) is offered under the Apache License, Version 2.0. Versions of the gateway released before they moved to that license remain under the license they were released with, the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2). The LICENSE and NOTICE files in each repository state the terms for that code.',
           },
           {
             type: 'p',
-            text: 'Those licenses govern your rights in the source code. They do not replace these terms for the Services we operate. When you use the console or the MCP backend that we host, these terms apply.',
+            text: 'Those licenses govern your rights in the source code and in copies built from it. Nothing in these terms limits the rights they give you.',
           },
           {
             type: 'p',
-            text: 'If you send us a suggestion, we may use it to operate and improve the Services without obligation to you. That does not transfer your customer data to us.',
+            text: 'If you send us a suggestion, we may use it to operate and improve the Services without obligation to you.',
           },
         ],
       },
@@ -154,7 +138,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'The Services are free. Every account, personal or organization, gets every feature, and these terms do not require you to pay. If we later offer a paid plan, we will show the price, the billing period, and the cancellation terms before you are charged. You owe fees only for a plan you choose to buy.',
+            text: 'The Services are free, and these terms do not require you to pay. If we later offer a paid plan, we will show the price, the billing period, and the cancellation terms before you are charged. You owe fees only for a plan you choose to buy.',
           },
           {
             type: 'p',
@@ -167,7 +151,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'We will use your customer data only to provide the Services, and we will not disclose it except as the Privacy Policy allows or as you instruct. You will not disclose non-public information we make available to you about the Services, except to your personnel who need it and are bound to keep it confidential.',
+            text: 'If you send us information that you mark as confidential, we will use it only to answer you or to fix the problem you report, and we will not disclose it except as the Privacy Policy allows or as you instruct.',
           },
         ],
       },
@@ -211,7 +195,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You will indemnify Rick Weng against claims, losses, and reasonable expenses arising out of your customer data, your agents, the MCP servers you connect, or your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
+            text: 'You will indemnify Rick Weng against claims, losses, and reasonable expenses arising out of your data, your agents, the MCP servers you connect, or your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
           },
         ],
       },
@@ -220,11 +204,11 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You may stop using the Services at any time. We may suspend or end access if you breach these terms, if we must do so to protect the Services or another customer, or if we discontinue the Services. When we can do so without increasing the risk, we will tell you the reason.',
+            text: 'You may stop using the Services at any time. We may suspend or end access if you breach these terms, if we must do so to protect the Services or another person, or if we discontinue the Services. When we can do so without increasing the risk, we will tell you the reason.',
           },
           {
             type: 'p',
-            text: 'Ending access does not revoke a license you already have in Eisoptric’s source code, whether under the Apache License 2.0 or the license an earlier version was released with. Sections that by their nature should continue, including those on customer data, intellectual property, confidentiality, disclaimers, liability, and indemnity, continue after the contract ends. The Privacy Policy states what happens to personal data when you ask for deletion.',
+            text: 'Ending access does not revoke a license you already have in Eisoptric’s source code, whether under the Apache License 2.0 or the license an earlier version was released with. Sections that by their nature should continue, including those on your data, intellectual property, confidentiality, disclaimers, liability, and indemnity, continue after the contract ends. The Privacy Policy states what happens to personal data when you ask for deletion.',
           },
         ],
       },
@@ -233,7 +217,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'We may update these terms by posting a new version on this page and changing the date above. If you have an account and a change materially affects your rights or obligations, we will notify you by email or in the console before it takes effect. If you continue to use the Services after the effective date, you accept the updated terms. If you do not accept them, stop using the Services.',
+            text: 'We may update these terms by posting a new version on this page and changing the date above. If you continue to use the Services after that date, you accept the updated terms. If you do not accept them, stop using the Services.',
           },
         ],
       },
@@ -271,7 +255,7 @@ export const en = {
   privacy: {
     title: 'Privacy Policy — Eisoptric',
     description:
-      'How Rick Weng handles personal data when you use the Eisoptric website, console, MCP backend, and Eisoptric Workbench.',
+      'How Rick Weng handles personal data when you use the Eisoptric website and Eisoptric Workbench, and what happens to data from the MCP gateway we used to host.',
     crumb: 'Privacy Policy',
     heading: 'Privacy Policy',
     updated: 'Updated 24 December 2026',
@@ -305,32 +289,19 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'The categories follow the classification published for the Personal Data Protection Act. Identification data is category C001, which includes name, job title, and email address. Conversations, tool-call arguments, and files you choose to send may contain other categories. Which categories those are depends on what you submit.',
+            text: 'The website at https://eisoptric.com has no forms and does not ask you for personal data. The page language is part of the address. The website does not use advertising cookies or a separate analytics product. Cloudflare, which hosts it, processes connection data such as your IP address to deliver and protect the pages.',
           },
           {
             type: 'p',
-            text: 'The website at https://eisoptric.com has no forms and does not ask you for personal data. The page language is part of the address. The website does not use advertising cookies or a separate analytics product.',
+            text: 'If you email us, we receive your email address, your name if you give it, and what you write. Under the classification published for the Personal Data Protection Act, this is identification data, category C001. Your message may contain other categories, depending on what you write.',
           },
           {
             type: 'p',
-            text: 'On the MCP console at https://console.eisoptric.com and the MCP backend at https://api.eisoptric.com, we process the account and the gateway records needed to run the service:',
-          },
-          {
-            type: 'ul',
-            items: [
-              'Identity and account data, including name, email address, organization name if you create an organization account, role, and sign-in credentials. When you sign up, we email a verification code to the address you gave.',
-              'What you configure: members, permissions, agents, tool sets, policies and their versions, and which MCP servers a person may connect.',
-              'Each tool call the gateway evaluates: the agent, the tool, the arguments, the policy version, the decision, the reviewer when there is one, and whether the call was executed.',
-              'Upstream credentials you store in the vault, sealed so the gateway can make a call you have allowed. The console does not return the secret itself.',
-            ],
+            text: 'Eisoptric Workbench runs on your computer. It has no Eisoptric account and no backend of ours, and it sends us no analytics or crash reports. We do not receive its agents, files, commands, chats, or model keys. It sends data to the model providers, MCP servers, and other services you choose to use with it, under their terms. When it starts, it may check GitHub for a newer version.',
           },
           {
             type: 'p',
-            text: 'Eisoptric Workbench runs on your computer. It has no Eisoptric account and no backend of ours, and it sends us no analytics or crash reports. We do not receive its agents, files, commands, chats, or model keys. It sends data to the model providers, MCP servers, and other services you choose to use with it, under their terms. When it starts, it may check GitHub for a newer version. If you connect it to our MCP backend, that backend processes those tool calls as described above.',
-          },
-          {
-            type: 'p',
-            text: 'If you host the MCP gateway yourself, the data in your copy stays with you and the providers you choose. We do not receive it, and this policy does not cover it. You are responsible for how your copy handles personal data. This policy still applies to any data your software sends to our MCP backend.',
+            text: 'If you host the MCP gateway yourself, the data in your copy stays with you and the providers you choose. We do not receive it, and this policy does not cover it. You are responsible for how your copy handles personal data, and for telling the people who use it.',
           },
           {
             type: 'p',
@@ -356,54 +327,34 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'We keep account data, console data, and MCP backend data while you use the Services. When the purpose ends, or you ask us to delete the data, we delete it or stop using it. We may keep what we still need to finish a request you already made, to resolve a dispute, or to comply with law (Article 11, paragraph 3).',
+            text: 'We keep correspondence for as long as we need it to answer you and follow up. When the purpose ends, or you ask us to delete the data, we delete it or stop using it. We may keep what we still need to finish a request you already made, to resolve a dispute, or to comply with law (Article 11, paragraph 3).',
           },
           {
             type: 'p',
-            text: 'The console and the MCP backend are hosted on Google Cloud in Taiwan (asia-east1). The website is hosted by Cloudflare, and traffic to the console and the MCP backend passes through Cloudflare. Sign-up verification codes and account emails are sent through Resend. Eisoptric Workbench downloads and donations are handled by GitHub. A tool call is sent to an upstream MCP server only when your own configuration allows it. People in your organization see what their roles allow.',
+            text: 'We use the data in Taiwan. The website is hosted by Cloudflare. Eisoptric Workbench downloads, source code, and donations are handled by GitHub. Our email provider carries the messages you send us.',
           },
           {
             type: 'p',
-            text: 'If a member asks the console to draft or optimize a policy with AI, the MCP backend sends Anthropic what the draft needs: the member’s instructions, the names, descriptions, and parameter summaries of the tools, the names of their servers, and, when optimizing, the existing rules. It does not send tool-call arguments, upstream responses, or credentials. Nothing is sent to Anthropic for this feature unless a member uses it.',
-          },
-          {
-            type: 'p',
-            text: 'We do not sell personal data. We do not use it for advertising. Cloudflare, Resend, GitHub, and Anthropic may process the data they handle outside Taiwan, because that is how those services deliver the website and network traffic, the email, the download or the donation, and the policy draft. If a competent authority restricts an international transfer under Article 21, we will comply with that restriction.',
+            text: 'We do not sell personal data. We do not use it for advertising. These providers may process the data they handle outside Taiwan, because that is how their services work. If a competent authority restricts an international transfer under Article 21, we will comply with that restriction.',
           },
         ],
       },
       {
-        heading: 'Google user data',
+        heading: 'The MCP gateway we used to host',
         blocks: [
           {
             type: 'p',
-            text: 'You can connect Google services to the MCP backend: Gmail, Google Calendar, Google Drive, Google Docs, Google Sheets, Google Slides, Cloud Run, Cloud SQL, and Memorystore for Redis. You start each connection and approve it on Google’s own sign-in page. Eisoptric asks each service only for the access its tools need, and you can see that access on Google’s consent screen.',
+            text: 'We no longer offer a hosted MCP gateway. If you had an account on it, we may still hold data from it until we delete it: your account details, what you configured, records of tool calls, and the credentials you stored in its vault, including tokens for Google services you connected. This data is hosted on Google Cloud in Taiwan (asia-east1).',
           },
           {
             type: 'p',
-            text: 'Through that connection, Eisoptric receives an access token and a refresh token from Google, and the data a tool returns when an agent you connected calls it, such as a message, an event, a file, or a spreadsheet range. Eisoptric reads Google data only when such a call is made. Your organization’s policies and approvers decide whether a call runs.',
+            text: 'We use this data only to close the service down, to answer your requests, to protect security, or to comply with law. We do not sell it, use it for advertising, or use it to train AI or machine-learning models.',
           },
           {
             type: 'p',
-            text: 'Eisoptric uses Google user data only to carry out the tool calls you and your organization set up: it sends the request to Google and returns the result to the agent that asked. The tokens are sealed in the credential vault with ML-KEM-1024 and AES-256-GCM. The call’s arguments and Google’s response are recorded in your organization’s audit log, encrypted, so the people your organization lets review calls can see what ran. They are kept while your organization uses the Services, and deleted when you ask us to delete them or when the account is deleted.',
+            text: 'Any use or transfer of information received from Google APIs adheres to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements. You can revoke the access you gave at any time at https://myaccount.google.com/permissions.',
           },
-          {
-            type: 'ul',
-            items: [
-              'We do not sell Google user data, and we do not transfer it to anyone except to provide the tool call you asked for, for security reasons, or to comply with law.',
-              'We do not use Google user data for advertising, including personalized, retargeted, or interest-based advertising.',
-              'We do not use Google user data to develop, improve, or train generalized or non-personalized AI or machine-learning models.',
-              'We do not let anyone at Eisoptric read Google user data, except with your permission for a specific item, when it is needed for security, such as investigating abuse, or to comply with law.',
-            ],
-          },
-          {
-            type: 'p',
-            text: 'Eisoptric’s use and transfer of information received from Google APIs to any other app will adhere to the Google API Services User Data Policy (https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.',
-          },
-          {
-            type: 'p',
-            text: 'Removing a Google connection in the console deletes the tokens Eisoptric holds for it. You can also revoke Eisoptric’s access at any time at https://myaccount.google.com/permissions. To delete the audit records of past calls, email hello@eisoptric.com.',
-          },
+          { type: 'p', text: 'To have your data deleted now, email hello@eisoptric.com.' },
         ],
       },
       {
@@ -411,7 +362,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You choose what to provide. You can browse the website without providing anything. If you do not provide account information, you cannot use the console or the MCP backend that we host. You can use Eisoptric Workbench, or host the MCP gateway yourself, without giving us account information.',
+            text: 'You choose what to provide. You can use the website and Eisoptric Workbench, and host the MCP gateway yourself, without giving us any information. If you do not give us a way to reach you, we cannot answer you.',
           },
         ],
       },
@@ -429,7 +380,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'Article 27 requires appropriate security measures to prevent personal data from being stolen, altered, damaged, lost, or disclosed. Upstream credentials in the MCP backend are sealed with ML-KEM-1024 and AES-256-GCM. No method of storage or transmission is perfectly secure.',
+            text: 'Article 27 requires appropriate security measures to prevent personal data from being stolen, altered, damaged, lost, or disclosed. We limit who can reach the data we hold and keep only what we need. No method of storage or transmission is perfectly secure.',
           },
         ],
       },
@@ -447,7 +398,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'We may update this policy by posting a new version on this page and changing the date above. If you have an account and a change materially affects how we use personal data, we will notify you by email or in the console before it takes effect. If you continue to use the Services after that date, you accept the update. If you do not, stop using the Services and you may ask us to delete your personal data.',
+            text: 'We may update this policy by posting a new version on this page and changing the date above. If you continue to use the Services after that date, you accept the update. If you do not, stop using the Services and you may ask us to delete your personal data.',
           },
         ],
       },
