@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import Breadcrumb from '../components/Breadcrumb.vue'
-import { CONSOLE_URL } from '../config'
+import { MCP_GITHUB_URL } from '../config'
 import { useI18n } from '../i18n'
 import { splitStatusBadges } from '../status-badges'
 import { trustPaper } from '../trust-paper'
@@ -28,7 +28,7 @@ function openPaper(event: MouseEvent) {
         <p class="lede">{{ t.trustPage.lede }}</p>
         <div class="actions">
           <a class="btn btn-primary btn-lg" href="#whitepaper" @click="openPaper">{{ t.trustPage.paperLink }}</a>
-          <a class="btn btn-outline btn-lg" :href="CONSOLE_URL">{{ t.nav.start }}</a>
+          <a class="btn btn-outline btn-lg" :href="MCP_GITHUB_URL">{{ t.mcpPage.primary }}</a>
         </div>
       </div>
       <div class="hero-aside">
@@ -187,7 +187,7 @@ function openPaper(event: MouseEvent) {
       <h2>{{ t.trustPage.ctaTitle }}</h2>
       <p class="lede">{{ t.trustPage.ctaBody }}</p>
       <div class="actions">
-        <a class="btn btn-primary btn-lg" :href="CONSOLE_URL">{{ t.nav.start }}</a>
+        <a class="btn btn-primary btn-lg" :href="MCP_GITHUB_URL">{{ t.mcpPage.primary }}</a>
       </div>
     </div>
   </section>

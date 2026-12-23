@@ -1,4 +1,13 @@
-import { CONSOLE_URL, CONTACT_ADDRESS, DONATE_URL, GITHUB_URL, ORG_GITHUB_URL, RELEASES_URL, SITE_URL } from './config'
+import {
+  CONSOLE_URL,
+  CONTACT_ADDRESS,
+  DONATE_URL,
+  GITHUB_URL,
+  MCP_GITHUB_URL,
+  ORG_GITHUB_URL,
+  RELEASES_URL,
+  SITE_URL,
+} from './config'
 import type { Locale } from './i18n'
 import { PAGE_NAMES, pageLanguages, pageMeta, type PageName } from './page-table'
 import { canonicalUrl, markdownUrl } from './seo'
@@ -17,11 +26,12 @@ const FACTS = [
   'Research status: research notes are in progress; none are published yet.',
   'Models: the Shoggoth series is in preparation; no model has been trained or released yet.',
   `Eisoptric MCP console: ${CONSOLE_URL}`,
+  `Eisoptric MCP source, for hosting your own: ${MCP_GITHUB_URL}`,
   `Eisoptric Workbench source: ${GITHUB_URL}`,
   `Eisoptric Workbench releases: ${RELEASES_URL}`,
   `Sponsorship: ${DONATE_URL}`,
   'Price: both tools are free, with every feature on every account. There are no paid plans.',
-  'License: Eisoptric Workbench is licensed under the Apache License 2.0.',
+  'License: Eisoptric Workbench and Eisoptric MCP are licensed under the Apache License 2.0.',
   'Operator: Rick Weng, an individual in Taiwan, who operates the website, the hosted gateway and Eisoptric Workbench distribution.',
 ]
 

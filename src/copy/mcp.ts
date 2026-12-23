@@ -144,7 +144,7 @@ export const mcpPage = {
     ],
     ctaTitle: 'Put Eisoptric in front of your first MCP server today.',
     ctaBody:
-      'Create a free account, connect a server, and write one rule. The first approval request shows you the whole path.',
+      'Host your own gateway, connect a server, and write one rule. The first approval request shows you the whole path.',
   },
   zh: {
     title: 'Eisoptric MCP — AI 代理的 MCP 閘道',
@@ -253,7 +253,7 @@ export const mcpPage = {
       ],
     ],
     ctaTitle: '將 Eisoptric 部署在第一台 MCP 伺服器之前。',
-    ctaBody: '建立免費帳號、連接一台伺服器、撰寫一條規則。第一筆核准請求即可呈現完整的請求路徑。',
+    ctaBody: '架設你自己的閘道、連接一台伺服器、撰寫一條規則。第一筆核准請求即可呈現完整的請求路徑。',
   },
 } as const
 

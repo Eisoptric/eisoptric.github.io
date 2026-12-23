@@ -6,7 +6,7 @@ export const zh = {
     description: '使用 Eisoptric 時所同意之契約。本服務由 Rick Weng 提供，其智慧財產亦歸 Rick Weng 所有。',
     crumb: '服務條款',
     heading: '服務條款',
-    updated: '更新日期：2026 年 11 月 21 日',
+    updated: '更新日期：2026 年 12 月 24 日',
     relatedPath: '/privacy',
     relatedLabel: '隱私權政策',
     sections: [
@@ -19,7 +19,7 @@ export const zh = {
           },
           {
             type: 'p',
-            text: '使用本服務，包括瀏覽網站、建立或使用帳號、登入主控台、連線至 MCP 後端，以及使用會連線至我們伺服器的 Eisoptric Workbench。',
+            text: '使用本服務，包括瀏覽網站、建立或使用帳號、登入主控台、以任何用戶端連線至 MCP 後端，以及使用 Eisoptric Workbench。',
           },
           {
             type: 'p',
@@ -54,8 +54,15 @@ export const zh = {
               'MCP 主控台 https://console.eisoptric.com。',
               'MCP 後端伺服器 https://api.eisoptric.com，提供閘道、帳號、政策、核准與稽核功能。',
               'Eisoptric Workbench，供 macOS 與 Windows 使用的桌面應用程式。',
-              'Eisoptric Workbench 後端伺服器，與 MCP 後端分別運作，供 Eisoptric Workbench 登入、同步及執行代理（agent）。',
             ],
+          },
+          {
+            type: 'p',
+            text: 'Eisoptric Workbench 於你的電腦上運行，不使用 Eisoptric 帳號，亦無由我們營運之伺服器。',
+          },
+          {
+            type: 'p',
+            text: '你亦得以公開之原始碼自行架設 MCP 閘道。你自行架設之閘道不屬於本服務：由你營運，並由你對該閘道及其中之資料負責；你對程式碼之使用，適用其原始碼授權。你所運行之軟體若連線至我們的 MCP 後端，該部分之使用仍適用本條款。',
           },
           {
             type: 'p',
@@ -129,11 +136,11 @@ export const zh = {
           },
           {
             type: 'p',
-            text: 'Eisoptric Workbench 的原始碼以 Apache License 2.0 版授權提供，Eisoptric SDK 的原始碼以 MIT 授權提供。MCP 後端與主控台的原始碼，於我們提供時，以 Functional Source License 1.1 版、Apache 2.0 為未來授權（FSL-1.1-ALv2）提供。依該授權，你得為任何目的閱讀、稽核、修改及執行該程式碼，但不得將其用於與本服務競爭之商業產品或服務。每一版本自我們發布之日起滿兩年後，另得依 Apache License 2.0 使用。上述程式碼之著作權人均為 Rick Weng。',
+            text: 'Eisoptric Workbench、Eisoptric Workbench SDK、MCP 後端與主控台之原始碼，均以 Apache License 2.0 版授權提供。MCP 後端與主控台於改用該授權前所發布之版本，仍適用其發布時之授權，即 Functional Source License 1.1 版、Apache 2.0 為未來授權（FSL-1.1-ALv2）。各程式碼之授權條件，以其儲存庫中之 LICENSE 與 NOTICE 檔案為準。',
           },
           {
             type: 'p',
-            text: '上述授權規範你對原始碼之權利，並不取代本條款對我們所營運之本服務之規範。你使用我們代管之主控台、MCP 後端，或會連線至我們伺服器之 Eisoptric Workbench 時，仍應遵守本條款。',
+            text: '上述授權規範你對原始碼之權利，並不取代本條款對我們所營運之本服務之規範。你使用我們代管之主控台或 MCP 後端時，仍應遵守本條款。',
           },
           {
             type: 'p',
@@ -216,7 +223,7 @@ export const zh = {
           },
           {
             type: 'p',
-            text: '終止存取不撤回你已依 Apache License 2.0、MIT 授權或 FSL-1.1-ALv2 授權取得之 Eisoptric 原始碼權利。依其性質應存續之條款，包括客戶資料、智慧財產、保密、免責、責任與補償，於契約終止後仍然有效。你請求刪除個人資料時之處理方式，詳見隱私權政策。',
+            text: '終止存取不撤回你已取得之 Eisoptric 原始碼授權，無論其為 Apache License 2.0，或較早版本發布時所適用之授權。依其性質應存續之條款，包括客戶資料、智慧財產、保密、免責、責任與補償，於契約終止後仍然有效。你請求刪除個人資料時之處理方式，詳見隱私權政策。',
           },
         ],
       },
@@ -262,11 +269,10 @@ export const zh = {
   },
   privacy: {
     title: '隱私權政策 — Eisoptric',
-    description:
-      '說明你使用 Eisoptric 網站、主控台、MCP 後端、Eisoptric Workbench 及 Eisoptric Workbench 後端時，Rick Weng 處理個人資料之方式。',
+    description: '說明你使用 Eisoptric 網站、主控台、MCP 後端及 Eisoptric Workbench 時，Rick Weng 處理個人資料之方式。',
     crumb: '隱私權政策',
     heading: '隱私權政策',
-    updated: '更新日期：2026 年 11 月 21 日',
+    updated: '更新日期：2026 年 12 月 24 日',
     relatedPath: '/terms',
     relatedLabel: '服務條款',
     sections: [
@@ -310,16 +316,19 @@ export const zh = {
           {
             type: 'ul',
             items: [
-              '身分與帳號資料，包括姓名、電子郵件、組織名稱（若你建立組織帳號）、角色與登入憑證。註冊時，我們會將驗證碼寄至你填寫之電子郵件地址。自 Eisoptric Workbench 登入時，使用同一組帳號。',
+              '身分與帳號資料，包括姓名、電子郵件、組織名稱（若你建立組織帳號）、角色與登入憑證。註冊時，我們會將驗證碼寄至你填寫之電子郵件地址。',
               '你所設定之內容：成員、權限、代理、工具集、政策及其版本，以及各成員得連接之 MCP 伺服器。',
               '閘道評估之每一筆工具呼叫：代理、工具、參數、政策版本、判定結果、審核人員（若有），以及是否已執行。',
               '你存放於金庫中之上游憑證。憑證經封存，以供閘道執行你所允許之呼叫；主控台不回傳密鑰本身。',
-              '你若使用成本追蹤功能，另包括歸屬於各呼叫之成本紀錄。',
             ],
           },
           {
             type: 'p',
-            text: 'Eisoptric Workbench 於你的電腦上運行。在其連線至我們的伺服器之前，代理、檔案、指令、對話與模型金鑰皆保留於該電腦，我們不會取得。你登入並使用 Eisoptric Workbench 後端時，該後端與 MCP 後端分別運作，並處理其所同步與執行之應用程式資料：代理、對話、任務、排程喚醒、記憶，以及你於應用程式中掛載之 MCP 伺服器。',
+            text: 'Eisoptric Workbench 於你的電腦上運行，不使用 Eisoptric 帳號，亦無由我們營運之後端，且不向我們傳送使用分析或當機報告。其中之代理、檔案、指令、對話與模型金鑰，我們均不會取得。該應用程式會將資料傳送至你選擇搭配使用之模型供應者、MCP 伺服器及其他服務，並適用各該服務之條款；啟動時，可能向 GitHub 查詢有無新版本。你若將其連線至我們的 MCP 後端，該後端依前述方式處理相關工具呼叫。',
+          },
+          {
+            type: 'p',
+            text: '你若自行架設 MCP 閘道，其中之資料由你及你所選擇之供應商保存，我們不會取得，亦不適用本政策；你應對自行架設之閘道如何處理個人資料負責。你的軟體若將資料傳送至我們的 MCP 後端，該部分資料仍適用本政策。',
           },
           {
             type: 'p',
@@ -345,15 +354,19 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '帳號、主控台、MCP 後端與 Eisoptric Workbench 後端之資料，於你使用本服務期間保存。特定目的消失或你請求刪除時，我們將予以刪除或停止利用；但為完成你已提出之請求、解決爭議或遵守法律所必要之部分，得依第11條第3項但書繼續保存。',
+            text: '帳號、主控台與 MCP 後端之資料，於你使用本服務期間保存。特定目的消失或你請求刪除時，我們將予以刪除或停止利用；但為完成你已提出之請求、解決爭議或遵守法律所必要之部分，得依第11條第3項但書繼續保存。',
           },
           {
             type: 'p',
-            text: '主控台、MCP 後端與 Eisoptric Workbench 後端，由 Google Cloud 於台灣區域（asia-east1）代管；網站由 Cloudflare 代管；註冊驗證碼與帳號通知信透過 Resend 寄送；Eisoptric Workbench 之下載與贊助由 GitHub 處理。工具呼叫僅於你的設定允許時，始送至上游 MCP 伺服器。組織內之成員，依其角色檢視相應內容。',
+            text: '主控台與 MCP 後端，由 Google Cloud 於台灣區域（asia-east1）代管；網站由 Cloudflare 代管，主控台與 MCP 後端之流量亦經由 Cloudflare 傳輸；註冊驗證碼與帳號通知信透過 Resend 寄送；Eisoptric Workbench 之下載與贊助由 GitHub 處理。工具呼叫僅於你的設定允許時，始送至上游 MCP 伺服器。組織內之成員，依其角色檢視相應內容。',
           },
           {
             type: 'p',
-            text: '我們不出售個人資料，亦不將其用於廣告。Cloudflare、Resend 與 GitHub 為提供網站、寄送郵件、提供下載或處理贊助，可能於台灣以外處理其經手之資料。主管機關依第21條限制特定國際傳輸時，我們將遵守該限制。',
+            text: '成員若於主控台使用 AI 草擬或最佳化政策，MCP 後端會將草擬所需之內容傳送至 Anthropic：成員輸入之指示、工具之名稱、描述與參數摘要、其所屬伺服器之名稱，以及最佳化時之現有規則。工具呼叫之參數、上游回應與憑證，均不傳送。成員未使用此功能時，不會因此向 Anthropic 傳送任何資料。',
+          },
+          {
+            type: 'p',
+            text: '我們不出售個人資料，亦不將其用於廣告。Cloudflare、Resend、GitHub 與 Anthropic 為提供網站與網路傳輸、寄送郵件、提供下載、處理贊助或草擬政策，可能於台灣以外處理其經手之資料。主管機關依第21條限制特定國際傳輸時，我們將遵守該限制。',
           },
         ],
       },
@@ -396,7 +409,7 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '你得自由選擇是否提供。瀏覽網站無須提供任何資料。你若不提供帳號資料，將無法使用主控台、MCP 後端，以及 Eisoptric Workbench 中需要登入之功能；Eisoptric Workbench 中不連線至我們伺服器之功能，仍可於你的電腦上使用。',
+            text: '你得自由選擇是否提供。瀏覽網站無須提供任何資料。你若不提供帳號資料，將無法使用我們代管之主控台與 MCP 後端；但你無須向我們提供帳號資料，即可使用 Eisoptric Workbench，或自行架設 MCP 閘道。',
           },
         ],
       },
