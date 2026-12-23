@@ -41,7 +41,7 @@
 | `/terms` | `/zh/terms` | `LegalPage.vue` | 服務條款 |
 | `/privacy` | `/zh/privacy` | `LegalPage.vue` | 隱私權政策 |
 
-App 頁連到 [`src/config.ts`](src/config.ts) 的 `RELEASES_URL`。Eisoptric Workbench 的版本都是 pre-release，檔名也含版本號，所以固定的 `/releases/latest` 網址指不到它們。「開始使用」按鈕連到 `console.eisoptric.com` 的主控台。
+App 頁連到 [`src/config.ts`](src/config.ts) 的 `RELEASES_URL`。Eisoptric Workbench 的版本都是 pre-release，檔名也含版本號，所以固定的 `/releases/latest` 網址指不到它們。信任與安全頁的「開始使用」按鈕連到 `console.eisoptric.com` 的主控台。
 
 其他任何路徑都是 404。建置時會把 [`NotFoundPage.vue`](src/pages/NotFoundPage.vue) 預先渲染成 `dist/404.html` 與 `dist/zh/404.html`。Cloudflare 會以狀態碼 404 提供最近的 `404.html`，所以 `/zh/任何路徑` 會拿到中文頁。網站沒有 `/* /index.html 200` 這條後備規則，因為它會讓每個不存在的路徑都回 200 和首頁。404 頁設有 `noindex`、沒有 canonical 網址，也不在 sitemap 與 `llms.txt` 裡。在瀏覽器裡，路由器的萬用路由會顯示同一個頁面。
 
