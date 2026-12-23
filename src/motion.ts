@@ -62,7 +62,10 @@ function scan() {
     if (el.closest('.h-hero, .page-hero, .hero')) continue
     seen.add(el)
     if (el.classList.contains('is-in')) continue
-    if (el.getBoundingClientRect().top < fold) {
+    const rect = el.getBoundingClientRect()
+    // A block taller than the screen, such as the whitepaper, may never have enough of itself in view to
+    // pass the observer's threshold, so it is never hidden.
+    if (rect.top < fold || rect.height > fold) {
       // A language switch can reuse a block that was previously below the fold.
       if (el.classList.contains('reveal')) el.classList.add('is-in')
       continue
