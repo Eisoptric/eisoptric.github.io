@@ -4,7 +4,7 @@ export const en = {
   terms: {
     title: 'Terms of Service — Eisoptric',
     description:
-      'The agreement you accept by using Eisoptric. The services are provided by Rick Weng, who also owns the intellectual property.',
+      'The agreement you accept by using the Eisoptric website, provided by Rick Weng. Our open-source software is governed by its own licenses.',
     crumb: 'Terms of Service',
     heading: 'Terms of Service',
     updated: 'Updated 24 December 2026',
@@ -17,10 +17,6 @@ export const en = {
           {
             type: 'p',
             text: 'These Terms of Service are a contract between you and Rick Weng. By accessing or using the Services, you agree to these terms and the Privacy Policy. If you do not agree, do not use the Services.',
-          },
-          {
-            type: 'p',
-            text: 'Using the Services includes visiting the website and using Eisoptric Workbench.',
           },
           {
             type: 'p',
@@ -37,38 +33,34 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'Rick Weng owns the Eisoptric name, software, website, and the other intellectual property in the Services, and operates, maintains, and develops the Services. Your contract is with Rick Weng.',
+            text: 'Rick Weng operates and maintains the Services. Your contract is with Rick Weng.',
           },
         ],
       },
       {
         heading: 'The Services',
         blocks: [
-          { type: 'p', text: 'The Services are:' },
-          {
-            type: 'ul',
-            items: [
-              'The website at https://eisoptric.com.',
-              'Eisoptric Workbench, the desktop application for macOS and Windows, as we distribute it.',
-            ],
-          },
           {
             type: 'p',
-            text: 'Eisoptric Workbench runs on your computer. It has no Eisoptric account and no server operated by us.',
+            text: 'In these terms, “the Services” means the website at https://eisoptric.com. It does not require an account.',
           },
-          {
-            type: 'p',
-            text: 'We also publish the source code of the MCP gateway, so that you can host it yourself. We do not offer a hosted gateway. A copy you host is not part of the Services: you operate it, you are responsible for it and for the data in it, and the source code license governs your use of the code. If other people use your copy, your own terms and privacy notice apply to them, not these.',
-          },
-          { type: 'p', text: 'We may improve, change, or discontinue a part of the Services.' },
+          { type: 'p', text: 'We may improve, change, or discontinue the website or a part of it.' },
         ],
       },
       {
-        heading: 'Accounts',
+        heading: 'Our open-source software',
         blocks: [
           {
             type: 'p',
-            text: 'The Services do not require an account. If you had an account on the MCP gateway we used to host, the Privacy Policy states how we handle the data that remains from it.',
+            text: 'Eisoptric Workbench, the Eisoptric Workbench SDK, and the MCP gateway (its backend and its consoles) are open-source software, not part of the Services. These terms do not apply to them. Your use of the software, whether you download it from us or build it yourself, is governed only by the license in its repository, including that license’s disclaimer of warranty and limitation of liability.',
+          },
+          {
+            type: 'p',
+            text: 'That license is the Apache License, Version 2.0. Versions of the gateway released before it moved to that license remain under the license they were released with, the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2). The LICENSE and NOTICE files in each repository state the terms for that code.',
+          },
+          {
+            type: 'p',
+            text: 'You run the software yourself. Eisoptric Workbench runs on your computer, and we do not offer a hosted MCP gateway. If other people use a gateway you host, your own terms and privacy notice apply to them, not these.',
           },
         ],
       },
@@ -84,10 +76,6 @@ export const en = {
       {
         heading: 'Your responsibilities',
         blocks: [
-          {
-            type: 'p',
-            text: 'You decide which agents, models, tools, policies, and MCP servers you use with our software. You are responsible for them, for the instructions you give, and for the data they handle. We do not promise that the software will stop every action you later decide should have been stopped.',
-          },
           { type: 'p', text: 'You will not:' },
           {
             type: 'ul',
@@ -100,15 +88,11 @@ export const en = {
         ],
       },
       {
-        heading: 'Your data',
+        heading: 'What you send us',
         blocks: [
           {
             type: 'p',
-            text: 'You keep your rights in your data. Data in Eisoptric Workbench stays on your computer, and data in a gateway you host stays with you, except for what you send to the providers you choose. We do not receive it.',
-          },
-          {
-            type: 'p',
-            text: 'If you send us something, such as an email or a bug report, you give us the right to use it to answer you and to operate and improve the Services. Do not send us data that you do not have the right to share.',
+            text: 'You keep your rights in what you send us, such as an email, a suggestion, or a bug report. You give us the right to use it to answer you and to operate and improve the Services and our software, without obligation to you. Do not send us data that you do not have the right to share. Code you contribute to a repository is covered by that repository’s own terms.',
           },
         ],
       },
@@ -117,32 +101,17 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'Rick Weng owns the intellectual property in the Services. Except for the source code licenses described below, these terms give you only a limited right to use the Services while you comply with them. You do not receive any ownership of the Services.',
-          },
-          {
-            type: 'p',
-            text: 'The source code of Eisoptric Workbench, the Eisoptric Workbench SDK, and the MCP gateway (its backend and its consoles) is offered under the Apache License, Version 2.0. Versions of the gateway released before they moved to that license remain under the license they were released with, the Functional Source License, Version 1.1, ALv2 Future License (FSL-1.1-ALv2). The LICENSE and NOTICE files in each repository state the terms for that code.',
-          },
-          {
-            type: 'p',
-            text: 'Those licenses govern your rights in the source code and in copies built from it. Nothing in these terms limits the rights they give you.',
-          },
-          {
-            type: 'p',
-            text: 'If you send us a suggestion, we may use it to operate and improve the Services without obligation to you.',
+            text: 'Rick Weng owns the Eisoptric name and the intellectual property in the Services. These terms give you only a limited right to use the Services while you comply with them. You do not receive any ownership of the Services. Nothing in these terms limits the rights an open-source license gives you in our software.',
           },
         ],
       },
       {
         heading: 'Fees',
         blocks: [
+          { type: 'p', text: 'The Services are free, and these terms do not require you to pay.' },
           {
             type: 'p',
-            text: 'The Services are free, and these terms do not require you to pay. If we later offer a paid plan, we will show the price, the billing period, and the cancellation terms before you are charged. You owe fees only for a plan you choose to buy.',
-          },
-          {
-            type: 'p',
-            text: 'You may support Eisoptric with a donation through GitHub Sponsors. A donation is voluntary. It does not buy a plan, a feature, support, or any other service, and it does not change these terms. GitHub processes donations under its own terms, and refunds follow GitHub’s rules.',
+            text: 'You may support Eisoptric with a donation through GitHub Sponsors. A donation is voluntary. It does not buy a feature, support, or any other service, and it does not change these terms. GitHub processes donations under its own terms, and refunds follow GitHub’s rules.',
           },
         ],
       },
@@ -169,11 +138,11 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'The Services are provided as available. To the extent the law allows, we disclaim warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Services will be uninterrupted or error-free, that a policy will block every call, or that an agent will behave as you expect.',
+            text: 'The Services are provided as available. To the extent the law allows, we disclaim warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not warrant that the Services will be uninterrupted or error-free, or that everything on the website is complete or current.',
           },
           {
             type: 'p',
-            text: 'Model providers and the MCP servers you connect are not part of the Services. Their terms apply between you and them.',
+            text: 'The website links to services run by others, such as GitHub. Their terms apply between you and them.',
           },
         ],
       },
@@ -186,7 +155,7 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'Except for liability the law does not allow us to limit, we are not liable for indirect, incidental, special, or consequential loss, including lost profits, lost data, or the acts of an agent or an upstream server. Our total liability arising out of the Services in a claim is limited to the fees you paid Rick Weng for the Services during the twelve months before the claim. If you paid nothing, that limit is zero.',
+            text: 'Except for liability the law does not allow us to limit, we are not liable for indirect, incidental, special, or consequential loss, including lost profits or lost data. Our total liability arising out of the Services in a claim is limited to the fees you paid Rick Weng for the Services during the twelve months before the claim. If you paid nothing, that limit is zero.',
           },
         ],
       },
@@ -195,7 +164,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You will indemnify Rick Weng against claims, losses, and reasonable expenses arising out of your data, your agents, the MCP servers you connect, or your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
+            text: 'You will indemnify Rick Weng against claims, losses, and reasonable expenses arising out of your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
           },
         ],
       },
@@ -204,11 +173,11 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You may stop using the Services at any time. We may suspend or end access if you breach these terms, if we must do so to protect the Services or another person, or if we discontinue the Services. When we can do so without increasing the risk, we will tell you the reason.',
+            text: 'You may stop using the Services at any time. We may block access to the website if you breach these terms, or if we must do so to protect the Services or another person.',
           },
           {
             type: 'p',
-            text: 'Ending access does not revoke a license you already have in Eisoptric’s source code, whether under the Apache License 2.0 or the license an earlier version was released with. Sections that by their nature should continue, including those on your data, intellectual property, confidentiality, disclaimers, liability, and indemnity, continue after the contract ends. The Privacy Policy states what happens to personal data when you ask for deletion.',
+            text: 'This does not affect your license to our open-source software. Sections that by their nature should continue, including those on what you send us, intellectual property, confidentiality, disclaimers, liability, and indemnity, continue after the contract ends. The Privacy Policy states what happens to personal data when you ask for deletion.',
           },
         ],
       },
@@ -267,7 +236,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'This policy tells you how personal data is collected, processed, and used when you use the Services. By using the Services, you agree to this policy together with the Terms of Service. It is the notice required by Article 8 of Taiwan’s Personal Data Protection Act when we collect personal data from you.',
+            text: 'This policy tells you how personal data is collected, processed, and used when you use the website, write to us, or use our software, and what happens to data from the MCP gateway we used to host. By using the website, you agree to this policy together with the Terms of Service. It is the notice required by Article 8 of Taiwan’s Personal Data Protection Act when we collect personal data from you.',
           },
         ],
       },
