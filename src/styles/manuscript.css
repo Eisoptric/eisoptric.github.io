@@ -609,16 +609,6 @@ html[lang='zh-Hant'] .shoggoth-hero h1 {
   background: var(--nocturne);
 }
 
-.band-dark .btn-primary {
-  background: var(--nocturne-lapis);
-  color: var(--nocturne);
-}
-
-.band-dark .btn-primary:hover {
-  background: var(--nocturne-ink);
-  color: var(--nocturne);
-}
-
 @media (max-width: 860px) {
   .shoggoth-teaser {
     gap: 24px;
