@@ -177,7 +177,7 @@ html[lang='zh-Hant'] .eyebrow {
   font-size: 19px;
 }
 
-/* Buttons: square-cornered, like a printed label. Lapis is the one primary action. */
+/* Buttons: square-cornered, like a printed label. The primary button is ink; its colours are set in lab.css. */
 
 .btn {
   font-family: var(--display);
@@ -193,15 +193,6 @@ html[lang='zh-Hant'] .eyebrow {
 
 .btn-lg {
   font-size: 18px;
-}
-
-.btn-primary {
-  background: var(--link);
-  color: var(--bg);
-}
-
-.btn-primary:hover {
-  background: var(--ink);
 }
 
 .btn-outline {

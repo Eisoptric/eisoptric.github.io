@@ -58,7 +58,7 @@ export const brandPage = {
       'Please use the files as they are: do not redraw, recolour, stretch, rotate or add effects to the mark.',
       'Leave clear space around it of at least a quarter of its width.',
       'Use the Vellum version on light backgrounds and the Nocturne version on dark ones. On a photograph or a busy background, use the icon, which carries its own background.',
-      'Below 64 pixels, use the glyph; for 16 and 32 pixels, the favicon.',
+      'Below 64 pixels, use the glyph where the mark stands alone; for 16 and 32 pixels, the favicon. Beside the name, as in the header of this site, the mark keeps its ring, drawn heavier.',
     ],
 
     filesTitle: 'Logo files.',
@@ -81,9 +81,9 @@ export const brandPage = {
     pigments: {
       vellum: ['Vellum', 'The page: a warm off-white, used instead of pure white.'],
       vellumDeep: ['Vellum deep', 'Panels and code.'],
-      ink: ['Ink', 'Text, and the left E of the mark.'],
+      ink: ['Ink', 'Text, buttons and the left E of the mark.'],
       inkMuted: ['Ink muted', 'Captions and secondary text.'],
-      lapis: ['Lapis', 'The brand colour: links, buttons and the reflected E.'],
+      lapis: ['Lapis', 'The brand colour: links in text, and the reflected E.'],
       vermilion: ['Vermilion', 'Accents: the lozenge in the mark and the section sign §.'],
       gilt: ['Gilt', 'The ring and mirror line of the mark, rules and ornaments.'],
       verdigris: ['Verdigris', 'The colour for “done” or “fixed”.'],
@@ -169,7 +169,7 @@ export const brandPage = {
       '請直接使用原始檔案：不要重繪、改色、拉伸、旋轉標誌，或加上任何效果。',
       '標誌四周請保留至少其寬度四分之一的淨空。',
       '淺色背景請使用 Vellum 版本，深色背景請使用 Nocturne 版本。置於照片或繁雜的背景上時，請使用自帶底色的 icon。',
-      '小於 64 像素時請使用字形標誌；16 與 32 像素請使用 favicon。',
+      '標誌單獨出現且小於 64 像素時，請使用字形標誌；16 與 32 像素請使用 favicon。與名稱並列時（如本站頁首），標誌保留圓環，並以較粗的線條繪製。',
     ],
 
     filesTitle: '標誌檔案。',
@@ -191,9 +191,9 @@ export const brandPage = {
     pigments: {
       vellum: ['Vellum', '頁面底色：帶暖意的米白，取代純白。'],
       vellumDeep: ['Vellum deep', '面板與程式碼區塊。'],
-      ink: ['Ink', '文字，以及標誌左側的 E。'],
+      ink: ['Ink', '文字、按鈕，以及標誌左側的 E。'],
       inkMuted: ['Ink muted', '圖說與次要文字。'],
-      lapis: ['Lapis', '品牌主色：連結、按鈕與倒影的 E。'],
+      lapis: ['Lapis', '品牌主色：內文連結，以及倒影的 E。'],
       vermilion: ['Vermilion', '點綴色：標誌中的菱形與章節記號 §。'],
       gilt: ['Gilt', '標誌的圓環與鏡線、分隔線與裝飾。'],
       verdigris: ['Verdigris', '代表「完成」或「已修正」的顏色。'],
