@@ -25,7 +25,7 @@ const { locale, t } = useI18n()
       </div>
       <div class="hero-aside">
         <PolicyCode />
-        <p class="code-caption">{{ t.features.caption }}</p>
+        <p class="code-caption figure-caption">{{ t.features.caption }}</p>
       </div>
     </div>
   </section>
