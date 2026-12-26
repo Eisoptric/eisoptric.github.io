@@ -88,4 +88,4 @@ More important still, **we should have the chance to say no before the data is g
 
 ---
 
-For the sources, methods and limits behind the figures we cite, [download the data workbook (Excel, in Traditional Chinese)](/media/why-ai-safety-and-interpretability/evidence.xlsx).
+For the sources, methods and limits behind the figures we cite, [download the data workbook (Excel)](/media/why-ai-safety-and-interpretability/evidence-en.xlsx).
