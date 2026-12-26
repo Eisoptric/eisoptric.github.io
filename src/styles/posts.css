@@ -122,6 +122,7 @@
 }
 
 .post-body img {
+  display: block;
   max-width: 100%;
   height: auto;
 }
@@ -144,6 +145,32 @@
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
+}
+
+.post-body thead th {
+  vertical-align: bottom;
+}
+
+/* The outer columns meet the edges of the text, and Markdown's right-aligned columns stay right-aligned. */
+.post-body :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.post-body :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.post-body :is(th, td)[align='right'] {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Chinese paragraphs fill the measure, except on a phone, where justifying spreads the characters apart. */
+@media (min-width: 481px) {
+  html[lang='zh-Hant'] .post-body > p {
+    text-align: justify;
+  }
 }
 
 @media (max-width: 480px) {
