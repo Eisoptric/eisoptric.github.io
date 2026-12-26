@@ -52,6 +52,20 @@ pre {
   font-family: var(--mono);
 }
 
+/* A figure caption, as the brand sets it: EB Garamond italic, 14/20. Chinese is never set in italic. */
+.figure-caption {
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 20px;
+  color: var(--ink-2);
+}
+
+html[lang='zh-Hant'] .figure-caption {
+  font-style: normal;
+  line-height: 1.85;
+}
+
 h1,
 h2,
 h3,
