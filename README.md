@@ -6,7 +6,7 @@
 
 **The source of [eisoptric.com](https://eisoptric.com).**
 
-Eisoptric is a small, independent AI research project founded by Rick Weng in Taiwan. The site holds the landing page, Research, About, the pages of the two tools it releases (Eisoptric Workbench and Eisoptric MCP), Trust (with the whitepaper), Support, Brand, Terms and Privacy, in English and 繁體中文, prerendered to static HTML.
+Eisoptric LLC is an independent AI research company founded by Rick Weng. The site holds the landing page, Research, About, the pages of the two tools it releases (Eisoptric Workbench and Eisoptric MCP), Trust (with the whitepaper), Support, Brand, Terms and Privacy, in English and 繁體中文, prerendered to static HTML.
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D.svg?logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF.svg?logo=vite&logoColor=white)
@@ -37,7 +37,7 @@ Every page exists twice: once at its English path and once under `/zh` in 繁體
 | `/app` | `/zh/app` | `AppPage.vue` | Eisoptric Workbench, the AI research workbench: a link to the GitHub repository, a link to its releases, features and requirements |
 | `/trust` | `/zh/trust` | `TrustPage.vue` | How keys, payloads and credentials are protected, FAQ, the system whitepaper (`#whitepaper`) and vulnerability disclosure (`#disclosure`) |
 | `/support` | `/zh/support` | `SupportPage.vue` | Why independent research needs support (`#why`), what support pays for (`#funds`), ways to help (`#ways`) and what support does not change (`#principles`), with links to GitHub Sponsors and email |
-| `/brand` | `/zh/brand` | `BrandPage.vue` | Brand and press resources for people outside the project, from the official kit: the names (`#names`), the mark and how to use it (`#mark`), logo files to download (`#files`), colour (`#colour`), typefaces (`#type`), and a description of Eisoptric others can quote with terms for using the name and mark (`#about`), with a download of the whole kit |
+| `/brand` | `/zh/brand` | `BrandPage.vue` | Brand and press resources for people outside the company, from the official kit: the names (`#names`), the mark and how to use it (`#mark`), logo files to download (`#files`), colour (`#colour`), typefaces (`#type`), and a description of Eisoptric others can quote with terms for using the name and mark (`#about`), with a download of the whole kit |
 | `/terms` | `/zh/terms` | `LegalPage.vue` | Terms of Service |
 | `/privacy` | `/zh/privacy` | `LegalPage.vue` | Privacy Policy |
 

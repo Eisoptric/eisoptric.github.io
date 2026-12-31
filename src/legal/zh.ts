@@ -3,10 +3,10 @@
 export const zh = {
   terms: {
     title: '服務條款 — Eisoptric',
-    description: '使用 Eisoptric 網站時所同意之契約，由 Rick Weng 提供。我們的開源軟體適用其各自之授權。',
+    description: '使用 Eisoptric 網站時所同意之契約，由 Eisoptric LLC 提供。我們的開源軟體適用其各自之授權。',
     crumb: '服務條款',
     heading: '服務條款',
-    updated: '更新日期：2026 年 12 月 24 日',
+    updated: '更新日期：2026 年 12 月 31 日',
     relatedPath: '/privacy',
     relatedLabel: '隱私權政策',
     sections: [
@@ -15,7 +15,7 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '本服務條款是你與 Rick Weng 之間的契約。你存取或使用本服務，即表示你已閱讀並同意本條款與隱私權政策。若你不同意，請勿使用本服務。',
+            text: '本服務條款是你與 Eisoptric LLC 之間的契約。你存取或使用本服務，即表示你已閱讀並同意本條款與隱私權政策。若你不同意，請勿使用本服務。',
           },
           {
             type: 'p',
@@ -28,11 +28,11 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '本服務由 Rick Weng 提供。Rick Weng 為位於台灣之自然人。本條款所稱「我們」，指 Rick Weng。',
+            text: 'Eisoptric LLC 為登記於美國懷俄明州之有限責任公司。本條款所稱「我們」，指 Eisoptric LLC。',
           },
           {
             type: 'p',
-            text: '本服務由 Rick Weng 營運與維護。你的契約相對人為 Rick Weng。',
+            text: '本服務由 Eisoptric LLC 提供及營運。你的契約相對人為 Eisoptric LLC。',
           },
         ],
       },
@@ -148,7 +148,7 @@ export const zh = {
           },
           {
             type: 'p',
-            text: '除法律不允許限制之責任外，我們對間接、附隨、特殊或衍生之損害不負責任，包括利潤損失與資料遺失。就本服務所生之單一請求，我們的合計責任上限，為你於該請求發生前十二個月內為本服務支付予 Rick Weng 之費用；你若未曾付費，上限為零。',
+            text: '除法律不允許限制之責任外，我們對間接、附隨、特殊或衍生之損害不負責任，包括利潤損失與資料遺失。就本服務所生之單一請求，我們的合計責任上限，為你於該請求發生前十二個月內為本服務支付予 Eisoptric LLC 之費用；你若未曾付費，上限為零。',
           },
         ],
       },
@@ -157,7 +157,7 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '因你違反本條款所生之請求、損失與合理費用，你應補償 Rick Weng。但該請求係因我們的故意或重大過失所致者，不在補償範圍內。',
+            text: '因你違反本條款所生之請求、損失與合理費用，你應補償 Eisoptric LLC。但該請求係因我們的故意或重大過失所致者，不在補償範圍內。',
           },
         ],
       },
@@ -197,7 +197,7 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: '本條款與隱私權政策，構成你與 Rick Weng 之間關於本服務之完整約定。任一條款無法執行時，其餘條款仍然有效。未經我們同意，你不得轉讓本契約；我們得將本契約轉讓予繼續提供本服務之承受人。未行使某項權利，不構成該權利之拋棄。',
+            text: '本條款與隱私權政策，構成你與 Eisoptric LLC 之間關於本服務之完整約定。任一條款無法執行時，其餘條款仍然有效。未經我們同意，你不得轉讓本契約；我們得將本契約轉讓予繼續提供本服務之承受人。未行使某項權利，不構成該權利之拋棄。',
           },
           {
             type: 'p',
@@ -208,7 +208,7 @@ export const zh = {
       {
         heading: '聯絡',
         blocks: [
-          { type: 'p', text: 'Rick Weng' },
+          { type: 'p', text: 'Eisoptric LLC' },
           { type: 'p', text: 'hello@eisoptric.com' },
         ],
       },
@@ -216,10 +216,10 @@ export const zh = {
   },
   privacy: {
     title: '隱私權政策 — Eisoptric',
-    description: '說明你使用 Eisoptric 網站與 Eisoptric Workbench 時，Rick Weng 處理個人資料之方式。',
+    description: '說明你使用 Eisoptric 網站與 Eisoptric Workbench 時，Eisoptric LLC 處理個人資料之方式。',
     crumb: '隱私權政策',
     heading: '隱私權政策',
-    updated: '更新日期：2026 年 12 月 24 日',
+    updated: '更新日期：2026 年 12 月 31 日',
     relatedPath: '/terms',
     relatedLabel: '服務條款',
     sections: [
@@ -237,11 +237,11 @@ export const zh = {
         blocks: [
           {
             type: 'p',
-            text: 'Rick Weng 為位於台灣之自然人，決定為提供本服務而利用個人資料之目的與方式。聯絡方式：hello@eisoptric.com。',
+            text: 'Eisoptric LLC 為登記於美國懷俄明州之有限責任公司，決定為提供本服務而利用個人資料之目的與方式。聯絡方式：hello@eisoptric.com。',
           },
           {
             type: 'p',
-            text: 'Rick Weng 擁有本服務之智慧財產，並營運、維護與開發本服務。',
+            text: '本服務由 Eisoptric LLC 營運，相關智慧財產權歸 Rick Weng 所有。',
           },
         ],
       },
@@ -348,7 +348,7 @@ export const zh = {
       {
         heading: '聯絡',
         blocks: [
-          { type: 'p', text: 'Rick Weng' },
+          { type: 'p', text: 'Eisoptric LLC' },
           { type: 'p', text: 'hello@eisoptric.com' },
         ],
       },

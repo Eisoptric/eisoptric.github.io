@@ -6,7 +6,7 @@
 
 **[eisoptric.com](https://eisoptric.com) 的原始碼。**
 
-首頁、Eisoptric MCP、Eisoptric Workbench、Trust（含白皮書）、支持我們、品牌識別、服務條款與隱私權政策，提供英文與繁體中文，並預先渲染成靜態 HTML。
+Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，登記於美國懷俄明州，研究工作在台灣進行。網站包含首頁、Eisoptric MCP、Eisoptric Workbench、Trust（含白皮書）、支持我們、品牌識別、服務條款與隱私權政策，提供英文與繁體中文，並預先渲染成靜態 HTML。
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D.svg?logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF.svg?logo=vite&logoColor=white)

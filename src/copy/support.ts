@@ -5,10 +5,10 @@ export const supportPage = {
   en: {
     title: 'Support Eisoptric — Independent research on how AI models learn',
     description:
-      'Eisoptric is an independent research project. Support pays for the compute to train Shoggoth, for releasing every checkpoint in the open, and for the research notes and instruments we publish.',
+      'Eisoptric LLC is an independent AI research company. Support pays for the compute to train Shoggoth, for releasing every checkpoint in the open, and for the research notes and instruments we publish.',
     eyebrow: 'Support',
     heading: 'Support the work.',
-    lede: 'Eisoptric is independent: it belongs to no company and no university. It is carried by the people who think this research should exist. If you are one of them, this is what your support makes possible.',
+    lede: 'We train small models from scratch so we can study how they learn. Your support helps us pay for computing time and share the results, including experiments that fail.',
     sponsor: 'Sponsor on GitHub',
     contact: 'Write to us',
     whyTitle: 'Why independent research needs support.',
@@ -60,10 +60,10 @@ export const supportPage = {
   zh: {
     title: '支持 Eisoptric — 研究 AI 模型如何學習的獨立研究',
     description:
-      'Eisoptric 是獨立研究計畫。各界的支持將用於訓練 Shoggoth 所需的算力、公開釋出每一個檢查點，以及我們發表的研究筆記與研究工具。',
+      'Eisoptric LLC 是一家獨立 AI 研究公司。各界的支持將用於訓練 Shoggoth 所需的算力、公開釋出每一個檢查點，以及我們發表的研究筆記與研究工具。',
     eyebrow: '支持研究',
     heading: '支持這項研究。',
-    lede: 'Eisoptric 是獨立的研究計畫，不隸屬於任何公司或大學，由認為這項研究應當存在的人們所支持。若你也是其中之一，以下說明你的支持將促成哪些工作。',
+    lede: '為了觀察模型如何學習，我們從頭訓練小型模型。你的支持能幫助我們負擔算力費用，並公開研究結果，包括未能驗證假說的實驗。',
     sponsor: '透過 GitHub 贊助',
     contact: '來信聯絡',
     whyTitle: '獨立研究為何需要支持。',

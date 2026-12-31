@@ -3,12 +3,12 @@
 
 export const aboutPage = {
   en: {
-    title: 'About Eisoptric — A small, independent AI research project',
+    title: 'About Eisoptric — Independent AI research',
     description:
-      'Eisoptric is a small AI research project run by Rick Weng. Who we are, what we work towards, why we build and release tools, and how to reach us.',
+      'Rick Weng founded Eisoptric LLC to study how AI models learn. Learn about our research in Taiwan, the tools we release and how to reach us.',
     eyebrow: 'About',
-    heading: 'An independent project to understand how models learn.',
-    lede: 'Eisoptric is an independent research project founded by Rick Weng in Taiwan. We want to understand how AI systems acquire what they know and what they compute when they use it, because that understanding is what makes more capable systems safe to build and to rely on.',
+    heading: 'An independent AI research company.',
+    lede: 'Rick Weng founded Eisoptric in Taiwan. We want to understand how AI systems acquire what they know and what they compute when they use it, because that understanding is what makes more capable systems safe to build and to rely on.',
     missionTitle: 'Why we exist.',
     mission: [
       'Models are becoming more capable faster than we are learning what happens inside them. Our mission is to close that gap: to begin with Shoggoth, small models we train and take apart ourselves, and to work towards what we call an understandable Yog-Sothoth, a system far more capable than today’s whose computation can still be read.',
@@ -25,7 +25,7 @@ export const aboutPage = {
         'Rick Weng',
         'Founder of Eisoptric, and for now its only researcher: the experiments, the models, the tools and this site.',
       ],
-      ['Independent', 'Based in Taiwan. Eisoptric is not part of a company or university.'],
+      ['Eisoptric LLC', 'Registered in Wyoming, United States. We conduct our research in Taiwan.'],
       [
         'Small on purpose',
         'A few questions, studied in depth. The tools the work needs are written in-house rather than waited for.',
@@ -54,15 +54,15 @@ export const aboutPage = {
       ['Security reports', 'security@eisoptric.com'],
     ],
     github: 'Eisoptric on GitHub',
-    donate: 'Support the project',
+    donate: 'Support our research',
   },
   zh: {
-    title: '關於 Eisoptric — 獨立 AI 研究計畫',
+    title: '關於 Eisoptric — 獨立 AI 研究',
     description:
-      'Eisoptric 是由 Rick Weng 主持的獨立 AI 研究計畫。本頁說明我們是誰、研究目的、為何開發並釋出工具，以及聯絡方式。',
+      'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司。了解我們在台灣的研究、公開釋出的工具與聯絡方式。',
     eyebrow: '關於',
-    heading: '致力於理解模型如何學習的獨立研究計畫。',
-    lede: 'Eisoptric 是 Rick Weng 於台灣創立的獨立研究計畫。我們希望理解 AI 系統如何習得其所具備的知識，以及運用這些知識時進行何種計算，因為唯有這樣的理解，才能使更強大的系統得以安全地建構與信賴。',
+    heading: '一家獨立的 AI 研究公司。',
+    lede: 'Rick Weng 在台灣創立了 Eisoptric。我們希望理解 AI 系統如何習得其所具備的知識，以及運用這些知識時進行何種計算，因為唯有這樣的理解，才能使更強大的系統得以安全地建構與信賴。',
     missionTitle: '研究使命。',
     mission: [
       '模型能力提升的速度，超過了我們理解其內部運作的速度。我們的使命是縮小這個差距：從 Shoggoth 開始，也就是我們親手訓練、深入剖析的小型模型，逐步邁向我們所稱「可被理解的 Yog-Sothoth（猶格索托斯）」，即能力遠超今日、內部計算仍可解讀的系統。',
@@ -76,7 +76,7 @@ export const aboutPage = {
     teamTitle: '主持者與組織。',
     team: [
       ['Rick Weng', 'Eisoptric 創立者，目前也是唯一的研究者，負責實驗、模型、工具與本網站。'],
-      ['獨立運作', '位於台灣。Eisoptric 不隸屬於任何公司或大學。'],
+      ['Eisoptric LLC', '公司登記於美國懷俄明州，研究工作在台灣進行。'],
       ['刻意保持精簡', '只選擇少數問題深入研究；研究所需的工具自行開發，而非等待他人提供。'],
       ['自行訓練的模型', '我們自行訓練小型模型，即 Shoggoth 系列，因為研究模型如何學習，必須看見訓練的每一步。'],
     ],

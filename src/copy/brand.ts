@@ -1,4 +1,4 @@
-// The Brand page: the Eisoptric identity and its files, for people outside the project (press, partners, anyone
+// The Brand page: the Eisoptric identity and its files, for people outside the company (press, partners, anyone
 // citing Eisoptric). It summarises the official brand kit (public/brand/eisoptric-brand-kit.zip); when the kit
 // changes, change this too. Each block holds the English and the 中文 copy side by side; a key that exists in
 // only one language fails the type check.
@@ -20,7 +20,7 @@ export const brandPage = {
       'Eisoptric comes from the Greek eisoptron, a mirror: eis, into, and opt-, to see. Looking into. The research looks inside language models to understand how they learn and what they compute.',
     namesHead: ['Name', 'What it refers to', 'How to write it'],
     names: [
-      ['Eisoptric', 'The research project as a whole.', 'Eisoptric, with a capital E. Not EISOPTRIC or eisoptric.'],
+      ['Eisoptric', 'The company’s public name. Its legal name is Eisoptric LLC.', 'Eisoptric, with a capital E. Not EISOPTRIC or eisoptric.'],
       [
         'Shoggoth',
         'Our series of small language models, trained from scratch and released with every checkpoint.',
@@ -104,11 +104,11 @@ export const brandPage = {
     about: [
       [
         'In one sentence',
-        'Eisoptric is an independent research project, founded by Rick Weng in Taiwan, that studies how language models learn and what they compute.',
+        'Eisoptric is an independent AI research company that studies how language models learn and what they compute.',
       ],
       [
         'In a paragraph',
-        'Eisoptric is an independent AI research project founded by Rick Weng in Taiwan. It studies how capabilities form while language models are trained, and what trained models compute inside, beginning with Shoggoth, a series of small models it trains from scratch and releases with every checkpoint. It has also released two tools from its own research: Eisoptric Workbench, an open-source research workbench, and Eisoptric MCP, a gateway that puts the tool calls of AI agents under policy, approval and audit.',
+        'Eisoptric LLC is an independent AI research company founded by Rick Weng. It studies how capabilities form while language models are trained, and what trained models compute inside, beginning with Shoggoth, a series of small models it trains from scratch and releases with every checkpoint. It has also released two tools from its own research: Eisoptric Workbench, an open-source research workbench, and Eisoptric MCP, a gateway that puts the tool calls of AI agents under policy, approval and audit.',
       ],
     ],
     usageTitle: 'Using the name and mark',
@@ -135,7 +135,7 @@ export const brandPage = {
       'Eisoptric 源自希臘文 eisoptron，意為鏡子：eis 是「向內」，opt- 是「看」，合起來即「向內看」。我們的研究向內觀察語言模型，以理解它們如何學習、進行何種計算。',
     namesHead: ['名稱', '所指為何', '書寫方式'],
     names: [
-      ['Eisoptric', '整個研究計畫。', '寫作 Eisoptric，首字母大寫；不寫作 EISOPTRIC 或 eisoptric。'],
+      ['Eisoptric', '公司品牌名稱，登記全名為 Eisoptric LLC。', '寫作 Eisoptric，首字母大寫；不寫作 EISOPTRIC 或 eisoptric。'],
       [
         'Shoggoth（修格斯）',
         '我們從頭訓練、並連同每個檢查點一併釋出的小型語言模型系列。',
@@ -212,10 +212,10 @@ export const brandPage = {
     aboutTitle: '介紹 Eisoptric。',
     aboutLede: '歡迎直接引用以下簡介，或依需要縮短。',
     about: [
-      ['一句話簡介', 'Eisoptric 是 Rick Weng 於台灣創立的獨立研究計畫，研究語言模型如何學習，以及其內部進行何種計算。'],
+      ['一句話簡介', 'Eisoptric 是一家獨立 AI 研究公司，研究語言模型如何學習，以及模型內部進行哪些計算。'],
       [
         '一段話簡介',
-        'Eisoptric 是由 Rick Weng 於台灣創立的獨立 AI 研究計畫，研究能力如何在語言模型的訓練過程中形成，以及訓練完成的模型內部進行何種計算。研究從 Shoggoth 開始，這是一系列從頭訓練、並連同每個檢查點一併釋出的小型模型。Eisoptric 也公開釋出兩項源自自身研究的工具：開源研究工作台 Eisoptric Workbench，以及為 AI 代理的工具呼叫加上政策、核准與稽核的閘道 Eisoptric MCP。',
+        'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在語言模型的訓練過程中形成，以及訓練完成的模型內部進行何種計算。研究從 Shoggoth 開始，這是一系列從頭訓練、並連同每個檢查點一併釋出的小型模型。Eisoptric 也公開釋出兩項源自自身研究的工具：開源研究工作台 Eisoptric Workbench，以及為 AI 代理的工具呼叫加上政策、核准與稽核的閘道 Eisoptric MCP。',
       ],
     ],
     usageTitle: '使用名稱與標誌',

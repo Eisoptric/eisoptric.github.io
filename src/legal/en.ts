@@ -4,10 +4,10 @@ export const en = {
   terms: {
     title: 'Terms of Service — Eisoptric',
     description:
-      'The agreement you accept by using the Eisoptric website, provided by Rick Weng. Our open-source software is governed by its own licenses.',
+      'The agreement you accept by using the Eisoptric website, provided by Eisoptric LLC. Our open-source software is governed by its own licenses.',
     crumb: 'Terms of Service',
     heading: 'Terms of Service',
-    updated: 'Updated 24 December 2026',
+    updated: 'Updated 31 December 2026',
     relatedPath: '/privacy',
     relatedLabel: 'Privacy Policy',
     sections: [
@@ -16,7 +16,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'These Terms of Service are a contract between you and Rick Weng. By accessing or using the Services, you agree to these terms and the Privacy Policy. If you do not agree, do not use the Services.',
+            text: 'These Terms of Service are a contract between you and Eisoptric LLC. By accessing or using the Services, you agree to these terms and the Privacy Policy. If you do not agree, do not use the Services.',
           },
           {
             type: 'p',
@@ -29,11 +29,11 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'The Services are provided by Rick Weng, an individual in Taiwan. In these terms, “we” and “us” mean Rick Weng.',
+            text: 'Eisoptric LLC is a limited liability company registered in Wyoming, United States. In these terms, “we” and “us” mean Eisoptric LLC.',
           },
           {
             type: 'p',
-            text: 'Rick Weng operates and maintains the Services. Your contract is with Rick Weng.',
+            text: 'Eisoptric LLC provides and operates the Services and is your contracting party.',
           },
         ],
       },
@@ -155,7 +155,7 @@ export const en = {
           },
           {
             type: 'p',
-            text: 'Except for liability the law does not allow us to limit, we are not liable for indirect, incidental, special, or consequential loss, including lost profits or lost data. Our total liability arising out of the Services in a claim is limited to the fees you paid Rick Weng for the Services during the twelve months before the claim. If you paid nothing, that limit is zero.',
+            text: 'Except for liability the law does not allow us to limit, we are not liable for indirect, incidental, special, or consequential loss, including lost profits or lost data. Our total liability arising out of the Services in a claim is limited to the fees you paid Eisoptric LLC for the Services during the twelve months before the claim. If you paid nothing, that limit is zero.',
           },
         ],
       },
@@ -164,7 +164,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'You will indemnify Rick Weng against claims, losses, and reasonable expenses arising out of your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
+            text: 'You will indemnify Eisoptric LLC against claims, losses, and reasonable expenses arising out of your breach of these terms. This indemnity does not apply to the extent the claim is caused by our willful misconduct or gross negligence.',
           },
         ],
       },
@@ -204,7 +204,7 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'These terms and the Privacy Policy are the entire agreement between you and Rick Weng about the Services. If a provision is held unenforceable, the rest remains in effect. You may not assign this contract without our consent. We may assign it to a successor that continues the Services. A failure to enforce a provision is not a waiver.',
+            text: 'These terms and the Privacy Policy are the entire agreement between you and Eisoptric LLC about the Services. If a provision is held unenforceable, the rest remains in effect. You may not assign this contract without our consent. We may assign it to a successor that continues the Services. A failure to enforce a provision is not a waiver.',
           },
           {
             type: 'p',
@@ -215,7 +215,7 @@ export const en = {
       {
         heading: 'Contact',
         blocks: [
-          { type: 'p', text: 'Rick Weng' },
+          { type: 'p', text: 'Eisoptric LLC' },
           { type: 'p', text: 'hello@eisoptric.com' },
         ],
       },
@@ -223,10 +223,10 @@ export const en = {
   },
   privacy: {
     title: 'Privacy Policy — Eisoptric',
-    description: 'How Rick Weng handles personal data when you use the Eisoptric website and Eisoptric Workbench.',
+    description: 'How Eisoptric LLC handles personal data when you use the Eisoptric website and Eisoptric Workbench.',
     crumb: 'Privacy Policy',
     heading: 'Privacy Policy',
-    updated: 'Updated 24 December 2026',
+    updated: 'Updated 31 December 2026',
     relatedPath: '/terms',
     relatedLabel: 'Terms of Service',
     sections: [
@@ -244,11 +244,11 @@ export const en = {
         blocks: [
           {
             type: 'p',
-            text: 'Rick Weng, an individual in Taiwan, decides the purposes and means of using personal data to provide the Services. Contact hello@eisoptric.com.',
+            text: 'Eisoptric LLC, a limited liability company registered in Wyoming, United States, decides how and why personal data is used to provide the Services. Contact hello@eisoptric.com.',
           },
           {
             type: 'p',
-            text: 'Rick Weng owns the intellectual property and operates, maintains, and develops the Services.',
+            text: 'Eisoptric LLC operates the Services. Rick Weng owns the intellectual property in the Services.',
           },
         ],
       },
@@ -355,7 +355,7 @@ export const en = {
       {
         heading: 'Contact',
         blocks: [
-          { type: 'p', text: 'Rick Weng' },
+          { type: 'p', text: 'Eisoptric LLC' },
           { type: 'p', text: 'hello@eisoptric.com' },
         ],
       },

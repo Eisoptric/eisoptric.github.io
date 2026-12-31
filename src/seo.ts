@@ -162,7 +162,8 @@ export function jsonLd(page: PageName, lang: Locale) {
 
   const graph: Record<string, unknown>[] = [
     {
-      '@type': ['Organization', 'ResearchProject'],
+      '@type': 'Organization',
+      legalName: 'Eisoptric LLC',
       '@id': ORG_ID,
       name: 'Eisoptric',
       alternateName: 'Eisoptric Research',
