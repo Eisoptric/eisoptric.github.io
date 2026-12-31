@@ -20,7 +20,11 @@ export const brandPage = {
       'Eisoptric comes from the Greek eisoptron, a mirror: eis, into, and opt-, to see. Looking into. The research looks inside language models to understand how they learn and what they compute.',
     namesHead: ['Name', 'What it refers to', 'How to write it'],
     names: [
-      ['Eisoptric', 'The company’s public name. Its legal name is Eisoptric LLC.', 'Eisoptric, with a capital E. Not EISOPTRIC or eisoptric.'],
+      [
+        'Eisoptric',
+        'The company’s public name. Its legal name is Eisoptric LLC.',
+        'Eisoptric, with a capital E. Not EISOPTRIC or eisoptric.',
+      ],
       [
         'Shoggoth',
         'Our series of small language models, trained from scratch and released with every checkpoint.',
@@ -135,7 +139,11 @@ export const brandPage = {
       'Eisoptric 源自希臘文 eisoptron，意為鏡子：eis 是「向內」，opt- 是「看」，合起來即「向內看」。我們的研究向內觀察語言模型，以理解它們如何學習、進行何種計算。',
     namesHead: ['名稱', '所指為何', '書寫方式'],
     names: [
-      ['Eisoptric', '公司品牌名稱，登記全名為 Eisoptric LLC。', '寫作 Eisoptric，首字母大寫；不寫作 EISOPTRIC 或 eisoptric。'],
+      [
+        'Eisoptric',
+        '公司品牌名稱，登記全名為 Eisoptric LLC。',
+        '寫作 Eisoptric，首字母大寫；不寫作 EISOPTRIC 或 eisoptric。',
+      ],
       [
         'Shoggoth（修格斯）',
         '我們從頭訓練、並連同每個檢查點一併釋出的小型語言模型系列。',
