@@ -129,11 +129,10 @@ const researchItems = computed(() => [
   },
 ])
 const researchCurrent = computed(() => researchItems.value.some((item) => isUnder(route.path, item.to)))
-// What the project releases: its models and its two tools, each with one line on what it is.
+// What the project releases: its models and Workbench, each with one line on what it is.
 const releases = computed(() => [
   { label: t.value.nav.shoggoth, note: t.value.nav.releasesNotes.shoggoth, to: localePath('/shoggoth', locale.value) },
   { label: t.value.nav.app, note: t.value.nav.releasesNotes.app, to: localePath('/app', locale.value) },
-  { label: t.value.nav.mcp, note: t.value.nav.releasesNotes.mcp, to: localePath('/mcp', locale.value) },
 ])
 const releasesCurrent = computed(() => releases.value.some((item) => item.to === route.path))
 const aboutLink = computed(() => ({ label: t.value.nav.about, to: localePath('/about', locale.value) }))

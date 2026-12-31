@@ -6,7 +6,7 @@
 
 **[eisoptric.com](https://eisoptric.com) 的原始碼。**
 
-Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，登記於美國懷俄明州，研究工作在台灣進行。網站包含首頁、Eisoptric MCP、Eisoptric Workbench、Trust（含白皮書）、支持我們、品牌識別、服務條款與隱私權政策，提供英文與繁體中文，並預先渲染成靜態 HTML。
+Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，登記於美國懷俄明州，研究工作在台灣進行。網站包含首頁、Workbench、文章（含 MCP 閘道與白皮書）、支持我們、品牌識別、服務條款與隱私權政策，提供英文與繁體中文，並預先渲染成靜態 HTML。
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D.svg?logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF.svg?logo=vite&logoColor=white)
@@ -33,15 +33,16 @@ Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，登記於美國
 | `/posts/<slug>` | `/zh/posts/<slug>` | `PostPage.vue` | 單篇文章，由 `src/posts/` 裡的 Markdown 渲染。文章只存在於它寫成的語言 |
 | `/shoggoth` | `/zh/shoggoth` | `ShoggothPage.vue` | Eisoptric 自己的小型模型 Shoggoth（準備中）：名字與走向可理解的猶格索托斯的使命（`#name`）、Shoggoth 與受控對照變體（`#series`）、每個模型會一起釋出什麼（`#release`），以及為什麼是小模型（`#scale`） |
 | `/about` | `/zh/about` | `AboutPage.vue` | 使命、我們是誰、為什麼做工具，以及聯絡方式（`#contact`） |
-| `/mcp` | `/zh/mcp` | `McpPage.vue` | Eisoptric MCP，也就是 Gateway：政策範例、四個設定步驟、使用情境、功能、安全、為什麼需要專屬 Gateway 與主控台 |
+| `/posts/mcp-gateway` | `/zh/posts/mcp-gateway` | `PostPage.vue` | 閘道架構、系統白皮書與漏洞通報 |
 | `/app` | `/zh/app` | `AppPage.vue` | Eisoptric Workbench，AI 研究工作台：GitHub 儲存庫連結、發行版本連結、功能與系統需求 |
-| `/trust` | `/zh/trust` | `TrustPage.vue` | 金鑰、原始內容與憑證如何受到保護、常見問題、系統白皮書（`#whitepaper`）與漏洞回報（`#disclosure`） |
 | `/support` | `/zh/support` | `SupportPage.vue` | 為什麼獨立研究需要支持（`#why`）、支持會用在哪裡（`#funds`）、可以怎麼幫忙（`#ways`），以及支持不會改變的事（`#principles`），附 GitHub Sponsors 與電子郵件連結 |
 | `/brand` | `/zh/brand` | `BrandPage.vue` | 給外部讀者的品牌與媒體資源，內容取自官方素材包：名稱（`#names`）、標誌與使用方式（`#mark`）、可下載的標誌檔（`#files`）、色彩（`#colour`）、字體（`#type`），以及可供引用的 Eisoptric 簡介與名稱、標誌的使用條件（`#about`），並可下載整份素材包 |
 | `/terms` | `/zh/terms` | `LegalPage.vue` | 服務條款 |
 | `/privacy` | `/zh/privacy` | `LegalPage.vue` | 隱私權政策 |
 
-App 頁連到 [`src/config.ts`](src/config.ts) 的 `RELEASES_URL`。Eisoptric Workbench 的版本都是 pre-release，檔名也含版本號，所以固定的 `/releases/latest` 網址指不到它們。MCP 頁與 Trust 頁的「自行架設」按鈕連到 `MCP_GITHUB_URL` 的閘道 repo。
+App 頁連到 [`src/config.ts`](src/config.ts) 的 `RELEASES_URL`。Eisoptric Workbench 的版本都是 pre-release，檔名也含版本號，所以固定的 `/releases/latest` 網址指不到它們。
+
+`public/_redirects` 將舊的 `/mcp` 和 `/trust` 以 301 轉到相同語言的文章，保留 `#whitepaper` 和 `#disclosure`。
 
 其他任何路徑都是 404。建置時會把 [`NotFoundPage.vue`](src/pages/NotFoundPage.vue) 預先渲染成 `dist/404.html` 與 `dist/zh/404.html`。Cloudflare 會以狀態碼 404 提供最近的 `404.html`，所以 `/zh/任何路徑` 會拿到中文頁。網站沒有 `/* /index.html 200` 這條後備規則，因為它會讓每個不存在的路徑都回 200 和首頁。404 頁設有 `noindex`、沒有 canonical 網址，也不在 sitemap 與 `llms.txt` 裡。在瀏覽器裡，路由器的萬用路由會顯示同一個頁面。
 
@@ -78,8 +79,8 @@ npm run dev
    - 以記憶體歷程的路由器、依路徑決定的語系，用 `renderToString` 渲染頁面；
    - 以 `src/seo.ts` 的 `headTags()` 產生的 head 標籤取代 `<!--seo-->` 區塊；
    - 把 `<html lang>` 設為 `en` 或 `zh-Hant`，並以渲染出的 HTML 取代 `<!--app-html-->`；
-   - `/` 寫到 `dist/index.html`，其他路徑寫到 `dist/<路徑>.html`（`dist/mcp.html`、`dist/zh/trust.html`），讓 Cloudflare 直接以 `/mcp` 提供頁面，不轉址到 `/mcp/`，canonical 網址也就不需要轉址；
-   - 以 [Turndown](https://github.com/mixmark-io/turndown) 把頁面的 `<main>` 轉成 Markdown，寫到頁面網址加上 `.md` 的位置（`/mcp.md`、`/zh/trust.md`），首頁則是 `index.md`。
+   - `/` 寫到 `dist/index.html`，其他路徑寫到 `dist/<路徑>.html`（`dist/app.html`、`dist/zh/about.html`），讓 Cloudflare 直接以 `/app` 提供頁面，不轉址到 `/app/`，canonical 網址也就不需要轉址；
+   - 以 [Turndown](https://github.com/mixmark-io/turndown) 把頁面的 `<main>` 轉成 Markdown，寫到頁面網址加上 `.md` 的位置（`/app.md`、`/zh/about.md`），首頁則是 `index.md`。
 4. 把兩種語言的 404 頁渲染成 `dist/404.html` 與 `dist/zh/404.html`。
 5. 以 `src/seo.ts` 的 `markdownHeaders()`，為每個 Markdown 版本在 `dist/_headers` 加上一條規則：帶有 `rel="canonical"` 的 `Link` 標頭，指向它對應的頁面。
 6. 以 `sitemapXml()` 寫出 `dist/sitemap.xml`，並以 [`src/llms.ts`](src/llms.ts) 的 `llmsIndex()` 與 `llmsFull()` 寫出 `dist/llms.txt` 與 `dist/llms-full.txt`。
@@ -97,7 +98,7 @@ npm run dev
 | 檔案 | 內容 |
 | --- | --- |
 | [`src/copy/`](src/copy) | 頁面文案，每頁一個檔案（導覽、頁尾等共用文案在 `site.ts`）。每個區塊的 `en` 與 `zh` 並排放在一起 |
-| [`src/trust-paper/`](src/trust-paper) | Trust 頁面上的白皮書，分成 `en.ts` 與 `zh.ts` |
+| [`src/trust-paper/`](src/trust-paper) | MCP 閘道文章中的白皮書，分成 `en.ts` 與 `zh.ts` |
 | [`src/legal/`](src/legal) | 服務條款與隱私權政策，分成 `en.ts` 與 `zh.ts` |
 
 [`src/i18n.ts`](src/i18n.ts) 把 `src/copy/` 的各區塊組成每種語言一個物件，元件透過 `useI18n()` 讀取。
@@ -133,7 +134,7 @@ const { t } = useI18n()
 - **Canonical 與替代語言。** 以 `https://eisoptric.com` 為準的 canonical URL、`en` 與 `zh-Hant` 的 `hreflang` 連結，以及指向英文頁的 `x-default`。
 - **Open Graph 與 Twitter 卡片。** 標題、描述、語系（`en_US` 或 `zh_TW`），以及 1200 × 630 的 `og.png`，替代文字使用該頁的語言。
 - **Robots。** `index, follow, max-image-preview:large`。
-- **JSON-LD。** 每頁一個 `@graph`，包含 `Organization` 與 `WebSite`、該頁的 `WebPage`（首頁以外都附 `BreadcrumbList`）、首頁與 Trust 由常見問題文案產生的 `FAQPage`，以及 Eisoptric MCP（首頁、MCP）與 Eisoptric Workbench（首頁、App）的 `SoftwareApplication`。
+- **JSON-LD。** 每頁一個 `@graph`，包含 `Organization` 與 `WebSite`、該頁的 `WebPage`（首頁以外都附 `BreadcrumbList`）、首頁由常見問題文案產生的 `FAQPage`，以及 Eisoptric Workbench（首頁、App）的 `SoftwareApplication`。
 - **Sitemap。** `sitemapXml()` 列出每個網址及其替代語言、每頁的優先順序，並以建置日期作為 `lastmod`。
 
 提供給搜尋引擎爬蟲與語言模型的檔案：
@@ -211,7 +212,7 @@ date: 2026-11-21
 | `{ type: 'h3', text }` | 小標題 |
 | `{ type: 'table', head, rows }` | 表格 |
 
-內文是純文字：不含 HTML 或 Markdown。狀態標籤（`[Current]`、`[Fixed]`、`[Open]`、`[Planned]`，以及【現況】、【已修正】、【未解決】、【規劃中】）由 `src/status-badges.ts` 的 `splitStatusBadges()` 繪製成徽章；Trust 白皮書使用相同的區塊與徽章。
+內文是純文字：不含 HTML 或 Markdown。狀態標籤（`[Current]`、`[Fixed]`、`[Open]`、`[Planned]`，以及【現況】、【已修正】、【未解決】、【規劃中】）由 `src/status-badges.ts` 的 `splitStatusBadges()` 繪製成徽章；閘道白皮書使用相同的區塊與徽章。
 
 改了一種語言，請在同一個 commit 裡改另一種，並更新兩邊的 `updated`。
 
@@ -243,7 +244,7 @@ Cloudflare Workers Builds 也會在每次推送到正式分支時，從這個 re
 | `src/components/` | 導覽列、頁尾、麵包屑、題辭、章節記號與政策範例 |
 | `src/copy/` | 頁面文案，每頁一個檔案，英文與中文並排 |
 | `src/i18n.ts` | 語系、`localePath()`，以及讀取 `src/copy/` 的 `useI18n()` |
-| `src/trust-paper/` | Trust 頁面上的系統白皮書 |
+| `src/trust-paper/` | MCP 閘道文章中的系統白皮書 |
 | `src/legal/` | 服務條款與隱私權政策 |
 | `src/status-badges.ts` | 把白皮書與法律條文裡的狀態標籤繪製成徽章 |
 | `src/seo.ts` | Canonical URL、結構化資料與 sitemap |

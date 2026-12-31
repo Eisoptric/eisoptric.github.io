@@ -4,9 +4,7 @@ import * as homeCopy from './copy/home'
 import * as researchCopy from './copy/research'
 import * as shoggothCopy from './copy/shoggoth'
 import * as aboutCopy from './copy/about'
-import * as mcpCopy from './copy/mcp'
 import * as appCopy from './copy/app'
-import * as trustCopy from './copy/trust'
 import * as supportCopy from './copy/support'
 import * as brandCopy from './copy/brand'
 import * as postsCopy from './copy/posts'
@@ -34,9 +32,7 @@ const sections = {
   ...researchCopy,
   ...shoggothCopy,
   ...aboutCopy,
-  ...mcpCopy,
   ...appCopy,
-  ...trustCopy,
   ...supportCopy,
   ...brandCopy,
   ...postsCopy,

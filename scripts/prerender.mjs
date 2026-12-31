@@ -104,7 +104,12 @@ const documents = []
 for (const url of server.prerenderPaths()) {
   const { html, head, lang, page } = await server.render(url)
   if (!html.includes('<h1')) throw new Error(`Prerender for ${url} did not include an h1`)
-  // /mcp is written to mcp.html, not mcp/index.html, so Cloudflare serves it at /mcp instead of redirecting to /mcp/.
+  if (page === 'post:mcp-gateway') {
+    for (const id of ['whitepaper', 'disclosure']) {
+      if (!html.includes(`id="${id}"`)) throw new Error(`Missing #${id} in ${url}`)
+    }
+  }
+  // Flat HTML files keep canonical URLs free of trailing slashes.
   write(url === '/' ? '/index.html' : `${url}.html`, htmlDocument(html, head, lang))
 
   const markdown = `${server.documentHeader(page, lang, built)}\n\n${toMarkdown(html, url, page.startsWith('post:') ? 0 : 100)}\n`

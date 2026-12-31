@@ -44,7 +44,7 @@ const screenFiles = [
             </svg>
             {{ t.appPage.github }}
           </a>
-          <RouterLink class="btn btn-ghost btn-lg" :to="localePath('/mcp', locale)">{{
+          <RouterLink class="btn btn-ghost btn-lg" :to="localePath('/posts/mcp-gateway', locale)">{{
             t.appPage.secondary
           }}</RouterLink>
         </div>

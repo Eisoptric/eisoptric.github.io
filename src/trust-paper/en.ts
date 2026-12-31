@@ -797,7 +797,7 @@ export const en: TrustPaper = {
           items: [
             'Email: security@eisoptric.com',
             'Standard security.txt: https://eisoptric.com/.well-known/security.txt',
-            'Public disclosure section: The #disclosure section on the Trust page (https://eisoptric.com/trust#disclosure)',
+            'Security reporting instructions: https://eisoptric.com/about#disclosure',
           ],
         },
         {

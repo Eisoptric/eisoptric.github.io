@@ -334,3 +334,23 @@ html[lang='zh-Hant'] .post-empty {
 html:has(.post-layout) {
   scroll-behavior: auto;
 }
+
+.gateway-paper {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line-strong);
+  overflow-wrap: anywhere;
+}
+
+.gateway-paper .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.gateway-paper .doc-table {
+  min-width: 32rem;
+}
+
+.gateway-paper section > * + * {
+  margin-top: 1em;
+}

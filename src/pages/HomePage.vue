@@ -108,7 +108,7 @@ const latest = computed(() => {
         <h2>{{ t.tools.title }}</h2>
         <p>{{ t.tools.desc }}</p>
       </div>
-      <div class="h-grid2">
+      <div>
         <RouterLink class="h-tile h-tile-dark" :to="localePath('/app', locale)">
           <svg class="h-tile-art" viewBox="0 0 72 72" aria-hidden="true">
             <line x1="10" y1="58" x2="10" y2="46" />
@@ -121,18 +121,6 @@ const latest = computed(() => {
           <span class="h-tile-kind">{{ t.tools.appKind }}</span>
           <strong>Eisoptric Workbench</strong>
           <span class="h-tile-text">{{ t.tools.app }}</span>
-          <span class="h-tile-arrow" aria-hidden="true">→</span>
-        </RouterLink>
-        <RouterLink class="h-tile" :to="localePath('/mcp', locale)">
-          <svg class="h-tile-art" viewBox="0 0 72 72" aria-hidden="true">
-            <path d="M12 62V22a24 24 0 0 1 48 0v40" />
-            <path d="M24 62V26a12 12 0 0 1 24 0v36" />
-            <line x1="6" y1="62" x2="66" y2="62" />
-            <circle class="fill" cx="36" cy="44" r="5" />
-          </svg>
-          <span class="h-tile-kind">{{ t.tools.mcpKind }}</span>
-          <strong>Eisoptric MCP</strong>
-          <span class="h-tile-text">{{ t.tools.mcp }}</span>
           <span class="h-tile-arrow" aria-hidden="true">→</span>
         </RouterLink>
       </div>

@@ -44,14 +44,7 @@ export const PAGE_TABLE = {
     crumb: (lang) => copy(lang).nav.about,
     priority: '0.8',
   },
-  mcp: { path: '/mcp', meta: (lang) => copy(lang).mcpPage, crumb: (lang) => copy(lang).nav.mcp, priority: '0.9' },
   app: { path: '/app', meta: (lang) => copy(lang).appPage, crumb: (lang) => copy(lang).nav.app, priority: '0.9' },
-  trust: {
-    path: '/trust',
-    meta: (lang) => copy(lang).trustPage,
-    crumb: (lang) => copy(lang).nav.trust,
-    priority: '0.8',
-  },
   support: {
     path: '/support',
     meta: (lang) => copy(lang).supportPage,
