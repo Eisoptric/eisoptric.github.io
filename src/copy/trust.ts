@@ -6,7 +6,7 @@ export const trustPage = {
     title: 'Eisoptric Trust — How keys, payloads, and credentials are protected',
     description:
       'Eisoptric uses zero-access encryption (AES-256-GCM and ML-KEM-1024) for stored audit payloads. Passwords are hashed in the browser before they reach the gateway. The gateway cannot unwrap member private keys.',
-    eyebrow: 'Trust',
+    eyebrow: 'Eisoptric LLC · Trust',
     heading: 'The gateway can run the call. It cannot read the sealed audit payload.',
     lede: 'Stored audit payloads (arguments, upstream request and response, and the downstream result) use zero-access encryption: sealed with AES-256-GCM, wrapped with ML-KEM-1024 to public keys whose private keys the gateway does not hold, with the data key deleted immediately after writing.',
     layersTitle: 'Three protections, kept apart.',
@@ -83,7 +83,7 @@ export const trustPage = {
     title: '信任與安全 — 金鑰、呼叫內容與憑證的保護方式',
     description:
       'Eisoptric 對已儲存的稽核內容採用零存取加密（AES-256-GCM 與 ML-KEM-1024）。密碼在送往閘道之前先於瀏覽器中雜湊。閘道無法解開成員私鑰。',
-    eyebrow: '信任與安全',
+    eyebrow: 'Eisoptric LLC · 信任與安全',
     heading: '閘道於呼叫當下轉送請求；稽核內容一經封存寫入，閘道即無法讀取。',
     lede: '已儲存的稽核內容（工具參數、上游請求與回應、交回代理的結果）採零存取加密：以 AES-256-GCM 封存，再以 ML-KEM-1024 將資料金鑰封裝給組織與成員的公鑰（閘道不持有對應的私鑰），隨即刪除資料金鑰。',
     layersTitle: '各自獨立的保護層。',

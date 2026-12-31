@@ -6,7 +6,7 @@ export const appPage = {
     title: 'Eisoptric Workbench — Free, open-source software for AI research',
     description:
       'Eisoptric Workbench is a free, Apache 2.0-licensed desktop workbench for AI research. Run experiments on your own computer or an SSH host, read every sample, look inside the model, and choose how much the assistant may do.',
-    eyebrow: 'Eisoptric Workbench · Open source · A tool from Eisoptric’s research',
+    eyebrow: 'Eisoptric Workbench · Open source by Eisoptric LLC',
     heading: 'A workbench for AI research, on your own computer.',
     lede: 'Read the method, write the code yourself, run the experiment and read every sample. Eisoptric is organized around your questions, models, experiments and findings rather than around chats, and you decide how much the assistant may do.',
     download: 'Download Eisoptric Workbench',
@@ -192,7 +192,7 @@ export const appPage = {
     title: 'Eisoptric Workbench — 免費、開源的 AI 研究工作台',
     description:
       'Eisoptric Workbench 是免費、以 Apache 2.0 授權的桌面 AI 研究工作台。可在自己的電腦或 SSH 主機上執行實驗、逐一檢視樣本、觀察模型內部，並決定研究助理的參與程度。',
-    eyebrow: 'Eisoptric Workbench · 開源 · 源自 Eisoptric 研究的工具',
+    eyebrow: 'Eisoptric Workbench · 由 Eisoptric LLC 開源發布',
     heading: '在自己的電腦上進行 AI 研究的工作台。',
     lede: '理解方法、親自撰寫程式、執行實驗並逐一檢視樣本。Eisoptric 以研究問題、模型、實驗與發現為核心組織工作，而非以對話為核心；研究助理的參與程度由你決定。',
     download: '下載 Eisoptric Workbench',

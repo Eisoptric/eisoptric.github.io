@@ -6,7 +6,7 @@ export const mcpPage = {
     title: 'Eisoptric MCP — The MCP gateway for AI agents',
     description:
       'Eisoptric MCP is the MCP server your AI agents talk to. It exposes only approved tools, checks every call against policy, and records the audit trail.',
-    eyebrow: 'Eisoptric MCP · A tool from Eisoptric’s research',
+    eyebrow: 'Eisoptric MCP · By Eisoptric LLC',
     heading: 'The MCP gateway that decides what your agents may do.',
     lede: 'Eisoptric MCP is the MCP server your agents talk to. Behind it sit your real MCP servers — CRM, payments, databases, cloud consoles. Eisoptric exposes only the tools you approve, evaluates every call against policy, pauses the sensitive ones for a human, and records everything.',
     primary: 'Host by yourself',
@@ -150,7 +150,7 @@ export const mcpPage = {
     title: 'Eisoptric MCP — AI 代理的 MCP 閘道',
     description:
       'Eisoptric MCP 是代理實際連線的 MCP 伺服器。它只開放經核准的工具，以政策評估每一次呼叫，並保留稽核紀錄。',
-    eyebrow: 'Eisoptric MCP · 源自 Eisoptric 研究的工具',
+    eyebrow: 'Eisoptric MCP · 由 Eisoptric LLC 發布',
     heading: '界定代理權限的 MCP 閘道。',
     lede: 'Eisoptric MCP 是代理實際連線的 MCP 伺服器，其後才是你真正的 MCP 伺服器，例如 CRM、付款系統、資料庫與雲端主控台。Eisoptric 只開放你核准的工具，以政策評估每一次呼叫，將敏感操作暫停並交由人審核，並完整記錄。',
     primary: '自行架設',

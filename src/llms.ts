@@ -30,7 +30,7 @@ const FACTS = [
   `Sponsorship: ${DONATE_URL}`,
   'Price: both tools are free, with every feature. There are no paid plans. Eisoptric MCP is self-hosted; Eisoptric does not offer a hosted gateway.',
   'License: Eisoptric Workbench and Eisoptric MCP are licensed under the Apache License 2.0.',
-  'Website operator: Eisoptric LLC, registered in Wyoming, United States. Research is conducted in Taiwan.',
+  'Website operator and publisher: Eisoptric LLC, registered in Wyoming, United States. Research is conducted in Taiwan.',
 ]
 
 const SECTION_TITLES: Record<Locale, string> = { en: 'English', zh: '中文（繁體）' }

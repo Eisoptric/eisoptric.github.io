@@ -6,7 +6,7 @@ export const researchPage = {
     title: 'Eisoptric Research — Pretraining dynamics, interpretability and agent oversight',
     description:
       'Eisoptric’s research agenda: how capabilities form during pretraining, what trained models compute inside, and how to keep models that act through tools under human oversight. Research notes are published here.',
-    eyebrow: 'Research',
+    eyebrow: 'Eisoptric LLC · Research',
     heading: 'What we study, and what we publish.',
     lede: 'Eisoptric’s research asks how a model comes to know what it knows, and what it computes when it uses that knowledge. Below are the questions we are working on, and the notes we publish as answers become defensible.',
     modelsTitle: 'Our own models.',
@@ -71,7 +71,7 @@ export const researchPage = {
     title: 'Eisoptric 研究 — 預訓練動態、可解釋性與代理監督',
     description:
       'Eisoptric 的研究方向：能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，以及如何使透過工具行動的模型維持在人的監督之下。研究筆記將發表於此。',
-    eyebrow: '研究',
+    eyebrow: 'Eisoptric LLC · 研究',
     heading: '研究方向與發表。',
     lede: 'Eisoptric 的研究探討兩個問題：模型如何習得它所具備的知識，以及運用這些知識時，其內部進行了何種計算。以下是目前的研究問題，以及結論經得起檢驗後發表的筆記。',
     modelsTitle: '自行訓練的模型。',

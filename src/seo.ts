@@ -105,6 +105,7 @@ function mcpApplication(lang: Locale) {
             'Audit trail',
           ],
     provider: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }
@@ -141,6 +142,7 @@ function desktopApplication(lang: Locale) {
             'Apache 2.0 license',
           ],
     provider: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   }
 }
@@ -156,6 +158,7 @@ export function jsonLd(page: PageName, lang: Locale) {
     description: meta.description,
     inLanguage: htmlLang(lang),
     isPartOf: { '@id': SITE_ID },
+    publisher: { '@id': ORG_ID },
     about: { '@id': ORG_ID },
     primaryImageOfPage: OG_IMAGE,
   }
@@ -165,8 +168,8 @@ export function jsonLd(page: PageName, lang: Locale) {
       '@type': 'Organization',
       legalName: 'Eisoptric LLC',
       '@id': ORG_ID,
-      name: 'Eisoptric',
-      alternateName: 'Eisoptric Research',
+      name: 'Eisoptric LLC',
+      alternateName: ['Eisoptric', 'Eisoptric Research'],
       url: SITE_URL,
       logo: new URL('/favicon.png', SITE_URL).href,
       image: OG_IMAGE,
@@ -254,7 +257,7 @@ export function headTags(page: PageName, lang: Locale): string {
     ...alternates,
     `<link rel="alternate" type="text/markdown" href="${markdownUrl(page, lang)}" title="${lang === 'zh' ? 'Markdown 版本' : 'Markdown version'}" />`,
     `<meta property="og:type" content="${isPostPage(page) ? 'article' : 'website'}" />`,
-    `<meta property="og:site_name" content="Eisoptric" />`,
+    `<meta property="og:site_name" content="Eisoptric LLC" />`,
     `<meta property="og:locale" content="${ogLocale(lang)}" />`,
     ...(hasOther ? [`<meta property="og:locale:alternate" content="${ogLocale(otherLang)}" />`] : []),
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -357,7 +360,7 @@ export function applyHead(page: PageName, lang: Locale) {
   fallback.href = defaultUrl(page)
   document.head.appendChild(fallback)
   upsertMeta('property', 'og:type', isPostPage(page) ? 'article' : 'website')
-  upsertMeta('property', 'og:site_name', 'Eisoptric')
+  upsertMeta('property', 'og:site_name', 'Eisoptric LLC')
   upsertMeta('property', 'og:locale', ogLocale(lang))
   const otherLang: Locale = lang === 'zh' ? 'en' : 'zh'
   document.head.querySelector('meta[property="og:locale:alternate"]')?.remove()

@@ -6,7 +6,7 @@ export const supportPage = {
     title: 'Support Eisoptric — Independent research on how AI models learn',
     description:
       'Eisoptric LLC is an independent AI research company. Support pays for the compute to train Shoggoth, for releasing every checkpoint in the open, and for the research notes and instruments we publish.',
-    eyebrow: 'Support',
+    eyebrow: 'Eisoptric LLC · Support',
     heading: 'Support the work.',
     lede: 'We train small models from scratch so we can study how they learn. Your support helps us pay for computing time and share the results, including experiments that fail.',
     sponsor: 'Sponsor on GitHub',
@@ -61,7 +61,7 @@ export const supportPage = {
     title: '支持 Eisoptric — 研究 AI 模型如何學習的獨立研究',
     description:
       'Eisoptric LLC 是一家獨立 AI 研究公司。各界的支持將用於訓練 Shoggoth 所需的算力、公開釋出每一個檢查點，以及我們發表的研究筆記與研究工具。',
-    eyebrow: '支持研究',
+    eyebrow: 'Eisoptric LLC · 支持研究',
     heading: '支持這項研究。',
     lede: '為了觀察模型如何學習，我們從頭訓練小型模型。你的支持能幫助我們負擔算力費用，並公開研究結果，包括未能驗證假說的實驗。',
     sponsor: '透過 GitHub 贊助',
