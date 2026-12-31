@@ -8,7 +8,7 @@ import { DONATE_URL, ORG_GITHUB_URL } from '../config'
 import { roman } from '../roman'
 
 const { locale, t } = useI18n()
-const toolPaths = ['/app', '/mcp']
+const toolPaths = ['/app', '/posts/mcp-gateway']
 </script>
 
 <template>
@@ -105,6 +105,11 @@ const toolPaths = ['/app', '/mcp']
           </dd>
         </div>
       </dl>
+      <div id="disclosure" class="section-head">
+        <h3>{{ t.aboutPage.securityTitle }}</h3>
+        <p>{{ t.aboutPage.securityBody }}</p>
+        <a class="text-link" href="mailto:security@eisoptric.com">security@eisoptric.com</a>
+      </div>
       <div class="actions">
         <a class="btn btn-primary btn-lg" :href="ORG_GITHUB_URL" target="_blank" rel="noopener noreferrer">{{
           t.aboutPage.github

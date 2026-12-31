@@ -85,19 +85,15 @@ export const notes = {
 export const tools = {
   en: {
     eyebrow: 'Tools',
-    title: 'Tools from our work.',
-    desc: 'We build tools because the research needs them. When one is useful beyond our own work, we release it. Both are free.',
-    mcpKind: 'Gateway for agent tool calls',
-    mcp: 'Letting agents run experiments meant deciding what they may touch. Eisoptric MCP puts every tool call under policy, approval and audit.',
+    title: 'Our research workbench.',
+    desc: 'We use Workbench to run experiments and inspect model behavior. You can use it for free.',
     appKind: 'Open-source research workbench',
     app: 'One place for a question, its code, every sample and the model’s insides. The workbench we use, under Apache 2.0.',
   },
   zh: {
     eyebrow: '工具',
-    title: '研究過程中開發的工具。',
-    desc: '我們因研究需要而開發工具；當工具在我們的研究之外也有用處時，便公開釋出。兩者皆可免費使用。',
-    mcpKind: '代理工具呼叫的閘道',
-    mcp: '讓代理自主執行實驗之前，必須先界定它能存取什麼。Eisoptric MCP 使每一次工具呼叫都經過政策、核准與稽核。',
+    title: '我們的研究工作台。',
+    desc: '我們用 Workbench 執行實驗、檢視模型行為，也開放給所有人免費使用。',
     appKind: '開源研究工作台',
     app: '研究問題、程式碼、每一個樣本與模型內部，集中於同一處。這是我們自己使用的工作台，以 Apache 2.0 授權開源。',
   },

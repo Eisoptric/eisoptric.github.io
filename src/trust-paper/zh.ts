@@ -768,7 +768,7 @@ export const zh: TrustPaper = {
           items: [
             '通報信箱：security@eisoptric.com',
             '標準 security.txt：https://eisoptric.com/.well-known/security.txt',
-            '公開說明：信任與安全頁面的 #disclosure 段落（https://eisoptric.com/trust#disclosure）',
+            '安全性通報說明：https://eisoptric.com/zh/about#disclosure',
           ],
         },
         {

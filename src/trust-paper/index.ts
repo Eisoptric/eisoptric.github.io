@@ -3,7 +3,7 @@ import type { LegalSection } from '../legal'
 import { en } from './en'
 import { zh } from './zh'
 
-// The Eisoptric MCP Gateway system whitepaper shown on the Trust page, one file per language.
+// The Eisoptric MCP Gateway system whitepaper shown in the gateway post, one file per language.
 // It uses the legal text's blocks and status badges.
 
 export type TrustPaper = {

@@ -71,7 +71,6 @@ function imageAlt(lang: Locale): string {
 function faqFor(page: PageName, lang: Locale) {
   const text = copy(lang)
   if (page === 'home') return text.homeFaq.items
-  if (page === 'trust') return text.trustPage.faq
   return null
 }
 
@@ -81,34 +80,6 @@ function questions(items: readonly (readonly [string, string])[]) {
     name,
     acceptedAnswer: { '@type': 'Answer', text },
   }))
-}
-
-function mcpApplication(lang: Locale) {
-  const text = copy(lang)
-  return {
-    '@type': 'SoftwareApplication',
-    '@id': `${SITE_URL}/#eisoptric-mcp`,
-    name: 'Eisoptric MCP',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    url: canonicalUrl('mcp', lang),
-    description: text.mcpPage.description,
-    featureList:
-      lang === 'zh'
-        ? ['工具集', '參數層級政策', '多人核准', '簽章 Webhook', '加密的原始內容', '審計軌跡']
-        : [
-            'Tool sets',
-            'Argument-level policy',
-            'Multi-approver quorum',
-            'Signed webhooks',
-            'Encrypted raw payloads',
-            'Audit trail',
-          ],
-    provider: { '@id': ORG_ID },
-    publisher: { '@id': ORG_ID },
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  }
 }
 
 function desktopApplication(lang: Locale) {
@@ -226,7 +197,6 @@ export function jsonLd(page: PageName, lang: Locale) {
   }
 
   graph.push(pageNode)
-  if (page === 'home' || page === 'mcp') graph.push(mcpApplication(lang))
   if (page === 'home' || page === 'app') graph.push(desktopApplication(lang))
 
   return { '@context': 'https://schema.org', '@graph': graph }

@@ -28,10 +28,7 @@ export function useSiteGroups() {
     {
       key: 'tools',
       heading: t.value.footer.tools,
-      links: [
-        { label: t.value.footer.app, to: to('/app') },
-        { label: t.value.footer.mcp, to: to('/mcp') },
-      ],
+      links: [{ label: t.value.footer.app, to: to('/app') }],
     },
     {
       key: 'project',
@@ -46,6 +43,7 @@ export function useSiteGroups() {
       key: 'legal',
       heading: t.value.footer.legal,
       links: [
+        { label: t.value.footer.security, to: to('/about#disclosure') },
         { label: t.value.footer.privacy, to: to('/privacy') },
         { label: t.value.footer.terms, to: to('/terms') },
       ],

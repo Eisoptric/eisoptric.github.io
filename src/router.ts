@@ -4,9 +4,7 @@ import HomePage from './pages/HomePage.vue'
 import ResearchPage from './pages/ResearchPage.vue'
 import AboutPage from './pages/AboutPage.vue'
 import ShoggothPage from './pages/ShoggothPage.vue'
-import McpPage from './pages/McpPage.vue'
 import AppPage from './pages/AppPage.vue'
-import TrustPage from './pages/TrustPage.vue'
 import SupportPage from './pages/SupportPage.vue'
 import BrandPage from './pages/BrandPage.vue'
 import PostsPage from './pages/PostsPage.vue'
@@ -32,9 +30,7 @@ const components: Record<FixedPage, Component> = {
   posts: PostsPage,
   shoggoth: ShoggothPage,
   about: AboutPage,
-  mcp: McpPage,
   app: AppPage,
-  trust: TrustPage,
   support: SupportPage,
   brand: BrandPage,
   terms: LegalPage,
@@ -53,6 +49,8 @@ function localized(lang: Locale): RouteRecordRaw[] {
 export const routes: RouteRecordRaw[] = [
   ...localized('en'),
   ...localized('zh'),
+  { path: '/mcp', alias: '/trust', redirect: '/posts/mcp-gateway' },
+  { path: '/zh/mcp', alias: '/zh/trust', redirect: '/zh/posts/mcp-gateway' },
   // Any other path is a 404. The build prerenders these to 404.html and zh/404.html, which Cloudflare serves with status 404.
   {
     path: '/zh/:pathMatch(.*)*',
@@ -71,7 +69,7 @@ export function createAppRouter() {
     scrollBehavior(to) {
       if (to.hash) {
         // The compact post contents stay below the site header on narrow screens.
-        const heading = to.hash.startsWith('#section-') && document.getElementById(to.hash.slice(1))
+        const heading = document.getElementById(to.hash.slice(1))
         const margin = heading && parseFloat(getComputedStyle(heading).scrollMarginTop)
         return { el: to.hash, top: margin || 88 }
       }

@@ -27,9 +27,7 @@ export const nav = {
     shoggoth: 'Shoggoth',
     about: 'About',
     tools: 'Tools',
-    mcp: 'MCP Gateway',
     app: 'Workbench',
-    trust: 'Trust',
     support: 'Support',
     brand: 'Brand',
     cta: 'GitHub',
@@ -40,7 +38,6 @@ export const nav = {
     releasesNotes: {
       shoggoth: 'Small models trained in the open. In preparation.',
       app: 'The open-source desktop workbench for AI research.',
-      mcp: 'Policy, approval and audit for every agent tool call.',
     },
   },
   zh: {
@@ -55,9 +52,7 @@ export const nav = {
     shoggoth: 'Shoggoth',
     about: '關於',
     tools: '工具',
-    mcp: 'MCP 閘道',
     app: '研究工作台',
-    trust: '信任與安全',
     support: '支持研究',
     brand: '品牌識別',
     cta: 'GitHub',
@@ -68,7 +63,6 @@ export const nav = {
     releasesNotes: {
       shoggoth: '公開訓練的小型模型，籌備中。',
       app: '開源的 AI 研究桌面工作台。',
-      mcp: '為代理的每一次工具呼叫加上政策、核准與稽核。',
     },
   },
 } as const
@@ -79,7 +73,7 @@ export const footer = {
     research: 'Research',
     tools: 'Tools',
     legal: 'Legal',
-    mcp: 'MCP Gateway',
+    security: 'Security',
     app: 'Workbench',
     support: 'Support',
     brand: 'Brand',
@@ -93,7 +87,7 @@ export const footer = {
     research: '研究',
     tools: '工具',
     legal: '法律',
-    mcp: 'MCP 閘道',
+    security: '安全性通報',
     app: '研究工作台',
     support: '支持研究',
     brand: '品牌識別',
@@ -137,10 +131,10 @@ export const notFound = {
     lede: 'The link may be out of date, or the address may have a typo. These pages are good places to start.',
     home: 'Back to home',
     links: {
+      posts: 'Engineering articles and project updates.',
       research: 'What we study, and the research notes as they are published.',
       about: 'Who we are, why we build tools, and how to reach us.',
       app: 'The open-source workbench we use to study what models do.',
-      mcp: 'The gateway that puts every agent tool call under policy, approval and audit.',
     },
   },
   zh: {
@@ -151,10 +145,10 @@ export const notFound = {
     lede: '連結可能已失效，或網址有誤。可以從以下頁面開始。',
     home: '回到首頁',
     links: {
+      posts: '技術文章與研究進度。',
       research: '我們的研究方向，以及陸續發表的研究筆記。',
       about: '我們是誰、為何開發工具，以及聯絡方式。',
       app: '我們用來研究模型行為的開源工作台。',
-      mcp: '讓代理的每一次工具呼叫都經過政策、核准與稽核的閘道。',
     },
   },
 } as const

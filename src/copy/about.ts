@@ -42,14 +42,14 @@ export const aboutPage = {
       ],
       [
         'Eisoptric MCP',
-        'The gateway we needed before letting agents act on their own: every tool call under policy, approval and audit. Free for everyone.',
+        'Read how we govern tool calls, from policy checks to human approval and audit, with the full system whitepaper.',
       ],
     ],
+    securityTitle: 'Report a security issue',
+    securityBody:
+      'For the website, Workbench or MCP Gateway, email the affected version, steps to reproduce and potential impact. Please keep reports private while we investigate.',
     contactTitle: 'Get in touch.',
-    contact: [
-      ['General and collaboration', 'hello@eisoptric.com'],
-      ['Security reports', 'security@eisoptric.com'],
-    ],
+    contact: [['General and collaboration', 'hello@eisoptric.com']],
     github: 'Eisoptric on GitHub',
     donate: 'Support our research',
   },
@@ -84,13 +84,13 @@ export const aboutPage = {
         'Eisoptric Workbench',
         '我們進行實驗與可解釋性分析的工作台：研究問題、程式碼、每一個樣本與模型內部集中於一處。以 Apache 2.0 授權開源。',
       ],
-      ['Eisoptric MCP', '讓代理自主行動之前所需的閘道：每一次工具呼叫皆經過政策、核准與稽核。所有人皆可免費使用。'],
+      ['Eisoptric MCP', '閱讀閘道技術文章與完整系統白皮書，了解工具呼叫如何經過政策檢查、人工核准與稽核。'],
     ],
+    securityTitle: '安全性通報',
+    securityBody:
+      '若在網站、Workbench 或 MCP 閘道發現安全問題，請以電子郵件提供受影響的版本、重現步驟及可能影響。調查期間請勿公開細節。',
     contactTitle: '聯絡方式。',
-    contact: [
-      ['一般事務與合作', 'hello@eisoptric.com'],
-      ['安全性通報', 'security@eisoptric.com'],
-    ],
+    contact: [['一般事務與合作', 'hello@eisoptric.com']],
     github: 'Eisoptric 的 GitHub',
     donate: '支持本研究',
   },

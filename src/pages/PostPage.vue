@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import GatewayPaper from '../components/GatewayPaper.vue'
+import { trustPaper } from '../trust-paper'
 import Breadcrumb from '../components/Breadcrumb.vue'
 import PostContents from '../components/PostContents.vue'
 import { localePath, useI18n } from '../i18n'
@@ -14,6 +16,26 @@ const version = computed(() => {
   const page = route.meta.page
   if (!isPageName(page) || !isPostPage(page)) throw new Error(`${route.path} is not a post`)
   return postOf(page).versions[locale.value]!
+})
+
+const paper = computed(() => {
+  if (route.meta.page !== 'post:mcp-gateway') return
+  const source = trustPaper[locale.value]
+  const sections = source.sections.map((section, index) => ({
+    ...section,
+    anchor: /^(Appendix|附錄) A\./.test(section.heading) ? 'disclosure' : `paper-${index + 1}`,
+  }))
+  return { ...source, sections }
+})
+
+const headings = computed(() => {
+  const body = version.value.headings
+  if (!paper.value) return body
+  return [
+    ...body,
+    { id: 'whitepaper', title: paper.value.heading, depth: 2 },
+    ...paper.value.sections.map((item) => ({ id: item.anchor, title: item.heading, depth: 3 })),
+  ]
 })
 </script>
 
@@ -33,12 +55,13 @@ const version = computed(() => {
 
     <section class="section">
       <div class="wrap post-layout">
-        <PostContents v-if="version.headings.length > 1" :key="route.path" :headings="version.headings" />
+        <PostContents v-if="headings.length > 1" :key="route.path" :headings="headings" />
         <div class="post-reading">
           <!-- The body is the post's Markdown, rendered at build time from a file in src/posts/ in this repository. -->
           <!-- eslint-disable-next-line vue/no-v-html -->
           <div class="post-body" v-html="version.html"></div>
-          <p class="post-notice">{{ t.postsPage.notice }}</p>
+          <GatewayPaper v-if="paper" :paper="paper" />
+          <p v-else class="post-notice">{{ t.postsPage.notice }}</p>
           <p class="status-line">
             <RouterLink class="text-link" :to="localePath('/posts', locale)">← {{ t.postsPage.back }}</RouterLink>
           </p>

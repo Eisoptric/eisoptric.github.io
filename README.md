@@ -6,7 +6,7 @@
 
 **The source of [eisoptric.com](https://eisoptric.com).**
 
-Eisoptric LLC is an independent AI research company founded by Rick Weng. The site holds the landing page, Research, About, the pages of the two tools it releases (Eisoptric Workbench and Eisoptric MCP), Trust (with the whitepaper), Support, Brand, Terms and Privacy, in English and 繁體中文, prerendered to static HTML.
+Eisoptric LLC is an independent AI research company founded by Rick Weng. The site holds the landing page, Research, About, Workbench, Posts (including the MCP Gateway article and whitepaper), Support, Brand, Terms and Privacy, in English and 繁體中文, prerendered to static HTML.
 
 ![Vue](https://img.shields.io/badge/Vue-3.5-4FC08D.svg?logo=vuedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF.svg?logo=vite&logoColor=white)
@@ -33,15 +33,16 @@ Every page exists twice: once at its English path and once under `/zh` in 繁體
 | `/posts/<slug>` | `/zh/posts/<slug>` | `PostPage.vue` | One post, rendered from its Markdown in `src/posts/`. A post exists only in the languages it is written in |
 | `/shoggoth` | `/zh/shoggoth` | `ShoggothPage.vue` | Shoggoth, Eisoptric’s own small models (in preparation): the name and mission toward an understandable Yog-Sothoth (`#name`), Shoggoth and its controlled variants (`#series`), what each model will be released with (`#release`) and why small (`#scale`) |
 | `/about` | `/zh/about` | `AboutPage.vue` | Mission, who we are, why we build tools, and contact (`#contact`) |
-| `/mcp` | `/zh/mcp` | `McpPage.vue` | Eisoptric MCP, the gateway: an example policy, the four setup steps, use cases, capabilities, security, why a dedicated gateway and the console |
+| `/posts/mcp-gateway` | `/zh/posts/mcp-gateway` | `PostPage.vue` | Gateway architecture, system whitepaper and security reporting |
 | `/app` | `/zh/app` | `AppPage.vue` | Eisoptric Workbench, the AI research workbench: a link to the GitHub repository, a link to its releases, features and requirements |
-| `/trust` | `/zh/trust` | `TrustPage.vue` | How keys, payloads and credentials are protected, FAQ, the system whitepaper (`#whitepaper`) and vulnerability disclosure (`#disclosure`) |
 | `/support` | `/zh/support` | `SupportPage.vue` | Why independent research needs support (`#why`), what support pays for (`#funds`), ways to help (`#ways`) and what support does not change (`#principles`), with links to GitHub Sponsors and email |
 | `/brand` | `/zh/brand` | `BrandPage.vue` | Brand and press resources for people outside the company, from the official kit: the names (`#names`), the mark and how to use it (`#mark`), logo files to download (`#files`), colour (`#colour`), typefaces (`#type`), and a description of Eisoptric others can quote with terms for using the name and mark (`#about`), with a download of the whole kit |
 | `/terms` | `/zh/terms` | `LegalPage.vue` | Terms of Service |
 | `/privacy` | `/zh/privacy` | `LegalPage.vue` | Privacy Policy |
 
-The App page links to the releases at `RELEASES_URL` in [`src/config.ts`](src/config.ts). Eisoptric Workbench's releases are pre-releases with the version in their file names, so a stable `/releases/latest` address cannot point at one. The "Host by yourself" buttons on the MCP and Trust pages go to the gateway's repository at `MCP_GITHUB_URL`.
+The App page links to the releases at `RELEASES_URL` in [`src/config.ts`](src/config.ts). Eisoptric Workbench's releases are pre-releases with the version in their file names, so a stable `/releases/latest` address cannot point at one.
+
+`public/_redirects` sends `/mcp` and `/trust` to the corresponding post in each language with 301 redirects. The post preserves `#whitepaper` and `#disclosure`.
 
 Any other path is a 404. The build prerenders [`NotFoundPage.vue`](src/pages/NotFoundPage.vue) to `dist/404.html` and `dist/zh/404.html`. Cloudflare serves the nearest `404.html` with status 404, so `/zh/anything` gets the Chinese page. There is no `/* /index.html 200` fallback, because that rule would answer every unknown path with 200 and the home page. The 404 page has `noindex` and no canonical URL, and is not in the sitemap or `llms.txt`. In the browser, the router's catch-all routes show the same page.
 
@@ -78,8 +79,8 @@ npm run dev
    - renders the page with `renderToString` on a router in memory history, with the locale taken from the path;
    - replaces the `<!--seo-->` block with the page's head tags from `headTags()` in `src/seo.ts`;
    - sets `<html lang>` to `en` or `zh-Hant`, and puts the rendered HTML in place of `<!--app-html-->`;
-   - writes `dist/index.html` for `/`, and `dist/<path>.html` for every other path (`dist/mcp.html`, `dist/zh/trust.html`), so Cloudflare serves `/mcp` as it is instead of redirecting to `/mcp/`, and the canonical URLs need no redirect;
-   - converts the page's `<main>` to Markdown with [Turndown](https://github.com/mixmark-io/turndown) and writes it to the page's URL plus `.md` (`/mcp.md`, `/zh/trust.md`), or `index.md` for a home page.
+   - writes `dist/index.html` for `/`, and `dist/<path>.html` for every other path (`dist/app.html`, `dist/zh/about.html`), so Cloudflare serves `/app` as it is instead of redirecting to `/app/`, and the canonical URLs need no redirect;
+   - converts the page's `<main>` to Markdown with [Turndown](https://github.com/mixmark-io/turndown) and writes it to the page's URL plus `.md` (`/app.md`, `/zh/about.md`), or `index.md` for a home page.
 4. It renders the 404 page in both languages to `dist/404.html` and `dist/zh/404.html`.
 5. It appends one rule per Markdown copy to `dist/_headers`, from `markdownHeaders()` in `src/seo.ts`: a `Link` header with `rel="canonical"` that names the copy's page.
 6. It writes `dist/sitemap.xml` from `sitemapXml()`, and `dist/llms.txt` and `dist/llms-full.txt` from `llmsIndex()` and `llmsFull()` in [`src/llms.ts`](src/llms.ts).
@@ -97,7 +98,7 @@ Copy lives in four files, each with an `en` and a `zh` side:
 | File | What it holds |
 | --- | --- |
 | [`src/copy/`](src/copy) | Page copy, one file per page (`site.ts` holds the navigation, footer and other shared copy). Each section keeps its `en` and `zh` side by side |
-| [`src/trust-paper/`](src/trust-paper) | The whitepaper on the Trust page, `en.ts` and `zh.ts` |
+| [`src/trust-paper/`](src/trust-paper) | The whitepaper in the MCP Gateway post, `en.ts` and `zh.ts` |
 | [`src/legal/`](src/legal) | Terms of Service and Privacy Policy, `en.ts` and `zh.ts` |
 
 [`src/i18n.ts`](src/i18n.ts) gathers the sections in `src/copy/` into one object per language, which components read through `useI18n()`.
@@ -133,7 +134,7 @@ Chinese copy uses Taiwan terms and full-width punctuation, as the existing text 
 - **Canonical and alternates.** A canonical URL on `https://eisoptric.com`, `hreflang` links for `en` and `zh-Hant`, and `x-default` pointing at the English page.
 - **Open Graph and Twitter cards.** Title, description, locale (`en_US` or `zh_TW`) and `og.png` at 1200 × 630, with alt text in the page's language.
 - **Robots.** `index, follow, max-image-preview:large`.
-- **JSON-LD.** One `@graph` per page with the `Organization` and `WebSite`, the page's `WebPage` (with a `BreadcrumbList` on every page but home), `FAQPage` on Home and Trust built from the FAQ copy, and `SoftwareApplication` entries for Eisoptric MCP (Home, MCP) and Eisoptric Workbench (Home, App).
+- **JSON-LD.** One `@graph` per page with the `Organization` and `WebSite`, the page's `WebPage` (with a `BreadcrumbList` on every page but home), `FAQPage` on Home built from the FAQ copy, and `SoftwareApplication` entries for Eisoptric Workbench (Home, App).
 - **Sitemap.** `sitemapXml()` lists every URL with its alternates, a priority per page, and the build date as `lastmod`.
 
 Files that serve crawlers and language models:
@@ -211,7 +212,7 @@ The Terms of Service and the Privacy Policy are data in [`src/legal/`](src/legal
 | `{ type: 'h3', text }` | A subheading |
 | `{ type: 'table', head, rows }` | A table |
 
-Text is plain: there is no HTML or Markdown in it. Status labels (`[Current]`, `[Fixed]`, `[Open]`, `[Planned]`, and 【現況】, 【已修正】, 【未解決】, 【規劃中】) are drawn as badges by `splitStatusBadges()` in `src/status-badges.ts`; the Trust whitepaper uses the same blocks and badges.
+Text is plain: there is no HTML or Markdown in it. Status labels (`[Current]`, `[Fixed]`, `[Open]`, `[Planned]`, and 【現況】, 【已修正】, 【未解決】, 【規劃中】) are drawn as badges by `splitStatusBadges()` in `src/status-badges.ts`; the gateway whitepaper uses the same blocks and badges.
 
 When you change one language, change the other in the same commit, and update `updated` in both.
 
@@ -243,7 +244,7 @@ The `gh-pages` branch serves eisoptric.github.io, which only redirects to eisopt
 | `src/components/` | Navigation bar, footer, breadcrumb, epigraph, section marks and the example policy |
 | `src/copy/` | Page copy, one file per page, English and 中文 side by side |
 | `src/i18n.ts` | The locale, `localePath()`, and `useI18n()` over the copy in `src/copy/` |
-| `src/trust-paper/` | The system whitepaper shown on the Trust page |
+| `src/trust-paper/` | The system whitepaper shown in the MCP Gateway post |
 | `src/legal/` | Terms of Service and Privacy Policy |
 | `src/status-badges.ts` | Draws the status labels in the whitepaper and the legal text as badges |
 | `src/seo.ts` | Canonical URLs, structured data and the sitemap |
