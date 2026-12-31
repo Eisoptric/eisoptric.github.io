@@ -13,7 +13,7 @@ export const appPage = {
     downloadNote: 'macOS · Windows · Free',
     github: 'View on GitHub',
     secondary: 'Connect to Eisoptric MCP',
-    note: 'Preview release, licensed under Apache 2.0. The builds are not code-signed yet: on macOS, approve the first launch in System Settings → Privacy & Security; on Windows, choose More info → Run anyway when SmartScreen warns. Works offline with local models.',
+    note: 'Preview release, licensed under Apache 2.0. The macOS app is not signed with an Apple Developer ID; the Windows installer is signed with a self-signed certificate that Windows does not trust by default. On macOS, approve the first launch in System Settings → Privacy & Security; on Windows, choose More info → Run anyway when SmartScreen warns. Works offline with local models.',
     shot: {
       alt: 'Eisoptric Workbench’s Experiments screen: mean IOI accuracy of five Pythia-160m checkpoints, from 0.37 at step 1k to 0.96 at step 143k',
       caption:
@@ -199,7 +199,7 @@ export const appPage = {
     downloadNote: 'macOS · Windows · 免費',
     github: '在 GitHub 上查看',
     secondary: '連接 Eisoptric MCP',
-    note: '預覽版，以 Apache 2.0 授權。目前的版本皆未經簽署：macOS 首次開啟時，請至「系統設定 → 隱私權與安全性」允許執行；Windows 出現 SmartScreen 警告時，請點選「其他資訊 → 仍要執行」。搭配本機模型可離線使用。',
+    note: '預覽版，以 Apache 2.0 授權。macOS 應用程式未以 Apple Developer ID 簽署；Windows 安裝程式使用自簽憑證簽署，而 Windows 預設不信任該憑證。macOS 首次開啟時，請至「系統設定 → 隱私權與安全性」允許執行；Windows 出現 SmartScreen 警告時，請點選「其他資訊 → 仍要執行」。搭配本機模型可離線使用。',
     shot: {
       alt: 'Eisoptric Workbench 的「實驗」畫面：五個 Pythia-160m 檢查點的 IOI 平均準確率，從 step 1k 的 0.37 上升至 step 143k 的 0.96',
       caption:
