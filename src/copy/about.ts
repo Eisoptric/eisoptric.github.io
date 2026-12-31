@@ -21,10 +21,7 @@ export const aboutPage = {
     ],
     teamTitle: 'Who runs Eisoptric.',
     team: [
-      [
-        'Rick Weng',
-        'Founder of Eisoptric, and for now its only researcher: the experiments, the models, the tools and this site.',
-      ],
+      ['Rick Weng', 'Founder & Researcher'],
       ['Eisoptric LLC', 'Registered in Wyoming, United States. We conduct our research in Taiwan.'],
       [
         'Small on purpose',
@@ -75,7 +72,7 @@ export const aboutPage = {
     ],
     teamTitle: '主持者與組織。',
     team: [
-      ['Rick Weng', 'Eisoptric 創立者，目前也是唯一的研究者，負責實驗、模型、工具與本網站。'],
+      ['Rick Weng', '創辦人兼研究員'],
       ['Eisoptric LLC', '公司登記於美國懷俄明州，研究工作在台灣進行。'],
       ['刻意保持精簡', '只選擇少數問題深入研究；研究所需的工具自行開發，而非等待他人提供。'],
       ['自行訓練的模型', '我們自行訓練小型模型，即 Shoggoth 系列，因為研究模型如何學習，必須看見訓練的每一步。'],

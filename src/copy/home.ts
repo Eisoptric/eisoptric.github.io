@@ -156,10 +156,7 @@ export const homeFaq = {
         'What is Eisoptric?',
         'Eisoptric LLC is an independent AI research company founded by Rick Weng. It studies how capabilities form during pretraining and what trained models compute inside, and how to keep models that act through tools under human oversight.',
       ],
-      [
-        'Who runs Eisoptric?',
-        'Rick Weng founded Eisoptric and leads its research in Taiwan. He is currently its sole researcher.',
-      ],
+      ['Who runs Eisoptric?', 'Rick Weng, Founder & Researcher.'],
       [
         'Why does Eisoptric release software?',
         'Because the research needs it. Eisoptric Workbench is what we use for experiments and interpretability, and Eisoptric MCP is the gateway we needed before letting agents act on their own. We release them because they are useful beyond our own work.',
@@ -182,7 +179,7 @@ export const homeFaq = {
         'Eisoptric 是什麼？',
         'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，以及如何使透過工具行動的模型維持在人的監督之下。',
       ],
-      ['誰主持 Eisoptric？', '創辦人 Rick Weng 在台灣主持研究，目前也是唯一的研究者。'],
+      ['誰主持 Eisoptric？', '創辦人兼研究員 Rick Weng。'],
       [
         'Eisoptric 為什麼公開釋出軟體？',
         '因為研究需要。Eisoptric Workbench 是我們進行實驗與可解釋性分析的工作台；Eisoptric MCP 則是讓代理自主行動之前所需的閘道。兩者在我們的研究之外也有用處，因此公開釋出。',
