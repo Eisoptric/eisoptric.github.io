@@ -139,8 +139,8 @@ export function jsonLd(page: PageName, lang: Locale) {
       '@type': 'Organization',
       legalName: 'Eisoptric LLC',
       '@id': ORG_ID,
-      name: 'Eisoptric LLC',
-      alternateName: ['Eisoptric', 'Eisoptric Research'],
+      name: 'Eisoptric',
+      alternateName: ['Eisoptric Research'],
       url: SITE_URL,
       logo: new URL('/favicon.png', SITE_URL).href,
       image: OG_IMAGE,
@@ -227,7 +227,7 @@ export function headTags(page: PageName, lang: Locale): string {
     ...alternates,
     `<link rel="alternate" type="text/markdown" href="${markdownUrl(page, lang)}" title="${lang === 'zh' ? 'Markdown 版本' : 'Markdown version'}" />`,
     `<meta property="og:type" content="${isPostPage(page) ? 'article' : 'website'}" />`,
-    `<meta property="og:site_name" content="Eisoptric LLC" />`,
+    `<meta property="og:site_name" content="Eisoptric" />`,
     `<meta property="og:locale" content="${ogLocale(lang)}" />`,
     ...(hasOther ? [`<meta property="og:locale:alternate" content="${ogLocale(otherLang)}" />`] : []),
     `<meta property="og:title" content="${esc(meta.title)}" />`,
@@ -330,7 +330,7 @@ export function applyHead(page: PageName, lang: Locale) {
   fallback.href = defaultUrl(page)
   document.head.appendChild(fallback)
   upsertMeta('property', 'og:type', isPostPage(page) ? 'article' : 'website')
-  upsertMeta('property', 'og:site_name', 'Eisoptric LLC')
+  upsertMeta('property', 'og:site_name', 'Eisoptric')
   upsertMeta('property', 'og:locale', ogLocale(lang))
   const otherLang: Locale = lang === 'zh' ? 'en' : 'zh'
   document.head.querySelector('meta[property="og:locale:alternate"]')?.remove()

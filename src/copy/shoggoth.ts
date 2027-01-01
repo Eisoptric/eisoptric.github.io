@@ -6,7 +6,7 @@ export const shoggothPage = {
     title: 'Shoggoth — Small open models for studying how models learn',
     description:
       'Shoggoth is Eisoptric’s series of small language models, trained from scratch and released with every checkpoint, the data order and the code. Understanding them is the first step towards far more capable systems that can still be read from the inside. No model has been released yet.',
-    eyebrow: 'Eisoptric LLC · Models',
+    eyebrow: 'Eisoptric · Models',
     heading: 'Shoggoth',
     lede: 'Small language models, trained from scratch and released with every step of their training, so that how they learn can be studied rather than guessed.',
     status: {
@@ -62,7 +62,7 @@ export const shoggothPage = {
     title: 'Shoggoth — 用於研究模型如何學習的小型開放模型',
     description:
       'Shoggoth 是 Eisoptric 從頭訓練的小型語言模型系列，將連同每一個檢查點、資料順序與程式碼一併釋出。理解這些模型，是邁向能力更強、內部仍可解讀之系統的第一步。目前尚未釋出任何模型。',
-    eyebrow: 'Eisoptric LLC · 模型',
+    eyebrow: 'Eisoptric · 模型',
     heading: 'Shoggoth',
     lede: '從頭訓練的小型語言模型，連同訓練過程的每一步一併釋出，使模型如何學習成為可以研究、而非只能推測的問題。',
     status: {

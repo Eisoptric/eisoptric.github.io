@@ -8,7 +8,7 @@ export const brandPage = {
     title: 'Eisoptric Brand — Logos, colours and press resources',
     description:
       'The Eisoptric name, mark, colours and typefaces, with logo files to download and a short description of Eisoptric you can use in articles, talks and listings.',
-    eyebrow: 'Eisoptric LLC · Brand',
+    eyebrow: 'Eisoptric · Brand',
     heading: 'Brand and press resources.',
     lede: 'The Eisoptric name and mark, our colours and typefaces, and the files for using them. For articles, talks, partner pages and anywhere else Eisoptric is mentioned.',
     downloadKit: 'Download the brand kit',
@@ -108,11 +108,11 @@ export const brandPage = {
     about: [
       [
         'In one sentence',
-        'Eisoptric LLC is an independent AI research company that studies how language models learn and what they compute.',
+        'Eisoptric is an independent AI research company that studies how language models learn and what they compute.',
       ],
       [
         'In a paragraph',
-        'Eisoptric LLC is an independent AI research company founded by Rick Weng. It studies how capabilities form while language models are trained, and what trained models compute inside, beginning with Shoggoth, a series of small models it trains from scratch and releases with every checkpoint. It has also released two tools from its own research: Eisoptric Workbench, an open-source research workbench, and Eisoptric MCP, a gateway that puts the tool calls of AI agents under policy, approval and audit.',
+        'Eisoptric is an independent AI research company founded by Rick Weng. It studies how capabilities form while language models are trained, and what trained models compute inside, beginning with Shoggoth, a series of small models it trains from scratch and releases with every checkpoint. It has also released two tools from its own research: Eisoptric Workbench, an open-source research workbench, and Eisoptric MCP, a gateway that puts the tool calls of AI agents under policy, approval and audit.',
       ],
     ],
     usageTitle: 'Using the name and mark',
@@ -127,7 +127,7 @@ export const brandPage = {
   zh: {
     title: 'Eisoptric 品牌識別 — 標誌、色彩與媒體資源',
     description: 'Eisoptric 的名稱、標誌、色彩與字體，提供標誌檔下載，以及可用於報導、演講與介紹的 Eisoptric 簡介。',
-    eyebrow: 'Eisoptric LLC · 品牌識別',
+    eyebrow: 'Eisoptric · 品牌識別',
     heading: '品牌與媒體資源。',
     lede: 'Eisoptric 的名稱與標誌、色彩與字體，以及使用所需的檔案。適用於報導、演講、合作夥伴頁面，以及任何提及 Eisoptric 的場合。',
     downloadKit: '下載品牌素材包',
@@ -220,10 +220,10 @@ export const brandPage = {
     aboutTitle: '介紹 Eisoptric。',
     aboutLede: '歡迎直接引用以下簡介，或依需要縮短。',
     about: [
-      ['一句話簡介', 'Eisoptric LLC 是一家獨立 AI 研究公司，研究語言模型如何學習，以及模型內部進行哪些計算。'],
+      ['一句話簡介', 'Eisoptric 是一家獨立 AI 研究公司，研究語言模型如何學習，以及模型內部進行哪些計算。'],
       [
         '一段話簡介',
-        'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在語言模型的訓練過程中形成，以及訓練完成的模型內部進行何種計算。研究從 Shoggoth 開始，這是一系列從頭訓練、並連同每個檢查點一併釋出的小型模型。Eisoptric 也公開釋出兩項源自自身研究的工具：開源研究工作台 Eisoptric Workbench，以及為 AI 代理的工具呼叫加上政策、核准與稽核的閘道 Eisoptric MCP。',
+        'Eisoptric 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在語言模型的訓練過程中形成，以及訓練完成的模型內部進行何種計算。研究從 Shoggoth 開始，這是一系列從頭訓練、並連同每個檢查點一併釋出的小型模型。Eisoptric 也公開釋出兩項源自自身研究的工具：開源研究工作台 Eisoptric Workbench，以及為 AI 代理的工具呼叫加上政策、核准與稽核的閘道 Eisoptric MCP。',
       ],
     ],
     usageTitle: '使用名稱與標誌',

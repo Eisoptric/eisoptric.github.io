@@ -2,7 +2,7 @@
 import type { TrustPaper } from '.'
 
 export const en: TrustPaper = {
-  eyebrow: 'Eisoptric LLC · Whitepaper',
+  eyebrow: 'Eisoptric · Whitepaper',
   heading: 'Eisoptric MCP Gateway: System Whitepaper',
   updated: '24 December 2026',
   lede: 'Status reflects the published source code as of 24 December 2026 (Taipei time). Eisoptric MCP Gateway is open-source software that you host yourself; Eisoptric does not operate a hosted gateway. This paper is neither a certification nor a third-party audit. Where marketing copy differs from this paper, this paper governs. Every status statement in Part II uses one of four labels: [Current] (actual behavior of the software today), [Fixed] (a previously identified issue whose fix is in the published source code), [Open] (a known issue not yet resolved), or [Planned] (an intended change not yet made; items without a timeline have no committed schedule).',

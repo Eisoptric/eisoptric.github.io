@@ -2,7 +2,7 @@
 import type { TrustPaper } from '.'
 
 export const zh: TrustPaper = {
-  eyebrow: 'Eisoptric LLC · 白皮書',
+  eyebrow: 'Eisoptric · 白皮書',
   heading: 'Eisoptric MCP Gateway 系統白皮書',
   updated: '2026 年 12 月 24 日',
   lede: '所述狀態以 2026 年 12 月 24 日（台北時間）公開之原始碼為準。Eisoptric MCP Gateway 是由你自行架設的開源軟體，Eisoptric 不營運代管之閘道。本文並非認證，亦非第三方稽核；白皮書與行銷文案說法不一致時，以本文為準。第二部分的每項狀態僅使用以下四種標籤之一：【現況】（軟體目前的實際行為）、【已修正】（先前發現的問題，修正已納入公開之原始碼）、【未解決】（已知但尚未修正的問題）、【規劃中】（預定進行但尚未完成的變更；未列時程者表示尚未承諾時程）。',

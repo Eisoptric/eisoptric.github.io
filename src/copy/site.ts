@@ -5,12 +5,12 @@ export const meta = {
   en: {
     title: 'Eisoptric — Research on how AI models learn, and what they compute',
     description:
-      'Eisoptric LLC is an independent AI research company founded by Rick Weng. We study how capabilities form during pretraining and what trained models compute inside, and we release the tools we build along the way: Eisoptric Workbench and Eisoptric MCP.',
+      'Eisoptric is an independent AI research company founded by Rick Weng. We study how capabilities form during pretraining and what trained models compute inside, and we release the tools we build along the way: Eisoptric Workbench and Eisoptric MCP.',
   },
   zh: {
     title: 'Eisoptric — 研究 AI 模型如何學習，以及其內部的計算',
     description:
-      'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，並公開釋出研究過程中開發的工具：Eisoptric Workbench 與 Eisoptric MCP。',
+      'Eisoptric 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，並公開釋出研究過程中開發的工具：Eisoptric Workbench 與 Eisoptric MCP。',
   },
 } as const
 
@@ -69,7 +69,7 @@ export const nav = {
 
 export const footer = {
   en: {
-    tagline: 'Eisoptric LLC is an independent AI research company.',
+    tagline: 'Eisoptric is an independent AI research company.',
     research: 'Research',
     tools: 'Tools',
     legal: 'Legal',
@@ -83,7 +83,7 @@ export const footer = {
     rights: 'All rights reserved.',
   },
   zh: {
-    tagline: 'Eisoptric LLC 是一家獨立的 AI 研究公司。',
+    tagline: 'Eisoptric 是一家獨立的 AI 研究公司。',
     research: '研究',
     tools: '工具',
     legal: '法律',

@@ -16,7 +16,7 @@ import { canonicalUrl, markdownUrl } from './seo'
 // comes from the same copy the site shows, so the two cannot drift apart.
 
 const SUMMARY =
-  'Eisoptric LLC is an independent AI research company founded by Rick Weng. It studies how capabilities form during pretraining, what trained models compute inside (interpretability), and how to keep models that act through tools under human oversight. It is preparing Shoggoth, a series of small language models trained from scratch, to be released with every checkpoint, the data order and the code. It releases the tools it builds for that work: Eisoptric Workbench, an open-source desktop research workbench, and Eisoptric MCP, a gateway that puts every tool call an AI agent makes under policy, human approval and audit.'
+  'Eisoptric is an independent AI research company founded by Rick Weng. It studies how capabilities form during pretraining, what trained models compute inside (interpretability), and how to keep models that act through tools under human oversight. It is preparing Shoggoth, a series of small language models trained from scratch, to be released with every checkpoint, the data order and the code. It releases the tools it builds for that work: Eisoptric Workbench, an open-source desktop research workbench, and Eisoptric MCP, a gateway that puts every tool call an AI agent makes under policy, human approval and audit.'
 
 const FACTS = [
   `Website: ${SITE_URL}/`,

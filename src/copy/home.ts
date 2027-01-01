@@ -150,7 +150,7 @@ export const homeFaq = {
     items: [
       [
         'What is Eisoptric?',
-        'Eisoptric LLC is an independent AI research company founded by Rick Weng. It studies how capabilities form during pretraining and what trained models compute inside, and how to keep models that act through tools under human oversight.',
+        'Eisoptric is an independent AI research company founded by Rick Weng. It studies how capabilities form during pretraining and what trained models compute inside, and how to keep models that act through tools under human oversight.',
       ],
       ['Who runs Eisoptric?', 'Rick Weng, Founder & Researcher.'],
       [
@@ -173,7 +173,7 @@ export const homeFaq = {
     items: [
       [
         'Eisoptric 是什麼？',
-        'Eisoptric LLC 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，以及如何使透過工具行動的模型維持在人的監督之下。',
+        'Eisoptric 是由 Rick Weng 創辦的獨立 AI 研究公司，研究能力如何在預訓練過程中形成、訓練完成的模型內部進行何種計算，以及如何使透過工具行動的模型維持在人的監督之下。',
       ],
       ['誰主持 Eisoptric？', '創辦人兼研究員 Rick Weng。'],
       [
