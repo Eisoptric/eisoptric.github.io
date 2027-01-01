@@ -79,7 +79,7 @@ export const footer = {
     brand: 'Brand',
     terms: 'Terms of Service',
     privacy: 'Privacy Policy',
-    project: 'Eisoptric LLC',
+    project: 'Eisoptric',
     rights: 'All rights reserved.',
   },
   zh: {
@@ -93,7 +93,7 @@ export const footer = {
     brand: '品牌識別',
     terms: '服務條款',
     privacy: '隱私權政策',
-    project: 'Eisoptric LLC',
+    project: 'Eisoptric',
     rights: '版權所有',
   },
 } as const
