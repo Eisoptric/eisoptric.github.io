@@ -55,8 +55,7 @@ export const aboutPage = {
   },
   zh: {
     title: '關於 Eisoptric — 獨立 AI 研究',
-    description:
-      'Eisoptric 是由 Rick Weng 創辦的獨立 AI 研究公司。了解我們在台灣的研究、公開釋出的工具與聯絡方式。',
+    description: 'Eisoptric 是由 Rick Weng 創辦的獨立 AI 研究公司。了解我們在台灣的研究、公開釋出的工具與聯絡方式。',
     eyebrow: 'Eisoptric · 關於',
     heading: '一家獨立的 AI 研究公司。',
     lede: 'Rick Weng 在台灣創立了 Eisoptric。我們希望理解 AI 系統如何習得其所具備的知識，以及運用這些知識時進行何種計算，因為唯有這樣的理解，才能使更強大的系統得以安全地建構與信賴。',
