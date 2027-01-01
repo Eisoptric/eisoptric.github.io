@@ -3,7 +3,7 @@
 
 export const hero = {
   en: {
-    eyebrow: 'Eisoptric LLC · Independent AI research',
+    eyebrow: 'Eisoptric · Independent AI research',
     title: 'How do models learn, and what do they compute?',
     desc: 'We study when new capabilities emerge during pretraining and how trained models use them. We build tools to investigate these questions and release them for anyone to use.',
     primary: 'Our research',
@@ -17,7 +17,7 @@ export const hero = {
     ],
   },
   zh: {
-    eyebrow: 'Eisoptric LLC · 獨立 AI 研究',
+    eyebrow: 'Eisoptric · 獨立 AI 研究',
     title: '模型如何習得知識？其內部又進行了何種計算？',
     desc: '我們研究模型在預訓練的哪個階段學會新能力，以及訓練後如何運用這些能力。我們也公開研究過程中開發的工具，讓任何人都能使用。',
     primary: '我們的研究',
